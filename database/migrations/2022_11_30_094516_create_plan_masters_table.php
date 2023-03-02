@@ -14,6 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('plan_masters', function (Blueprint $table) {
+            $table->engine = "InnoDB";
             $table->increments('id')->unsigned();
             $table->string('plan_name',255);
             $table->string('slug', 255);

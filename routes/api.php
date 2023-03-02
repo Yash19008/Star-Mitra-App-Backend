@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\Auth\LoginController as LoginController;
+use App\Http\Controllers\API\Auth\RegisterController as RegisterController;
 use App\Http\Controllers\API\Auth\LogoutController as LogoutController;
 use App\Http\Controllers\API\UserController as UserController;
 use App\Http\Controllers\API\Masters\ParameterMasterController as ParameterMasterController;
@@ -23,8 +24,11 @@ use App\Http\Controllers\API\Masters\EntryAgeMasterController as EntryAgeMasterC
 */
 
 Route::group(['middleware' => 'apikey'], function () {
+    Route::get('get-otp', [LoginController::class, 'getOTP']);
     Route::post('login', [LoginController::class,'login']);//LOGIN 
-    Route::group(['middleware' => ['auth:api', 'checkAppUser']], function(){
+    Route::post('register', [RegisterController::class,'index']);//REGISTER 
+   
+    Route::middleware('auth:sanctum')->group( function () {
         Route::post('logout', [LoginController::class,'logout']);
         /* USER API */
         Route::get('user', [UserController::class, 'index']);

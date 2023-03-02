@@ -14,6 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('audit_logs', function (Blueprint $table) {
+            $table->engine = "InnoDB";
             $table->increments('id')->unsigned();
             $table->integer('user_id')->unsigned();
             $table->timestamp('timestamp')->useCurrent();

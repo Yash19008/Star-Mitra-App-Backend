@@ -14,6 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('premium_imports', function (Blueprint $table) {
+            $table->engine = "InnoDB";
             $table->increments('id')->unsigned();
             $table->integer('plan_id')->unsigned();
             $table->foreign('plan_id')->references('id')->on('plan_masters');

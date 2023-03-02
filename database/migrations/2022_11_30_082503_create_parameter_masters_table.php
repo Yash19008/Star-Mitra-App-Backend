@@ -14,6 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('parameter_masters', function (Blueprint $table) {
+            $table->engine = "InnoDB";
             $table->increments('id')->unsigned();
             $table->string('parameter_name',255);
             $table->string('slug', 255);

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\LoginRequest;
 use App\Models\User;
 use Tymon\JWTAuth\Facades\JWTAuth;
 use Illuminate\Support\Facades\Validator;
@@ -50,36 +51,85 @@ class LoginController extends Controller
         return response()->json($response, $status);
     }
 
-    public function login(Request $request){
+    public function login(LoginRequest $request){
+         
         //CHECK LOGIN EMAIL AND PASSWORD WITH JWT AUTHENTICATION
-        $input = $request->only('email', 'password');
-
-        $validator = Validator::make($input, [
-            'email' => 'required',
-            'password' => 'required',
-        ]);
-
-        if($validator->fails()){
-            return $this->sendError($validator->errors(), 'Validation Error', 422);
+        $input = $request->only('mobile', 'otp');
+        $input['otp'] = '1234';
+        $input['password'] = 'admin123';
+        $user = User::where('mobile', $request->mobile)->first();
+        if(!$user || ($request->otp != $user->otp))
+        {
+            return $this->failure('Incorrect Mobile or OTP !', null, 500);
         }
+        $token = explode('|', $user->createToken('auth_token')->plainTextToken, 2);
+        $user->refresh();
+        $user['token'] = $token[1];
+        return $this->success('Login Successully !!', $user, 200);
 
-        try {
-            // this authenticates the user details with the database and generates a token
-            if (! $token = JWTAuth::attempt($input)) {
-                return $this->sendError([], "invalid login credentials", 400);
-            }
-        } catch (JWTException $e) {
-            return $this->sendError([], $e->getMessage(), 500);
-        }
+    }
+    // public function login(Request $request){
+         
+    //     //CHECK LOGIN EMAIL AND PASSWORD WITH JWT AUTHENTICATION
+    //     $input = $request->only('mobile', 'otp');
+    //     $input['otp'] = '1234';
+    //     $input['password'] = 'admin123';
+    //     try {
+    //         $holder = User::where('mobile', $input['mobile'])->where('otp', '1234')->firstOrFail();
+          
+    //     } catch (\Exception $e) {
+    //         return $this->failure('Incorrect Mobile or OTP !', null, 500);
+    //     }
+     
+    //     $user_payload = [
+    //         'user' => $holder
+    //     ];
+    //   // echo '<pre>';print_r($input);echo '</pre>';exit();
+       
+    //     $token = JWTAuth::attempt($input);
+    //     if (!$token) {
+    //         return $this->failure('Incorrect Mobile or OTP !', null, 500);
+    //     }
+    //     $user_payload['token'] = $token;
 
-        $success = [
-            'token' => $token,
-            'user_id' => Auth::user()->id
-        ];
+    //    // return $this->success('Login Successully !!', $user_payload, 200);
         
-        User::where('id',Auth::user()->id)->update(['session'=>$token]);
-        return $this->sendResponse($success, 'successful login', 200);
+    //     User::where('id',Auth::user()->id)->update(['session'=>$token]);
+    //     return $this->sendResponse($user_payload, 'successful login', 200);
 
+    // }
+    public function generateNumericOTP($n)
+    {
+
+        $generator = "1357902468";
+        $result = "";
+        for ($i = 1; $i <= $n; $i++) {
+            $result .= substr($generator, (rand() % (strlen($generator))), 1);
+        }
+        return $result;
+    }
+    public function getOTP(Request $request)
+    {
+        
+        try {
+            $mobile = $request->get('mobile');
+            $user = User::where('mobile', $mobile)->first();
+            if (!$user) {
+                return $this->failure('Mobile number not registered !!', null, 500);
+            }
+
+            $otp = '1234';//$this->generateNumericOTP(6);
+            $message = $otp ;
+            $this->sendOTP($mobile, $message);
+
+            $data = [
+                "otp" => $otp
+            ];
+            $user->update($data);
+            return $this->success('OTP has been sent !', null);
+        } catch (\Exception $e) {
+            return $this->failure('Something is Wrong !!', null, 500);
+        }
     }
 
     /**
@@ -96,7 +146,8 @@ class LoginController extends Controller
      *
      * @return \Illuminate\Http\JsonResponse
      */
-    public function refresh() {
+    public function refresh()
+    {
         return $this->createNewToken(auth()->refresh());
     }
     /**
