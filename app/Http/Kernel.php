@@ -69,8 +69,8 @@ class Kernel extends HttpKernel
         'api_user'=>\App\Http\Middleware\ApiUser::class,
         'AppUser' => \App\Http\Middleware\AppUser::class,
         'apikey' => \App\Http\Middleware\CheckAPIkey::class,
-        'jwt.auth' => \Tymon\JWTAuth\Http\Middleware\Authenticate::class,
-        'jwt.refresh' => \Tymon\JWTAuth\Http\Middleware\RefreshToken::class,
-        'jwt.verify' => \App\Http\Middleware\JwtMiddleware::class,
+        'admin' => \App\Http\Middleware\RedirectIfNotAdmin::class,
+        'admin.guest' => \App\Http\Middleware\RedirectIfAdmin::class,
+        'verifyAdminUser'=>\App\Http\Middleware\VerifyAdminUser::class,
     ];
 }

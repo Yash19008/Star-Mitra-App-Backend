@@ -54,10 +54,10 @@ class LoginController extends Controller
     public function login(LoginRequest $request){
          
         //CHECK LOGIN EMAIL AND PASSWORD WITH JWT AUTHENTICATION
-        $input = $request->only('mobile', 'otp');
+        $input = $request->only('mobile_number', 'otp');
         $input['otp'] = '1234';
         $input['password'] = 'admin123';
-        $user = User::where('mobile', $request->mobile)->first();
+        $user = User::where('mobile_number', $request->mobile)->first();
         if(!$user || ($request->otp != $user->otp))
         {
             return $this->failure('Incorrect Mobile or OTP !', null, 500);

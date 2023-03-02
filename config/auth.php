@@ -36,13 +36,19 @@ return [
     */
 
     'guards' => [
+        'admin' => [
+            'driver' => 'session',
+            'provider' => 'admins',
+        ],
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+            'hash'=>false,
         ],
         'api' => [
             'driver' => 'sanctum',
-            'provider' => 'users'
+            'provider' => 'users',
+            'hash' => false,
         ],
     ],
 
@@ -67,6 +73,11 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => App\Models\User::class,
+        ],
+
+        'admins' => [
+            'driver' => 'database',
+            'table' => 'users',
         ],
 
         // 'users' => [
@@ -96,6 +107,12 @@ return [
             'table' => 'password_resets',
             'expire' => 6000000,
             'throttle' => 6000000,
+        ],
+        'admins' => [
+            'provider' => 'admins',
+            'table' => 'password_resets',
+            'expire' => 60000,
+            'throttle' => 60000,
         ],
     ],
 

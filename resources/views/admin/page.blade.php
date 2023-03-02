@@ -1,0 +1,87 @@
+@extends('admin.master')
+@section('classes_body', 'hold-transition sidebar-mini')
+@section('body')
+    <nav class="navbar navbar-expand-lg navbar-light header-navbar navbar-fixed">
+        <div class="container-fluid navbar-wrapper">
+            <div class="navbar-header d-flex">
+                <div class="navbar-toggle menu-toggle d-xl-none d-block float-left align-items-center justify-content-center" data-toggle="collapse"><i class="ft-menu font-medium-3"></i></div>
+            </div>
+            <div class="navbar-container">
+                <div class="collapse navbar-collapse d-block" id="navbarSupportedContent">
+                    <ul class="navbar-nav">
+                        <?php  $user = Auth::guard('admin')->user();
+                        ?>
+                        <li class="dropdown nav-item mr-1">
+                            <a class="nav-link dropdown-toggle user-dropdown d-flex align-items-end" id="dropdownBasic2" href="javascript:;" data-toggle="dropdown" aria-expanded="true">
+                                <div class="user d-md-flex d-none mr-2"><span class="text-right">{{@$user->name}}</span></div><img class="avatar" src="{{@$user->photo ? asset('public/storage/uploads/user_photo/'.@$user->photo) : asset('images/default.png')}}" alt="avatar" height="35" width="35">
+                            </a>
+                            <div class="dropdown-menu text-left dropdown-menu-right m-0 pb-0" aria-labelledby="dropdownBasic2" style="padding:0">
+                                <!-- <a class="dropdown-item" href="{{route('profile')}}">
+                                    <div class="d-flex align-items-center"><i class="ft-edit mr-2"></i><span>Edit Profile</span></div>
+                                </a> -->
+                                <a class="dropdown-item" href="javascript:;" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                    <div class="d-flex align-items-center"><i class="ft-power mr-2"></i><span>Logout</span></div>
+                                </a>
+                                <form id="logout-form" action="{{ route('logoutadmin') }}" method="POST" style="display: none;">
+                                    {{ csrf_field() }}
+                                </form>
+                            </div>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="wrapper">
+        <div class="app-sidebar menu-fixed" data-background-color="black" data-image="" data-scroll-to-active="true">
+                <!-- main menu header-->
+                <!-- Sidebar Header starts-->
+                <div class="sidebar-header">
+                    <div class="logo clearfix"><a class="logo-text float-left" href="{{route('user_admin')}}">
+                    <!-- <div class="logo-img"><img src="" alt="" /></div> --><span class="text">Star Mitra</span>
+                        </a><a class="nav-toggle d-none d-lg-none d-xl-block" id="sidebarToggle" href="javascript:;"><i class="toggle-icon ft-toggle-right" data-toggle="expanded"></i></a><a class="nav-close d-block d-lg-block d-xl-none" id="sidebarClose" href="javascript:;"><i class="ft-x"></i></a></div>
+                </div>
+                <!-- Sidebar Header Ends-->
+                <!-- / main menu header-->
+                <!-- main menu content-->
+    
+                <div class="sidebar-content main-menu-content">
+                    <div class="nav-container">
+                        <ul class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">
+                            <li class="nav-item {{(@$main_module == 'Users') ? 'active' : ''}}"><a href="{{route('user_admin')}}"><i class="icon-star"></i><span class="menu-title" >Users</span></a></li>
+                          
+                        </ul>
+                    </div>
+                </div>
+                <!-- main menu content-->
+                <div class="sidebar-background"></div>
+                <!-- main menu footer-->
+                <!-- include includes/menu-footer-->
+                <!-- main menu footer-->
+                <!-- / main menu-->
+        </div>
+
+        <div class="main-panel">
+            <div class="main-content">
+                <div class="content-wrapper">
+                    <div class="content-overlay"></div>
+                     @yield('content_header')  
+                     @yield('content')   
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer undefined undefined">
+                <p class="clearfix text-muted m-0"><span>Copyright &copy; 2023 &nbsp;</span><a href="https://themeforest.net/user/pixinvent/portfolio?ref=pixinvent" id="pixinventLink" target="_blank">Star Mitra</a><span class="d-none d-sm-inline-block">, All rights reserved.</span></p>
+        </footer>
+    </div>  
+ 
+    <div class="sidenav-overlay"></div>
+    <div class="drag-target"></div>
+@stop
+
+@section('extra_js')
+    <script src="https://cdn.ckeditor.com/4.14.1/standard/ckeditor.js"></script>
+   
+@stop

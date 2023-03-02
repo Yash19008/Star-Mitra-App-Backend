@@ -18,13 +18,22 @@ return new class extends Migration
             $table->increments('id')->unsigned();
             $table->string('full_name',255)->nullable();
             $table->integer('otp')->nullable();
-            $table->string('email',255)->nullable();
+            $table->string('email_id',255)->nullable();
             $table->string('password',255)->nullable();
-            $table->string('mobile',255)->nullable();
+            $table->bigInteger('mobile_number',255)->nullable();
             $table->date('date_of_birth')->nullable();
+            $table->text('address')->nullable();
+            $table->integer('user_level')->nullable();
+            $table->text('bio')->nullable();
+            $table->text('achievements')->nullable();
+            $table->string('photo',255)->nullable();
+            $table->string('company_logo',255)->nullable();
+            $table->string('company_name',255)->nullable();
             $table->text('session')->nullable();
             $table->enum('gender', ['male', 'female','other'])->default('other')->nullable();
-            $table->enum('is_active', ['0', '1'])->default('1');
+            $table->enum('is_active', ['yes', 'no'])->default('yes');
+            $table->smallInteger('created_by')->nullable();
+            $table->smallInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

@@ -19,8 +19,8 @@ class RegisterController extends Controller
 {
     public function index(RegisterRequest $request){
 
-        $check_user = User::where('email','=',$request->email)
-        ->orwhere('mobile','=',$request->mobile)
+        $check_user = User::where('email_id','=',$request->email)
+        ->orwhere('mobile_number','=',$request->mobile)
         ->where('is_active','=','1')
         ->first();
         //echo '<pre>';print_r($request->email);echo '</pre>';exit();
@@ -30,14 +30,14 @@ class RegisterController extends Controller
                 return response()->json(['msg'=>'Your account already exists with given email/mobile.','code' => '0']);exit;
             }
         }
-        
+        //REMOVE PASSWORD AS SOON AS GET CODE FOR OTP SEND AND LOGIN RELATED
         $userValues = [
             'full_name' => ($request->full_name != '') ? $request->full_name : NULL,
-            'email' => $request->email ? $request->email : NULL,
+            'email_id' => $request->email ? $request->email : NULL,
             'password' =>'$2y$10$Q1rhcNaM2JpNNTexJdgPh./X9rkdTI05CqujPK4vMgt3pAWxSPlJ6',
-            'mobile' => $request->mobile ? $request->mobile : NULL,
+            'mobile_number' => $request->mobile ? $request->mobile : NULL,
             'date_of_birth'=>$request->date_of_birth != '' ? $request->date_of_birth : NULL,
-            'is_active' => $request->is_active ? $request->is_active : '1',
+            'is_active' => $request->is_active != '' ? $request->is_active : 'yes',
             'address'=>$request->address ? $request->address : NULL,
             'gender'=>$request->gender,
             'created_at'=>Carbon::now(),
@@ -50,11 +50,11 @@ class RegisterController extends Controller
 
         $newData =[
             'full_name' => ($request->full_name != '') ? $request->full_name : NULL,
-            'email' => $request->email ? $request->email : NULL,
+            'email_id' => $request->email_id ? $request->email_id : NULL,
             'password' => $request->password ? Hash::make($request->password) : NULL,
-            'mobile' => $request->mobile ? $request->mobile : NULL,
+            'mobile_number' => $request->mobile_number ? $request->mobile_number : NULL,
             'date_of_birth'=>$request->date_of_birth != '' ? $request->date_of_birth : NULL,
-            'is_active' => $request->is_active ? $request->is_active : '1',
+            'is_active' => $request->is_active !='' ? $request->is_active : 'yes',
             'address'=>$request->address ? $request->address : NULL,
             'gender'=>$request->gender != '' ? $request->gender : 'other',
             'created_at'=>Carbon::now(),

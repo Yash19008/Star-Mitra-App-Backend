@@ -1,0 +1,352 @@
+$(document).ready(function() {
+    $(document).on('click','.close',function(){
+        $('#meeting_link').modal('hide');
+    })
+    //AJAX LOGIN
+    // $(document).on('click','.btn-login',function(e){
+    //     e.preventDefault();
+    //     var form = $('#admin_login_form')[0]; // You need to use standard javascript object here
+    //     var formData = new FormData(form);
+    //     if($('#admin_login_form').valid()){
+    //         var that = $(this);
+    //         var button = that;
+    //         var currentButtonHTML = button.html();
+    //         button.empty();
+    //         button.append(processingLoader);
+    //         that.prop('disabled', true);
+    //         $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
+    //         $.ajax({
+    //             dataType: 'json',
+    //             cache: false,
+    //             contentType: false,
+    //             processData: false,
+    //             data: formData,
+    //             type: 'post',
+    //             url: siteUrl + '/login',
+    //             success: function(obj) 
+    //             {
+    //                 if (obj.code == 1) 
+    //                 {
+    //                     if(obj.attempt == 2){
+    //                         var x = "You're logged in from another device, are you sure you wish to continue ?";
+    //                         $('<div>' + x + '</div>').dialog({
+    //                             resizable: false,
+    //                             title:'Heads up !!!',
+    //                             buttons: {
+    //                                 "Go Ahead": function() {
+    //                                     form.submit();
+    //                                     window.location.href = "/admin/meetings";
+    //                                     button.empty();
+    //                                     button.append(currentButtonHTML);
+    //                                     that.prop('disabled', false);
+    //                                 },
+    //                                 'Logout': function() {
+    //                                     $(this).dialog("close"); //close confirmation
+    //                                     button.empty();
+    //                                         button.append(currentButtonHTML);
+    //                                         that.prop('disabled', false);
+                                            
+    //                                         $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
+    //                                         $.ajax({
+    //                                             dataType: 'json',
+    //                                             cache: false,
+    //                                             contentType: false,
+    //                                             processData: false,
+    //                                             data: formData,
+    //                                             type: 'post',
+    //                                             url: siteUrl + '/logout',
+    //                                             success: function(obj) 
+    //                                             {
+    //                                                 if (obj.code == 1) 
+    //                                                 {
+    //                                                     window.location.href = "/admin/login";     
+    //                                                 }
+    //                                                 else {
+    //                                                     errormsg(obj.message, 5000);
+    //                                                 }
+    //                                             },
+    //                                             error: function(obj) {
+    //                                                 errormsg(csrf_error);
+    //                                             },
+    //                                         });
+    //                                 }
+    //                             }
+    //                         }).prev(".ui-dialog-titlebar").css("color","red");
+    //                     }
+    //                     else if(obj.attempt == 3){
+    //                         var x = "You're logged in from 3rd Device. Your account will be locked if you login from one more device.";
+    //                         $('<div>' + x + '</div>').dialog({
+    //                             resizable: false,
+    //                             title:'Heads up !!!',
+    //                             buttons: {
+    //                                 "Go Ahead": function() {
+    //                                     form.submit();
+    //                                     window.location.href = "/admin/meetings";
+    //                                     button.empty();
+    //                                     button.append(currentButtonHTML);
+    //                                     that.prop('disabled', false);
+    //                                 },
+    //                                 'Logout': function() {
+    //                                     $(this).dialog("close"); //close confirmation
+    //                                     button.empty();
+    //                                         button.append(currentButtonHTML);
+    //                                         that.prop('disabled', false);
+                                            
+    //                                         $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
+    //                                         $.ajax({
+    //                                             dataType: 'json',
+    //                                             cache: false,
+    //                                             contentType: false,
+    //                                             processData: false,
+    //                                             data: formData,
+    //                                             type: 'post',
+    //                                             url: siteUrl + '/logout',
+    //                                             success: function(obj) 
+    //                                             {
+    //                                                 if (obj.code == 1) 
+    //                                                 {
+    //                                                     window.location.href = "/admin/login";     
+    //                                                 }
+    //                                                 else {
+    //                                                     errormsg(obj.message, 5000);
+    //                                                 }
+    //                                             },
+    //                                             error: function(obj) {
+    //                                                 errormsg(csrf_error);
+    //                                             },
+    //                                         });
+    //                                 }
+    //                             }
+    //                         }).prev(".ui-dialog-titlebar").css("color","red");   
+    //                     }
+    //                     else if(obj.attempt == 4){
+    //                         var x = "Your account has been locked because of login from Multiple Locations. Kindly contact Administrator to unlock your account.";
+    //                         $('<div>' + x + '</div>').dialog({
+    //                             resizable: false,
+    //                             title:'Heads up !!!',
+    //                             buttons: {
+    //                                 "OK": function() {
+    //                                     $(this).dialog("close"); //close confirmation
+    //                                     button.empty();
+    //                                     button.append(currentButtonHTML);
+    //                                     that.prop('disabled', false);
+                                        
+    //                                     $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
+    //                                     $.ajax({
+    //                                         dataType: 'json',
+    //                                         cache: false,
+    //                                         contentType: false,
+    //                                         processData: false,
+    //                                         data: formData,
+    //                                         type: 'post',
+    //                                         url: siteUrl + '/logout',
+    //                                         success: function(obj) 
+    //                                         {
+    //                                             if (obj.code == 1) 
+    //                                             {
+    //                                                 window.location.href = "/admin/login";     
+    //                                             }
+    //                                             else {
+    //                                                 errormsg(obj.message, 5000);
+    //                                             }
+    //                                         },
+    //                                         error: function(obj) {
+    //                                             errormsg(csrf_error);
+    //                                         },
+    //                                     });
+    //                                 },
+                                    
+    //                             }
+    //                         }).prev(".ui-dialog-titlebar").css("color","red");
+                            
+    //                     }
+    //                     else{
+    //                         form.submit();
+    //                         window.location.href = "/admin/meetings";
+    //                     }
+                                    
+    //                 }
+    //                 else {
+    //                     button.empty();
+    //                     button.append(currentButtonHTML);
+    //                     that.prop('disabled', false);
+    //                     $(document).find('.js-notification-login').text('');
+    //                     $(document).find('.js-notification-login').append('<div class="alert alert-danger">' + obj.msg + '</div>');
+    //                 }
+    //             },
+    //             error: function(obj) {
+    //                 errormsg(csrf_error);
+    //             },
+    //         });
+    //     }
+    // })
+    // //
+    // //AJAX LOGOUT
+    // $(document).on('click','.btn-logout',function(){
+    //     var form = $('#admin_login_form')[0]; // You need to use standard javascript object here
+    //     var formData = new FormData(form);
+    //     $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
+    //     $.ajax({
+    //         dataType: 'json',
+    //         cache: false,
+    //         contentType: false,
+    //         processData: false,
+    //         data: formData,
+    //         type: 'post',
+    //         url: siteUrl + '/logout',
+    //         success: function(obj) 
+    //         {
+    //             if (obj.code == 1) 
+    //             {
+    //                 window.location.href = "/admin/login";     
+    //             }
+    //             else {
+    //                 errormsg(obj.message, 5000);
+    //             }
+    //         },
+    //         error: function(obj) {
+    //             errormsg(csrf_error);
+    //         },
+    //     });
+    // })
+   
+    // $( "#frm_notice" ).submit(function( event ) {
+    //     //event.preventDefault();
+    //     if($(document).find('#file').val() == ''){
+    //         $(document).find('.notice-attachement').addClass('has-error');
+    //         $(document).find('.notice-attachement .disabled-file').after('<span for="file" generated="true" class="help-block" style="margin-top: 37px;width: 100%;">Notice attachment is required.</span>');
+    //         return false;
+    //     }
+    //     $(this).submit();
+    //     return true;
+    // });
+
+     /*input style */
+     $(document).on('click', '.file-input-browse', function() {
+        var file = $(this).parent().parent().parent().find('.file-input');
+        file.trigger('click');
+    });
+    $(document).on('change', '.file-input', function() {
+        readURL(this);
+        $(this).closest('.input-group').find('.form-control').val($(this).val().replace(/C:\\fakepath\\/i, ''));
+    });
+
+    function readURL(input) {
+        if (input.files && input.files[0]) {
+            var fr = new FileReader;
+            fr.onload = function(e) {
+                var data = fr.result;
+                closestImg = $(input).closest('.input-group');
+                closestImg = closestImg.find('.file-input-img-span img');
+                var node = closestImg.attr('src', e.target.result);
+                var image = new Image();
+                image.src = data;
+                image.onload = function() {
+                    /*EXIF.getData(image, function() {
+                        var orientation = EXIF.getTag(this, "Orientation");
+                        switch (orientation) {
+                            case 3:
+                                node.css('transform', 'rotate(180deg)');
+                                break;
+                            case 6:
+                                node.css('transform', 'rotate(90deg)');
+                                break;
+                            case 8:
+                                node.css('transform', 'rotate(-90deg)');
+                                break;
+                        }
+                    });*/
+                };
+                $('.confomation_box').show();
+                $('.edit-img .change-link').hide();
+            };
+            fr.readAsDataURL(input.files[0]);
+        }
+    }
+    // $('select[name=state_id]').change(function() {
+    //     if($(this).val() !=''){
+    //         var url = '{{ url('states') }}/' + $(this).val() + '/cities/';
+    //         $.get(url, function(data) {
+    //             var select = $('form select[name= city_id]');
+    //             select.empty();
+
+    //             $.each(data,function(key, value) {
+    //                 select.append('<option value=' + value.id + '>' + value.city + '</option>');
+    //             });
+    //         });
+    //     }else{
+    //         // var select = $('form select[name= city_id]');
+    //         // select.empty();
+    //         // select.append($("<option value=''>City</option>"));
+    //         var url = '{{ url('city') }}/cities/';
+    //         $.get(url, function(data) {
+    //             var select = $('form select[name= city_id]');
+    //             select.empty();
+    //             select.append('<option value="">City</option>');
+    //             $.each(data,function(key, value) {
+    //                 select.append('<option value=' + value.id + '>' + value.city + '</option>');
+    //             });
+    //         });
+    //     }
+       
+    // });
+      
+    
+    var timer;
+    //COMMON SWITCH ENABLE/DISABLE
+    $(document).on('click', '.switch', function() {
+    window.clearTimeout(timer);
+   
+    ele = $(this);
+    var switchCheck;
+    // if(('.switch').checked){
+    //     switchCheck = '1';
+    //     alert();
+    // }else{
+    //      switchCheck = '0';
+    // }
+    // console.log(switchCheck);return 
+    id = $(this).closest('tr').attr('id').replace('data-', '');
+    checked = $(ele).find('.switch-radio').removeAttr("checked");
+    form_data = new FormData();
+    form_data.append('id', id);
+    form_data.append('tbl', $("#hdn").val());
+    $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
+    $.ajax({
+        dataType: 'json',
+        cache: false,
+        contentType: false,
+        processData: false,
+        data: form_data,
+        type: 'post',
+        url: siteUrl + '/status',
+        success: function(obj) {
+            if (obj.code == 1) {
+                if ($(ele).hasClass('on')) {
+                    $(ele).removeClass('on');
+                } else {
+                    $(ele).addClass('on');
+                }
+            }
+            else {
+                errormsg(obj.message, 5000);
+            }
+        },
+        error: function(obj) {
+            errormsg(csrf_error);
+        },
+    });
+    });
+    $(document).on('click','.navbar-toggle',function(e){
+        e.stopPropagation();
+        $(document).find('body').addClass('menu-open');
+        
+       
+    })
+    
+    $('body,html').click(function(e){
+        $(document).find('body').removeClass('menu-open');
+       
+    });
+  
+});

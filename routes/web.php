@@ -1,7 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Admin\AjaxStatusController;
+use App\Http\Controllers\Admin\AdminAuth\LoginAdminController;
+use App\Http\Controllers\Admin\AdminAuth\ForgotPasswordAdminController;
+use App\Http\Controllers\Admin\AdminAuth\SignUpAdminController;
+use App\Http\Controllers\Admin\AdminAuth\ResetPasswordAdminController;
+use App\Http\Controllers\Admin\Auth\UserAdminController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -13,6 +18,30 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', [LoginAdminController::class,'showLoginForm'])->name('login_admin.showform');
+Route::group(['prefix' => 'admin'], function () {
+    Route::get('/', [LoginAdminController::class,'showLoginForm'])->name('show_login');
+    Route::get('/login', [LoginAdminController::class,'showLoginForm'])->name('login_admin.login');
+    Route::post('/login', [LoginAdminController::class,'login']);
+    Route::post('/logout', [LoginAdminController::class,'logout'])->name('logoutadmin');
+    Route::get('/password/reset', [ForgotPasswordAdminController::class,'showLinkRequestForm'])->name('forgotpassword_admin.reset');
+    Route::post('/password/email', [ForgotPasswordAdminController::class,'sendResetLinkEmail'])->name('forgotpassword_admin.email');
+
+    Route::get('/password/reset/{token}', [ResetPasswordAdminController::class,'showResetForm']);
+    Route::post('/password/reset/{any}', [ResetPasswordAdminController::class,'reset']);
+    // Admin Guest Routes
+    // Authenticated users
+    Route::group(['middleware'=>'verifyAdminUser'], function(){
+        Route::post('/status',[AjaxstatusController::class,'index'])->name('status');
+        Route::get('/profile',[ProfileController::class,'index'])->name('profile');
+        Route::post('/profile/update',[ProfileController::class,'update'])->name('profile.update');  
+        /********************USERS********************/
+        Route::get('/users',[UserAdminController::class,'index'])->name('user_admin');
+        Route::get('/users/add',[UserAdminController::class,'add'])->name('user_admin.add');
+        Route::post('/users/insert',[UserAdminController::class,'insert'])->name('user_admin.insert');
+        Route::get('/users/edit/{any}',[UserAdminController::class,'edit'])->name('user_admin.edit');
+        Route::post('/users/update/{any}',[UserAdminController::class,'update'])->name('user_admin.update');
+        Route::get('/users/information/{any}',[UserAdminController::class,'UserInfo'])->name('user_admin.information');
+
+    });
 });
