@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\AdminAuth\ForgotPasswordAdminController;
 use App\Http\Controllers\Admin\AdminAuth\SignUpAdminController;
 use App\Http\Controllers\Admin\AdminAuth\ResetPasswordAdminController;
 use App\Http\Controllers\Admin\Auth\UserAdminController;
+use App\Http\Controllers\Admin\ProposalController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -42,6 +43,14 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('/users/edit/{any}',[UserAdminController::class,'edit'])->name('user_admin.edit');
         Route::post('/users/update/{any}',[UserAdminController::class,'update'])->name('user_admin.update');
         Route::get('/users/information/{any}',[UserAdminController::class,'UserInfo'])->name('user_admin.information');
+
+        /********************PROPOSALS********************/
+        Route::get('/proposals',[ProposalController::class,'index'])->name('proposal_admin');
+        Route::get('/proposals/add',[ProposalController::class,'add'])->name('proposal_admin.add');
+        Route::post('/proposals/insert',[ProposalController::class,'insert'])->name('proposal_admin.insert');
+        Route::get('/proposals/edit/{any}',[ProposalController::class,'edit'])->name('proposal_admin.edit');
+        Route::post('/proposals/update/{any}',[ProposalController::class,'update'])->name('proposal_admin.update');
+        Route::get('/proposals/information/{any}',[ProposalController::class,'proposalInfo'])->name('proposal_admin.information');
 
     });
 });

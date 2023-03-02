@@ -85,7 +85,7 @@
                         <div class="form-group row">
                             <label for="inputName" class="col-sm-2 control-label">Achievements <i class="text-danger">*</i></label>
                             <div class="col-sm-5">
-								<textarea class="form-control" name="acheivements" id="acheivements" required>{{ old('acheivements',@$user->acheivements) }}</textarea>
+								<textarea class="form-control" name="achievements" id="achievements" required>{{ old('achievements',@$user->achievements) }}</textarea>
 							</div>
                         </div>
                     
@@ -97,7 +97,7 @@
                                                 <input type="hidden" name="photo" id="photo" value="">
                                                 <input type="file" name="file_photo" id="imagefile" accept="image/*" class="file-input">
                                                 <span class="input-group-addon file-input-img-span" style="overflow: hidden;">
-                                                    <img src="{{ @$user->photo ? asset('storage/users/'.@$user->photo) : asset('images/default.png') }}" height="30">
+                                                    <img src="{{ @$user->photo ? asset('storage/uploads/users/'.@$user->photo) : asset('images/default.png') }}" height="30">
                                                 </span>
                                             </div>
                                             <input type="text" class="form-control" disabled placeholder="Upload Image" value="{{@$user->photo}}">
@@ -124,7 +124,7 @@
                                                 <input type="hidden" name="company_logo" id="company_logo" value="">
                                                 <input type="file" name="file_logo" id="imagefile" accept="image/*" class="file-input">
                                                 <span class="input-group-addon file-input-img-span" style="overflow: hidden;">
-                                                    <img src="{{ @$user->company_logo ? asset('storage/users/'.@$user->company_logo) : asset('images/default.png') }}" height="30">
+                                                    <img src="{{ @$user->company_logo ? asset('storage/uploads/users/'.@$user->company_logo) : asset('images/default.png') }}" height="30">
                                                 </span>
                                             </div>
                                             <input type="text" class="form-control" disabled placeholder="Upload Image" value="{{@$user->company_logo}}">

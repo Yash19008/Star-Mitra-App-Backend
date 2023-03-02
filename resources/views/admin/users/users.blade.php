@@ -2,7 +2,7 @@
 
 @section('title',$title)
 @section('content_header')
-<div class="row">
+<!-- <div class="row">
     <div class="col-12">
         <div class="my-3">
             <button class="btn btn-primary mr-2">
@@ -13,7 +13,7 @@
             </button>
         </div>
     </div>
-</div>
+</div> -->
 @stop
 
 @section('content')
@@ -67,7 +67,7 @@
                                         <tr class="data module-list" id="data-{{ $row->id }}">
                                             <td class="no-sort ">
                                                 <div class="bg-image">
-                                                    <img style="width:40px;height:40px;object-fit:contain;" src="{{ $row->photo ?  asset('/storage/users/'.@$row->photo) : asset('images/default.png') }}" class="list-image-prof">
+                                                    <img style="width:40px;height:40px;object-fit:contain;" src="{{ $row->photo ?  asset('/storage/uploads/users/'.@$row->photo) : asset('images/default.png') }}" class="list-image-prof">
                                                 </div>
                                             </td>
                                             <td class="img-td">{{@$row->full_name}}</td>
@@ -85,7 +85,7 @@
                                             </td>
                                             <td class="text-center list-action actBtn-td">
                                                 <a href="{{ url('admin/users/information/'.$row->id) }}" class="" data-toggle="tooltip" title="View"><i class="ft-eye font-medium-3 mr-2"></i></a>
-                                                <a href="{{ url('admin/users/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a>
+                                                <!-- <a href="{{ url('admin/users/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a> -->
                                             </td>
                                         </tr>
                                     @endforeach

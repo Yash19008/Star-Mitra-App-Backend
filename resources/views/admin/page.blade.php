@@ -13,7 +13,7 @@
                         ?>
                         <li class="dropdown nav-item mr-1">
                             <a class="nav-link dropdown-toggle user-dropdown d-flex align-items-end" id="dropdownBasic2" href="javascript:;" data-toggle="dropdown" aria-expanded="true">
-                                <div class="user d-md-flex d-none mr-2"><span class="text-right">{{@$user->name}}</span></div><img class="avatar" src="{{@$user->photo ? asset('public/storage/uploads/user_photo/'.@$user->photo) : asset('images/default.png')}}" alt="avatar" height="35" width="35">
+                                <div class="user d-md-flex d-none mr-2"><span class="text-right">{{@$user->full_name}}</span></div><img class="avatar" src="{{@$user->photo ? asset('public/storage/uploads/users/'.@$user->photo) : asset('images/default.png')}}" alt="avatar" height="35" width="35">
                             </a>
                             <div class="dropdown-menu text-left dropdown-menu-right m-0 pb-0" aria-labelledby="dropdownBasic2" style="padding:0">
                                 <!-- <a class="dropdown-item" href="{{route('profile')}}">
@@ -50,7 +50,8 @@
                     <div class="nav-container">
                         <ul class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">
                             <li class="nav-item {{(@$main_module == 'Users') ? 'active' : ''}}"><a href="{{route('user_admin')}}"><i class="icon-star"></i><span class="menu-title" >Users</span></a></li>
-                          
+                            <li class="nav-item {{(@$main_module == 'Proposal') ? 'active' : ''}}"><a href="{{route('proposal_admin')}}"><i class="icon-star"></i><span class="menu-title" >Proposal</span></a></li>
+                            <li class="nav-item {{(@$main_module == 'Downloads') ? 'active' : ''}}"><a href="{{route('download_admin')}}"><i class="icon-star"></i><span class="menu-title" >Downloads</span></a></li>
                         </ul>
                     </div>
                 </div>

@@ -28,7 +28,7 @@ class UserAdminController extends Controller
         
         if($data['search']!=''){
             $data['results'] = $data['results']->where(function($query) use ($data){
-                $query->where('name','LIKE','%'.$data['search'].'%');
+                $query->where('full_name','LIKE','%'.$data['search'].'%');
             });  
         }
         $data['results'] =  $data['results']->orderBy('id','DESC')->paginate(10);//config('custom_config.settings.admin_pagination_limit')
@@ -82,7 +82,7 @@ class UserAdminController extends Controller
 
             $userValues['photo'] = $fileNamePhoto;
         }
-        $file_logo = $request->file_logo;     
+        $file_logo = $request->company_logo;     
         
         if($file_logo) {
             $fileNamePhotoLogo = time().'_'.$file_logo->getClientOriginalName();
@@ -183,6 +183,26 @@ class UserAdminController extends Controller
             'updated_by'=>Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,            
         );
+        $file_photo = $request->file_photo;     
+        
+        if($file_photo) {
+            $fileNamePhoto = time().'_'.$file_photo->getClientOriginalName();
+            
+            $filePath = $file_photo->storeAs('uploads/users', $fileNamePhoto, 'public');
+            // $fileModel->save();
+
+            $update_array['photo'] = $fileNamePhoto;
+        }
+        $file_logo = $request->file_logo;     
+        
+        if($file_logo) {
+            $fileNamePhotoLogo = time().'_'.$file_logo->getClientOriginalName();
+            
+            $filePath = $file_logo->storeAs('uploads/users', $fileNamePhotoLogo, 'public');
+            // $fileModel->save();
+
+            $update_array['company_logo'] = $fileNamePhotoLogo;
+        }
        
         User::where('id','=',$id)
                 ->update($update_array);
