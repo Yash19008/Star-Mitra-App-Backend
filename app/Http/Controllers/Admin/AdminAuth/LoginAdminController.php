@@ -117,8 +117,8 @@ class LoginAdminController extends Controller
                 }
                 else{
                     // SUCCESS LOGIN
-                    $token = explode('|', Auth::guard('admin')->user()->createToken('auth_token')->plainTextToken, 2); 
-                    User::where('id',Auth::guard('admin')->user()->id)->update(['session'=>$token]);
+                   // $token = explode('|', Auth::guard('admin')->user()->createToken('auth_token')->plainTextToken, 2); 
+                    //User::where('id',Auth::guard('admin')->user()->id)->update(['session'=>$token]);
                     return redirect('/admin/users');
                 }
             }

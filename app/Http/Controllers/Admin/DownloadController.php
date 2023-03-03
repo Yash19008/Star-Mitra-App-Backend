@@ -4,6 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Download;
+use App\Models\DownloadCategory;
+use App\Models\AuditLog;
+use App\Helpers\Common_function;
+use Carbon\Carbon;
 
 class DownloadController extends Controller
 {
@@ -15,7 +20,6 @@ class DownloadController extends Controller
         $this->currentDateTime = $current->toDateTimeString();
     }
     public function index(Request $request){
-       
         $data = array('title'=>"Downloads",'main_module'=>'Downloads');
 
         $data['search'] = $request->input('search');
@@ -23,49 +27,47 @@ class DownloadController extends Controller
         
         if($data['search']!=''){
             $data['results'] = $data['results']->where(function($query) use ($data){
-                $query->where('client_name','LIKE','%'.$data['search'].'%');
+                $query->where('download_category_id','LIKE','%'.$data['search'].'%');
             });  
         }
         $data['results'] =  $data['results']->orderBy('id','DESC')->paginate(10);//config('custom_config.settings.admin_pagination_limit')
-        $data['tbl'] = Common_function::encrypt('proposals');
+        $data['tbl'] = Common_function::encrypt('downloads');
       
         $data['results']->appends(['search'=>$data['search']]);
-        return view('admin.proposals.proposals',$data);
+        return view('admin.downloads.downloads',$data);
     }
     public function add()
     {
-        $data = array('title'=>" Add User",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/proposals/insert'),'frn_id'=>'frm_user'); 
-        return view('admin.proposals.proposal_edit', $data);
+        $data = array('title'=>" Add Download",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/downloads/insert'),'frn_id'=>'frm_download'); 
+        $data['download_category'] = DownloadCategory::where('is_active','yes')->get();
+        return view('admin.downloads.download_edit', $data);
     }
     public function insert(Request $request)
     {
        
-        $date = Carbon::createFromFormat('Y-m-d', $request->date)->format('Y-m-d');
-        //echo '<pre>';print_r($request->time);echo '</pre>';exit();
-        
         //REMOVE PASSWORD AS SOON AS GET CODE FOR OTP SEND AND LOGIN RELATED
-        $userValues = [
-            'user_id'=>Auth::guard('admin')->user()->id,
-            'client_name' => ($request->client_name != '') ? $request->client_name : NULL,
-            'mobile' => $request->mobile ? $request->mobile : NULL,
-            'date'=>$request->date != '' ? $date : NULL,
-            'time'=>$request->time ? $request->time : NULL,
-            'plan_name'=>$request->plan_name ? $request->plan_name : NULL,
-            'plan_year'=>$request->plan_year ? $request->plan_year : NULL,
+        $downloadValues = [
+            'download_category_id'=>$request->download_category_id,
+            'remark' => ($request->remark != '') ? $request->remark : NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
         ];
+        $file = $request->file;     
         
-        $proposal = Proposal::create($userValues);
+        if($file) {
+            $fileNamePhoto = time().'_'.$file->getClientOriginalName();
+            
+            $filePath = $file->storeAs('uploads/users', $fileNamePhoto, 'public');
+            // $fileModel->save();
+
+            $downloadValues['file_name'] = $fileNamePhoto;
+        }
+        
+        $download = Download::create($downloadValues);
 
         $newData =[
-            'user_id'=>Auth::guard('admin')->user()->id,
-            'client_name' => ($request->client_name != '') ? $request->client_name : NULL,
-            'mobile' => $request->mobile ? $request->mobile : NULL,
-            'date'=>$request->date != '' ? $date : NULL,
-            'time'=>$request->time ? $request->time : NULL,
-            'plan_name'=>$request->plan_name ? $request->plan_name : NULL,
-            'plan_year'=>$request->plan_year ? $request->plan_year : NULL,
+            'download_category_id'=>$request->download_category_id,
+            'remark' => ($request->remark != '') ? $request->remark : NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
         ];
@@ -77,8 +79,8 @@ class DownloadController extends Controller
             'timestamp'=>$this->currentDateTime,
             'ip_address'=>ip2long(\Request::ip()),
             'action'=>'Add',
-            'module'=>'Proposal',
-            'message'=>'Proposal newly added.',
+            'module'=>'Downloads',
+            'message'=>'Download newly added.',
             'old_data'=>'',
             'new_data'=> $newDataArr,
             'other_info'=>'',
@@ -86,60 +88,43 @@ class DownloadController extends Controller
         
         AuditLog::create($auditInfo);
        
-        return redirect()->route('proposal_admin')->withInput()->withSuccess('Proposal has been added successfully.');
+        return redirect()->route('download_admin')->withInput()->withSuccess('Download has been added successfully.');
     }
     public function edit($id){
-        $data = array('title'=>" Edit Proposal", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/proposals/update/'.$id),'frn_id'=>'frm_proposal');
+        $data = array('title'=>" Edit Download", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/downloads/update/'.$id),'frn_id'=>'frm_download');
 
-        $data['proposal'] = Proposal::where('id','=',$id)->limit(1)->first();
-        if(!empty($data['proposal'])) {
-            return view('admin.proposals.proposal_edit', $data);
+        $data['download'] = Download::where('is_active','yes')->where('id','=',$id)->limit(1)->first();
+        if(!empty($data['download'])) {
+            return view('admin.downloads.download_edit', $data);
         }
         else{
-            return redirect('/admin/proposals');
+            return redirect('/admin/downloads');
         }
     }
     public function update(Request $request,$id){
       
-        $date = Carbon::createFromFormat('Y-m-d', $request->date)->format('Y-m-d');
-      
-        $oldProposal = Proposal::where('id',$id)->first();
+        $oldDownload = Download::where('is_active','yes')->where('id',$id)->first();
         $oldData =  [
-            'user_id'=>Auth::guard('admin')->user()->id,
-            'client_name' => ($oldProposal->client_name != '') ? $oldProposal->client_name : NULL,
-            'mobile' => $oldProposal->mobile ? $oldProposal->mobile : NULL,
-            'date'=>$oldProposal->date != '' ? $date : NULL,
-            'time'=>$oldProposal->time ? $oldProposal->time : NULL,
-            'plan_name'=>$oldProposal->plan_name ? $oldProposal->plan_name : NULL,
-            'plan_year'=>$oldProposal->plan_year ? $oldProposal->plan_year : NULL,
-            'created_by'=> $oldProposal->created_by,
-            'created_at'=>$oldProposal->created_at
+            'download_category_id'=>$oldDownload->download_category_id,
+            'remark' => ($oldDownload->remark != '') ? $oldDownload->remark : NULL,
+            'created_by'=> $oldDownload->created_by,
+            'created_at'=>$oldDownload->created_at
         ];
         $oldDataArr = json_encode($oldData);
         // UPDATE ARRAY
         $update_array = array(
-            'user_id'=>Auth::guard('admin')->user()->id,
-            'client_name' => ($request->client_name != '') ? $request->client_name : NULL,
-            'mobile' => $request->mobile ? $request->mobile : NULL,
-            'date'=>$request->date != '' ? $date : NULL,
-            'time'=>$request->time ? $request->time : NULL,
-            'plan_name'=>$request->plan_name ? $request->plan_name : NULL,
-            'plan_year'=>$request->plan_year ? $request->plan_year : NULL,
+            'download_category_id'=>$request->download_category_id,
+            'remark' => ($request->remark != '') ? $request->remark : NULL,
             'updated_by'=>Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,            
         );
        
-        Proposal::where('id','=',$id)
+        Download::where('id','=',$id)
                 ->update($update_array);
 
         $newData =  [
-            'user_id'=>Auth::guard('admin')->user()->id,
-            'client_name' => ($request->client_name != '') ? $request->client_name : NULL,
-            'mobile' => $request->mobile ? $request->mobile : NULL,
-            'date'=>$request->date != '' ? $date : NULL,
-            'time'=>$request->time ? $request->time : NULL,
-            'plan_name'=>$request->plan_name ? $request->plan_name : NULL,
-            'plan_year'=>$request->plan_year ? $request->plan_year : NULL,
+            'download_category_id'=>$request->download_category_id,
+            'remark' => ($request->remark != '') ? $request->remark : NULL,
             'updated_by'=>Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,            
         ];
@@ -153,12 +138,12 @@ class DownloadController extends Controller
             'ip_address' => \Request::ip(),
             'action' => 'Update',
             'module' => $this->main_module,
-            'message' => 'Proposal hase been updated',
+            'message' => 'Download hase been updated',
             'old_data' => $oldDataArr,
             'new_data' => $newDataArr,
             'other_info' => '',
         ];
         AuditLog::create($auditInfo);
-        return redirect('/admin/proposals')->with('success','User has been updated successfully.');
+        return redirect('/admin/downloads')->with('success','Download has been updated successfully.');
     }
 }

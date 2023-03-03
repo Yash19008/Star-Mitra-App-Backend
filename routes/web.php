@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\AdminAuth\SignUpAdminController;
 use App\Http\Controllers\Admin\AdminAuth\ResetPasswordAdminController;
 use App\Http\Controllers\Admin\Auth\UserAdminController;
 use App\Http\Controllers\Admin\ProposalController;
+use App\Http\Controllers\Admin\DownloadController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -50,7 +51,15 @@ Route::group(['prefix' => 'admin'], function () {
         Route::post('/proposals/insert',[ProposalController::class,'insert'])->name('proposal_admin.insert');
         Route::get('/proposals/edit/{any}',[ProposalController::class,'edit'])->name('proposal_admin.edit');
         Route::post('/proposals/update/{any}',[ProposalController::class,'update'])->name('proposal_admin.update');
-        Route::get('/proposals/information/{any}',[ProposalController::class,'proposalInfo'])->name('proposal_admin.information');
+        // Route::get('/proposals/information/{any}',[ProposalController::class,'proposalInfo'])->name('proposal_admin.information');
+
+        /********************DOWNLOADS********************/
+        Route::get('/downloads',[DownloadController::class,'index'])->name('download_admin');
+        Route::get('/downloads/add',[DownloadController::class,'add'])->name('download_admin.add');
+        Route::post('/downloads/insert',[DownloadController::class,'insert'])->name('download_admin.insert');
+        Route::get('/downloads/edit/{any}',[DownloadController::class,'edit'])->name('download_admin.edit');
+        Route::post('/downloads/update/{any}',[DownloadController::class,'update'])->name('download_admin.update');
+        Route::get('/downloads/information/{any}',[DownloadController::class,'proposalInfo'])->name('download_admin.information');
 
     });
 });

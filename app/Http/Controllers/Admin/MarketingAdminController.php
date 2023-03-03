@@ -1,0 +1,149 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\MarketingPoster;
+use App\Models\AuditLog;
+use App\Helpers\Common_function;
+use Carbon\Carbon;
+
+
+class MarketingAdminController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('admin');
+        $this->main_module = 'Marketing';
+        $current = Carbon::now();
+        $this->currentDateTime = $current->toDateTimeString();
+    }
+    public function index(Request $request){
+        $data = array('title'=>"Marketing",'main_module'=>  $this->main_module);
+
+        $data['search'] = $request->input('search');
+        $data['results'] = new MarketingPoster;
+        
+        if($data['search']!=''){
+            $data['results'] = $data['results']->where(function($query) use ($data){
+                $query->where('id','LIKE','%'.$data['search'].'%');
+            });  
+        }
+        $data['results'] =  $data['results']->orderBy('id','DESC')->paginate(10);//config('custom_config.settings.admin_pagination_limit')
+        $data['tbl'] = Common_function::encrypt('marketing_posters');
+      
+        $data['results']->appends(['search'=>$data['search']]);
+        return view('admin.marketing.marketing_posters',$data);
+    }
+    public function add()
+    {
+        $data = array('title'=>" Add Download",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/downloads/insert'),'frn_id'=>'frm_download'); 
+        $data['download_category'] = DownloadCategory::where('is_active','yes')->get();
+        return view('admin.downloads.download_edit', $data);
+    }
+    public function insert(Request $request)
+    {
+       
+        //REMOVE PASSWORD AS SOON AS GET CODE FOR OTP SEND AND LOGIN RELATED
+        $downloadValues = [
+            'download_category_id'=>$request->download_category_id,
+            'remark' => ($request->remark != '') ? $request->remark : NULL,
+            'created_at'=>$this->currentDateTime,
+            'created_by'=>Auth::guard('admin')->user()->id,
+        ];
+        $file = $request->file;     
+        
+        if($file) {
+            $fileNamePhoto = time().'_'.$file->getClientOriginalName();
+            
+            $filePath = $file->storeAs('uploads/users', $fileNamePhoto, 'public');
+            // $fileModel->save();
+
+            $downloadValues['file_name'] = $fileNamePhoto;
+        }
+        
+        $download = Download::create($downloadValues);
+
+        $newData =[
+            'download_category_id'=>$request->download_category_id,
+            'remark' => ($request->remark != '') ? $request->remark : NULL,
+            'created_at'=>$this->currentDateTime,
+            'created_by'=>Auth::guard('admin')->user()->id,
+        ];
+        $newDataArr = json_encode($newData);
+        
+        //AUDIT LOG  ENTRY FOR ACTIONS
+        $auditInfo = [
+            'user_id'=>Auth::guard('admin')->user()->id,
+            'timestamp'=>$this->currentDateTime,
+            'ip_address'=>ip2long(\Request::ip()),
+            'action'=>'Add',
+            'module'=>'Downloads',
+            'message'=>'Download newly added.',
+            'old_data'=>'',
+            'new_data'=> $newDataArr,
+            'other_info'=>'',
+        ];
+        
+        AuditLog::create($auditInfo);
+       
+        return redirect()->route('download_admin')->withInput()->withSuccess('Download has been added successfully.');
+    }
+    public function edit($id){
+        $data = array('title'=>" Edit Download", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/downloads/update/'.$id),'frn_id'=>'frm_download');
+
+        $data['download'] = Download::where('is_active','yes')->where('id','=',$id)->limit(1)->first();
+        if(!empty($data['download'])) {
+            return view('admin.downloads.download_edit', $data);
+        }
+        else{
+            return redirect('/admin/downloads');
+        }
+    }
+    public function update(Request $request,$id){
+      
+        $oldDownload = Download::where('is_active','yes')->where('id',$id)->first();
+        $oldData =  [
+            'download_category_id'=>$oldDownload->download_category_id,
+            'remark' => ($oldDownload->remark != '') ? $oldDownload->remark : NULL,
+            'created_by'=> $oldDownload->created_by,
+            'created_at'=>$oldDownload->created_at
+        ];
+        $oldDataArr = json_encode($oldData);
+        // UPDATE ARRAY
+        $update_array = array(
+            'download_category_id'=>$request->download_category_id,
+            'remark' => ($request->remark != '') ? $request->remark : NULL,
+            'updated_by'=>Auth::guard('admin')->user()->id,
+            'updated_at' => $this->currentDateTime,            
+        );
+       
+        Download::where('id','=',$id)
+                ->update($update_array);
+
+        $newData =  [
+            'download_category_id'=>$request->download_category_id,
+            'remark' => ($request->remark != '') ? $request->remark : NULL,
+            'updated_by'=>Auth::guard('admin')->user()->id,
+            'updated_at' => $this->currentDateTime,            
+        ];
+
+        $newDataArr = json_encode($newData);
+
+        //AUDIT LOG  ENTRY FOR ACTIONS
+        $auditInfo = [
+            'user_id' => Auth::guard('admin')->user()->id,
+            'timestamp' => $this->currentDateTime ,
+            'ip_address' => \Request::ip(),
+            'action' => 'Update',
+            'module' => $this->main_module,
+            'message' => 'Download hase been updated',
+            'old_data' => $oldDataArr,
+            'new_data' => $newDataArr,
+            'other_info' => '',
+        ];
+        AuditLog::create($auditInfo);
+        return redirect('/admin/downloads')->with('success','Download has been updated successfully.');
+    }
+}
