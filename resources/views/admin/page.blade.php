@@ -52,7 +52,8 @@
                             <li class="nav-item {{(@$main_module == 'Users') ? 'active' : ''}}"><a href="{{route('user_admin')}}"><i class="icon-star"></i><span class="menu-title" >Users</span></a></li>
                             <li class="nav-item {{(@$main_module == 'Proposal') ? 'active' : ''}}"><a href="{{route('proposal_admin')}}"><i class="icon-star"></i><span class="menu-title" >Proposal</span></a></li>
                             <li class="nav-item {{(@$main_module == 'Downloads') ? 'active' : ''}}"><a href="{{route('download_admin')}}"><i class="icon-star"></i><span class="menu-title" >Downloads</span></a></li>
-                            <li class="nav-item {{(@$main_module == 'Marketing') ? 'active' : ''}}"><a href="{{route('marketing_admin')}}"><i class="icon-star"></i><span class="menu-title" >Marketing Posters</span></a></li>
+                            <li class="nav-item {{(@$main_module == 'Marketing') ? 'active' : ''}}"><a href="{{route('marketing_admin')}}"><i class="icon-star"></i><span class="menu-title" >Marketing</span></a></li>
+                            <li class="nav-item {{(@$main_module == 'Sliders') ? 'active' : ''}}"><a href="{{route('slider_admin')}}"><i class="icon-star"></i><span class="menu-title" >Sliders</span></a></li>
                         </ul>
                     </div>
                 </div>
@@ -81,6 +82,25 @@
  
     <div class="sidenav-overlay"></div>
     <div class="drag-target"></div>
+    <div class="modal fade" id="delete_popup">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                <h3 class="modal-title"><i class="icon fa fa-warning"></i> Confirmation</h3>
+                    <button type="button" class="close closes" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    
+                </div>
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default pull-left closes" data-dismiss="modal">No</button>
+                    <button type="button" class="btn btn-dark confirm">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
 @stop
 
 @section('extra_js')

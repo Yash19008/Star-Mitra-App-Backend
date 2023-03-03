@@ -348,5 +348,57 @@ $(document).ready(function() {
         $(document).find('body').removeClass('menu-open');
        
     });
+     // COMMON DELETE
+     var currDeleteRowId = '';
+     var currDeleteRowThat = '';
+     $(document).on('click', '.delete', function() {
+         currDeleteRowId = $(this).closest('tr').attr('id').replace('data-', '');
+         currDeleteRowThat = $(this);
+         var module = $(this).data('module');
+         $('#delete_popup').modal('show');
+         $('.modal-body').html("<p>Are you sure you want to delete this "+module+"? You cannot recover it back.</p>");
+     });
+     $('#delete_popup .confirm').on("click", function() 
+     {
+         var tbl = $("#hdn").val();
+ 
+         form_data = new FormData();
+         form_data.append('id', currDeleteRowId);
+         form_data.append('tbl', tbl);
+         $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
+         $.ajax({
+             dataType: 'json',
+             cache: false,
+             contentType: false,
+             processData: false,
+             data: form_data,
+             type: 'post',
+             url: siteUrl + '/delete',
+             success: function(obj) 
+             {
+                 if (obj.code == 1) 
+                 {
+                     if(currDeleteRowThat.closest('.data').hasClass('not-read')) {
+                         var count = parseInt($('#contact').text() - 1);
+                         if(count > 0){
+                             $('#contact').text(count);
+                         }
+                         else{
+                             $('#contact').remove();
+                         }
+                     }                    
+                     currDeleteRowThat.closest('.data').remove();              
+                 }
+                 else {
+                     errormsg(obj.message, 5000);
+                 }
+             },
+             error: function(obj) {
+                 errormsg(csrf_error);
+             },
+         });
+         $('#delete_popup').modal('hide');
+     });
+ 
   
 });

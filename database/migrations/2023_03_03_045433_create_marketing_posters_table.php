@@ -14,7 +14,14 @@ return new class extends Migration
     public function up()
     {
         Schema::create('marketing_posters', function (Blueprint $table) {
-            $table->id();
+            $table->engine = "InnoDB";
+            $table->increments('id')->unsigned();
+            $table->string('poster')->nullable();
+            $table->text('remarks')->nullable();
+            $table->enum('is_active', ['yes', 'no'])->default('yes');
+            $table->smallInteger('created_by')->nullable();
+            $table->smallInteger('updated_by')->nullable();
+            $table->softDeletes()->nullable();
             $table->timestamps();
         });
     }

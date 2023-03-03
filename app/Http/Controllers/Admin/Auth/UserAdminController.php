@@ -243,17 +243,17 @@ class UserAdminController extends Controller
         return redirect('/admin/users')->with('success','User has been updated successfully.');
     }
    
-    public function deliveryAddressInfo($id)
+    public function UserInfo($id)
     {
-        $data = array('title' => "Delivery Address Information", 'main_module' => 'Delivery Address', 'method' => 'Information');
+        $data = array('title' => "Information", 'main_module' => 'Users', 'method' => 'Information');
 
-        $data['delivery_address'] = DeliveryAddress::where('id', $id)
+        $data['user'] = User::where('id', $id)
             ->first();
         
-        if (!empty($data['delivery_address'])) {
-            return view('admin.users.delivery_address_info', $data);
+        if (!empty($data['user'])) {
+            return view('admin.users.user_info', $data);
         } else {
-            return redirect(route('delivery_address_admin'));
+            return redirect(route('user_admin'));
         }
     }
 }

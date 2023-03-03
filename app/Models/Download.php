@@ -13,4 +13,7 @@ class Download extends Model
     protected $guarded = [
         'id'
     ];
+    public function download_category(){
+        return $this->belongsTo('App\Models\DownloadCategory', 'download_category_id');
+    }
 }

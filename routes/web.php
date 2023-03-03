@@ -9,6 +9,9 @@ use App\Http\Controllers\Admin\AdminAuth\ResetPasswordAdminController;
 use App\Http\Controllers\Admin\Auth\UserAdminController;
 use App\Http\Controllers\Admin\ProposalController;
 use App\Http\Controllers\Admin\DownloadController;
+use App\Http\Controllers\Admin\MarketingAdminController;
+use App\Http\Controllers\Admin\AjaxdeleteController;
+use App\Http\Controllers\Admin\SliderAdminController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -35,6 +38,8 @@ Route::group(['prefix' => 'admin'], function () {
     // Authenticated users
     Route::group(['middleware'=>'verifyAdminUser'], function(){
         Route::post('/status',[AjaxstatusController::class,'index'])->name('status');
+        Route::post('/delete',[AjaxdeleteController::class,'index'])->name('delete');
+
         Route::get('/profile',[ProfileController::class,'index'])->name('profile');
         Route::post('/profile/update',[ProfileController::class,'update'])->name('profile.update');  
         /********************USERS********************/
@@ -60,6 +65,26 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('/downloads/edit/{any}',[DownloadController::class,'edit'])->name('download_admin.edit');
         Route::post('/downloads/update/{any}',[DownloadController::class,'update'])->name('download_admin.update');
         Route::get('/downloads/information/{any}',[DownloadController::class,'proposalInfo'])->name('download_admin.information');
+
+        Route::get('/download-cat',[DownloadController::class,'download_cat_list'])->name('download_cat_admin');
+        Route::get('/download-cat/add',[DownloadController::class,'download_cat_add'])->name('download_cat_admin.add');
+        Route::post('/download-cat/insert',[DownloadController::class,'download_cat_insert'])->name('download_cat_admin.insert');
+        
+        /********************MARKETING POSTERS********************/
+        Route::get('/marketing-posters',[MarketingAdminController::class,'index'])->name('marketing_admin');
+        Route::get('/marketing-posters/add',[MarketingAdminController::class,'add'])->name('marketing_admin.add');
+        Route::post('/marketing-posters/insert',[MarketingAdminController::class,'insert'])->name('marketing_admin.insert');
+        Route::get('/marketing-posters/edit/{any}',[MarketingAdminController::class,'edit'])->name('marketing_admin.edit');
+        Route::post('/marketing-posters/update/{any}',[MarketingAdminController::class,'update'])->name('marketing_admin.update');
+        Route::get('/marketing-posters/information/{any}',[MarketingAdminController::class,'proposalInfo'])->name('marketing_admin.information');
+
+        /********************SLIDERS********************/
+        Route::get('/sliders',[SliderAdminController::class,'index'])->name('slider_admin');
+        Route::get('/sliders/add',[SliderAdminController::class,'add'])->name('slider_admin.add');
+        Route::post('/sliders/insert',[SliderAdminController::class,'insert'])->name('slider_admin.insert');
+        Route::get('/sliders/edit/{any}',[SliderAdminController::class,'edit'])->name('slider_admin.edit');
+        Route::post('/sliders/update/{any}',[SliderAdminController::class,'update'])->name('slider_admin.update');
+        Route::get('/sliders/information/{any}',[SliderAdminController::class,'proposalInfo'])->name('slider_admin.information');
 
     });
 });

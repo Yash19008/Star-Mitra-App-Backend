@@ -9,6 +9,7 @@ use App\Models\DownloadCategory;
 use App\Models\AuditLog;
 use App\Helpers\Common_function;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class DownloadController extends Controller
 {
@@ -26,8 +27,8 @@ class DownloadController extends Controller
         $data['results'] = new Download;
         
         if($data['search']!=''){
-            $data['results'] = $data['results']->where(function($query) use ($data){
-                $query->where('download_category_id','LIKE','%'.$data['search'].'%');
+            $data['results'] = $data['results']->whereHas('download_category',function($query) use ($data){
+                $query->where('category_name','LIKE','%'.$data['search'].'%');
             });  
         }
         $data['results'] =  $data['results']->orderBy('id','DESC')->paginate(10);//config('custom_config.settings.admin_pagination_limit')
@@ -36,11 +37,33 @@ class DownloadController extends Controller
         $data['results']->appends(['search'=>$data['search']]);
         return view('admin.downloads.downloads',$data);
     }
+    public function download_cat_list(Request $request){
+        $data = array('title'=>"Download Category List",'main_module'=>'Downloads');
+
+        $data['search'] = $request->input('search');
+        $data['results'] = new DownloadCategory;
+        
+        if($data['search']!=''){
+            $data['results'] = $data['results']->where(function($query) use ($data){
+                $query->where('id','LIKE','%'.$data['search'].'%');
+            });  
+        }
+        $data['results'] =  $data['results']->orderBy('id','DESC')->paginate(10);//config('custom_config.settings.admin_pagination_limit')
+        $data['tbl'] = Common_function::encrypt('download_categories');
+      
+        $data['results']->appends(['search'=>$data['search']]);
+        return view('admin.downloads.download_category',$data);
+    }
     public function add()
     {
         $data = array('title'=>" Add Download",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/downloads/insert'),'frn_id'=>'frm_download'); 
         $data['download_category'] = DownloadCategory::where('is_active','yes')->get();
         return view('admin.downloads.download_edit', $data);
+    }
+    public function download_cat_add()
+    {
+        $data = array('title'=>" Add Download Category",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/download-cat/insert'),'frn_id'=>'frm_download_cat'); 
+        return view('admin.downloads.download_cat_edit', $data);
     }
     public function insert(Request $request)
     {
@@ -57,7 +80,7 @@ class DownloadController extends Controller
         if($file) {
             $fileNamePhoto = time().'_'.$file->getClientOriginalName();
             
-            $filePath = $file->storeAs('uploads/users', $fileNamePhoto, 'public');
+            $filePath = $file->storeAs('uploads/downloads', $fileNamePhoto, 'public');
             // $fileModel->save();
 
             $downloadValues['file_name'] = $fileNamePhoto;
@@ -94,6 +117,7 @@ class DownloadController extends Controller
         $data = array('title'=>" Edit Download", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/downloads/update/'.$id),'frn_id'=>'frm_download');
 
         $data['download'] = Download::where('is_active','yes')->where('id','=',$id)->limit(1)->first();
+        $data['download_category'] = DownloadCategory::where('is_active','yes')->get();
         if(!empty($data['download'])) {
             return view('admin.downloads.download_edit', $data);
         }
@@ -118,6 +142,16 @@ class DownloadController extends Controller
             'updated_by'=>Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,            
         );
+        $file = $request->file;     
+        
+        if($file) {
+            $fileNamePhoto = time().'_'.$file->getClientOriginalName();
+            
+            $filePath = $file->storeAs('uploads/downloads', $fileNamePhoto, 'public');
+            // $fileModel->save();
+
+            $update_array['file_name'] = $fileNamePhoto;
+        }
        
         Download::where('id','=',$id)
                 ->update($update_array);

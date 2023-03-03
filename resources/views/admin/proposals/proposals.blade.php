@@ -68,7 +68,7 @@
                                             <td class="img-td">{{@$row->user->full_name}}</td>
                                             <td class="img-td">{{@$row->client_name}}</td>
                                             <td class="img-td">{{@$row->mobile ? @$row->mobile : '-'}}</td>
-                                            <td class="img-td">{{@$row->date ? @$row->date : '-'}}</td>
+                                            <td class="img-td">{{@$row->date ? date('d-m-Y', strtotime(@$row->date)) : '-'}}</td>
                                             <td class="img-td">{{@$row->time ? @$row->time : '-'}}</td>
                                             <td class="img-td">{{@$row->plan_name ? @$row->plan_name : '-'}}</td>
                                             <td class="img-td">{{@$row->plan_year ? @$row->plan_year : '-'}}</td>

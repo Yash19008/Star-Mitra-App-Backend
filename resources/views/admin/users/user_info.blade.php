@@ -19,54 +19,67 @@
                     <h3 style="margin-bottom:30px">Basic User Information</h3>
                         <div class="col-md-4">
                             <center>
-                                <img width="200px" height="200px" class="profile-user-img img-responsive img-circle" src="{{@$user->avatar ? asset('/storage/user/avatar/'.@$user->avatar) : asset('images/default.png')}}">
+                                <img width="150px" height="150px" class="profile-user-img img-responsive img-circle" src="{{@$user->photo ? asset('/storage/uploads/users/'.@$user->photo) : asset('images/default.png')}}">
                             </center>
                         </div>
+                        
                      
                         <div class="col-md-8">
                             <div class="row">
                                 <div class="col-md-4">
-                                    <strong>User Name</strong>
-                                    <p class="text-muted">{{@$user ? @$user->name : '-'}}</p>
+                                    <strong>Full Name</strong>
+                                    <p class="text-muted">{{@$user->full_name ? @$user->full_name : '-'}}</p>
                                 </div>
-                                <div class="col-md-4">
-                                    <strong>User Type</strong>
-                                    <p class="text-muted">{{@$user->user_type ? @$user->user_type->name : '-'}}</p>
-                                </div>
+                            
                                 <div class="col-md-4">
                                     <strong>Email</strong>
-                                    <p class="text-muted">{{@$user->email ? @$user->email : '-'}}</p>
+                                    <p class="text-muted">{{@$user->email_id ? @$user->email_id : '-'}}</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <strong>Mobile</strong>
+                                    <p class="text-muted">{{@$user->mobile_number ? @$user->mobile_number : '-'}}</p>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-4">
-                                    <strong>Mobile</strong>
-                                    <p class="text-muted">{{@$user->mobile ? @$user->mobile : '-'}}</p>
-                                </div>
-                                <div class="col-md-4">
-                                    <strong>Is Mobile Verified</strong>
-                                    <p class="text-muted">
-                                    {{@$user->is_mobil_verified ? @$user->is_mobil_verified : 0}}
-                                    </p>
+                                    <strong>Date Of Birth</strong>
+                                    <p class="text-muted">{{@$user->date_of_birth ? @$user->date_of_birth : '-'}}</p>
                                 </div>
                                 <div class="col-md-4">
                                     <strong>Address</strong>
-                                    <p class="text-muted">{{@$user->address ? @$user->address : '-'}}</p>
+                                    <p class="text-muted">
+                                    {{@$user->address ? @$user->address : '-'}}
+                                    </p>
+                                </div>
+                                <div class="col-md-4">
+                                    <strong>User Level</strong>
+                                    <p class="text-muted">{{@$user->user_level ? @$user->user_level : '-'}}</p>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-4">
-                                    <strong>Plan</strong>
-                                    <p class="text-muted">{{@$user->plan ? @$user->plan->name : '-'}}</p>
+                                    <strong>Bio</strong>
+                                    <p class="text-muted">{{@$user->bio ? @$user->bio : '-'}}</p>
                                 </div>
                                 <div class="col-md-4">
-                                    <strong>Priority</strong>
-                                    <p class="text-muted">{{@$user->coupon_amount ? @$user->coupon_amount : '-'}}</p>
+                                    <strong>Achievements</strong>
+                                    <p class="text-muted">{{@$user->achievements ? @$user->achievements : '-'}}</p>
                                 </div>
                                 <div class="col-md-4">
-                                    <strong>Created At</strong>
-                                    <p class="text-muted">{{@$user->created_at ? (@$user->created_at) : '-'}}</p>
+                                    <strong>Company Name</strong>
+                                    <p class="text-muted">{{@$user->company_name ? (@$user->company_name) : '-'}}</p>
                                 </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <strong>Gender</strong>
+                                    <p class="text-muted">{{@$user->gender ? (@$user->gender) : '-'}}</p>
+                                </div>
+                                <div class="col-md-4">
+                                <strong>Company Logo</strong>
+                                    <img width="100px" height="100px" class="profile-user-img img-responsive img-circle" src="{{@$user->company_logo ? asset('/storage/uploads/users/'.@$user->company_logo) : asset('images/default.png')}}">
+                                </div>
+                                
                             </div>
                         </div>
                       
@@ -75,48 +88,5 @@
             </div>
         </div>
     </div>
-</div>
-<div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
-        <div class="card">
-            <div class="card-body">            
-                <div class="row">                                
-                    <div class="col-sm-12">
-                    <h3>User Vehicles</h3>
-                    <table class="table table-bordered table-striped table-responsive">
-                        <thead>
-                            <tr>
-                                <th width="300">Brand</th>
-                                <th width="300">Model</th>
-                                <th width="300">Variant</th>
-                                <th width="300">Year</th>
-                                <th width="300">Type</th>
-                            </tr>
-                        </thead>       
-                        <tbody>
-                        @if(count($user_vehicle) == 0)
-                        <tr class="data">
-                            <td colspan="5" align="center">No Records Found</td>
-                        </tr>
-                        @else
-                        @foreach ($user_vehicle as $user_v)
-                        <tr>
-                            <td>{{@$user_v->brand->name }}</td>
-                            <td>{{@$user_v->model->name}}</td>
-                            <td>{{@$user_v->variant->name}}</td>
-                            <td>{{@$user_v->year}}</td>
-                            <td>{{@$user_v->type}}</td>
-                        </tr>
-                        @endforeach
-                        @endif
-                        </tbody>
-                    </table>
-                  
-                </div>
-            </div>
-        </div>
-        <!-- /.box-body -->
-    </div>
-    <!-- /.box -->
 </div>
 @stop

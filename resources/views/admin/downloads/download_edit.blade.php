@@ -37,7 +37,7 @@
                                 <div class="input-group">
                                     <div class="input-group-prepend">
                                                 <input type="hidden" name="file_name" id="file_name" value="">
-                                                <input type="file" name="file_logo" id="imagefile" accept="image/*" class="file-input">
+                                                <input type="file" name="file" id="imagefile" accept="image/*" class="file-input">
                                               
                                             </div>
                                             <input type="text" class="form-control" disabled placeholder="Upload Image" value="{{@$download->file_name}}">

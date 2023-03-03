@@ -200,283 +200,33 @@ $(function () {
         },
         "Enter only 10 digits as mobile number."
     );
-    $("#admin_login_form").validate({
+    $("#frm_marketing").validate({
         rules: {
-            mobile: {
-                required: true,
-                mobile:true
-            },
-            password:{
+            file: {
                 required: true,
             },
+           
         },
         messages: {
-            mobile: {
-                required: "Mobile number is required.",
+            file: {
+                required: "Poster upload is required.",
             },
-            password:{
-                required: 'Password is required.',
-            },
+          
         }
     });
-    $("#admin_signup_form").validate({
+    $("#frm_slider").validate({
         rules: {
-            mobile: {
-                required: true,  
-                mobile: true,
-                allowNumeric:true
-            },
-            mobile_otp: {
+            file: {
                 required: true,
-            }
+            },
+           
         },
         messages: {
-            mobile: {
-                required: "Mobile number is required.",
-                minlength:"Minimum 10 digits are required.",
-                maxlength: "Maximum 10 digits are allowed.",
+            file: {
+                required: "Poster upload is required.",
             },
-            mobile_otp: {
-                required: "OTP is required.",
-            }
-        }
-    })
-    $("#admin_reset_form").validate({
-        rules: {
-            email: {
-                required: true,
-                email:true
-            },
-            password: {
-                required: true,
-                minlength:2,
-                maxlength:10,
-            },
-            password_confirmation:{
-                equalTo: "#password",
-            },
-        },
-        messages: {
-            email: {
-                required: "Email is required.",
-                email:'Invalid email address'
-            },
-            password:{
-                required: "Password is required.",
-                minlength:'Minimum 2 characters are required.',
-                maxlength:'Maximum 10 characters are allowed.',
-            },
-            password_confirmation: {
-                equalTo:'Confirm password must match with your password.'
-            },
-        },
-    });
-    $(document).find("#frm_user_add").validate({
-        ignore: [],
-
-        rules: {
-            name:{
-                required: true,
-                maxlength: 255
-            },
-            mobile:{
-                required: true,
-                minlength:10,
-                maxlength: 10
-            },
-            email: {
-              required: true,
-              maxlength: 100,
-              email: true
-            },
-            password: {
-              //  required: true,
-                minlength:2,
-                maxlength:10
-            },
-            userlevel_id:{
-                required: true,
-            },
-        },
-        messages: {
-            name: {
-                required: 'Name  field is required.',
-                maxlength: 'Maximum 255 characters are allowed.',
-            },
-            mobile: {
-                required: 'Mobile field is required.',
-                maxlength: 'Maximum 255 characters are allowed.',
-            },
-            email: {
-                required: 'Email field is required.',
-                maxlength: 'Maximum 100 characters are allowed.',
-            },
-            password: {
-                required: 'Password field is required.',
-                minlength:'Minimum 2 characters are required.',
-                maxlength: 'Maximum 10 characters are allowed',
-            },
-            userlevel_id:{
-                required: 'User level field is required.',
-            },
-            
-        },
-    });
-    $(document).find("#frm_user_edit").validate({
-        ignore: [],
-
-        rules: {
-            name:{
-                required: true,
-                maxlength: 255
-            },
-            mobile:{
-                required: true,
-                minlength:10,
-                maxlength: 10
-            },
-            email: {
-              required: true,
-              maxlength: 100,
-              email: true
-            },
-            password: {
-                minlength:2,
-                maxlength:10
-            },
-            userlevel_id:{
-                required: true,
-            },
-        },
-        messages: {
-            name: {
-                required: 'Name  field is required.',
-                maxlength: 'Maximum 255 characters are allowed.',
-            },
-            mobile: {
-                required: 'Mobile field is required.',
-                maxlength: 'Maximum 255 characters are allowed.',
-            },
-            email: {
-                required: 'Email field is required.',
-                maxlength: 'Maximum 100 characters are allowed.',
-            },
-            password: {
-                minlength:'Minimum 2 characters are required.',
-                maxlength: 'Maximum 10 characters are allowed',
-            },
-            userlevel_id:{
-                required: 'User level field is required.',
-            },
-            
-        },
-    });
-    $("#admin_forgot_form").validate({
-        rules: {
-            email: {
-                required: true,
-                email:true
-            },
-        },
-        messages: {
-            email: {
-                required: "Email is required.",
-                email:'Invalid email address'
-            },
+          
         }
     });
-    $(document).find("#frm_category").validate({
-        rules: {
-            name:{
-                required: true,
-                maxlength: 255
-            },
-            parent_id:{
-                required: true,
-            },
-          
-        },
-        messages: {
-            name: {
-                required: 'Name  field is required.',
-                maxlength: 'Maximum 255 characters are allowed.',
-            },
-            parent_id: {
-                required: 'Parent Category field is required.',
-            },
-       
-        },
-    });
-    $(document).find("#frm_brand").validate({
-        rules: {
-            name:{
-                required: true,
-                maxlength: 255
-            },
-            type:{
-                required: true,
-            },
-          
-        },
-        messages: {
-            name: {
-                required: 'Name  field is required.',
-                maxlength: 'Maximum 255 characters are allowed.',
-            },
-            type: {
-                required: 'Type field is required.',
-            },
-       
-        },
-    });
-    $(document).find("#frm_models").validate({
-        rules: {
-            brand_id:{
-                required: true,
-            },
-            name:{
-                required: true,
-                maxlength: 255,
-            },
-          
-        },
-        messages: {
-            brand_id: {
-                required: 'Brand field is required.',
-            },
-            name: {
-                required: 'Name field is required.',
-                maxlength: 'Maximum 255 characters are allowed.',
-            },
-       
-        },
-    });
-    $(document).find("#frm_variant").validate({
-        rules: {
-            model_id:{
-                required: true,
-            },
-            name:{
-                required: true,
-                maxlength: 255,
-            },
-            type:{
-                required: true,
-            },
-          
-        },
-        messages: {
-            model_id: {
-                required: 'Model field is required.',
-            },
-            name: {
-                required: 'Name field is required.',
-                maxlength: 'Maximum 255 characters are allowed.',
-            },
-            type: {
-                required: 'Type field is required.',
-            },
-       
-        },
-    });
+  
 });
