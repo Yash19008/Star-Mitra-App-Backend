@@ -11,6 +11,11 @@
                     <a href="{{route('download_cat_admin.add')}}" class="buttons"><span>Create</span></a>
                 </span>
             </button>
+            <button class="btn btn-primary mr-2">
+                <span class="d-flex align-items-center">
+                    <a href="{{ route('download_admin') }}" data-toggle="tooltip" title="Back" class="buttons a_back">Back</a>
+                </span>
+            </button>
            
         </div>
         
@@ -46,6 +51,7 @@
                             <table id="example1" class="table table-bordered table-responsive">
                                 <thead>
                                 <tr>
+                                    <th></th>
                                     <th width="400">Category Name</th>
                                     <th width="400" class="text-center"><a>Status<i class="ml-1"></i></a></th>
                                     <th width="400"class="text-center"><a>Action<i class="ml-1"></i></a></th>
@@ -62,6 +68,11 @@
                                     @endphp
                                     @foreach($results as $key=>$row)
                                         <tr class="data module-list" id="data-{{ $row->id }}">
+                                            <td class="img-td">
+                                                <div class="">
+                                                    <img style="text-align:center;width:80px;height:60px;object-fit:contain;" src="{{ $row->thumbnail_image ?  asset('storage/uploads/downloads/'.@$row->thumbnail_image) : asset('images/default.png') }}" class="list-image-prof">
+                                                </div>
+                                            </td>
                                             <td class="img-td">{{@$row->category_name}}</td>
                                             <td class="text-center stusBtn-td">                                                
                                                 <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">
@@ -72,7 +83,7 @@
                                             </td>
                                             <td class="text-center list-action actBtn-td">
                                                 <!-- <a href="{{ url('admin/users/information/'.$row->id) }}" class="" data-toggle="tooltip" title="View"><i class="ft-eye font-medium-3 mr-2"></i></a> -->
-                                                <a href="{{ url('admin/dowbload-cat/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a>
+                                                <a href="{{ url('admin/download-cat/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a>
                                             </td>
                                         </tr>
                                     @endforeach

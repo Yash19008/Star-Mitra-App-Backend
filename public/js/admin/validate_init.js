@@ -205,13 +205,19 @@ $(function () {
             file: {
                 required: true,
             },
+            marketing_category_id:{
+                required: true
+            }
            
         },
         messages: {
             file: {
                 required: "Poster upload is required.",
             },
-          
+            marketing_category_id:{
+                required: 'Marketing category is required'
+            }
+
         }
     });
     $("#frm_slider").validate({
@@ -223,7 +229,54 @@ $(function () {
         },
         messages: {
             file: {
+                required: "Slider upload is required.",
+            },
+          
+        }
+    });
+    $("#frm_download").validate({
+        rules: {
+            file: {
+                required: true,
+            },
+            download_category_id:{
+                required: true
+            }
+           
+        },
+        messages: {
+            file: {
                 required: "Poster upload is required.",
+            },
+            download_category_id:{
+                required: 'Download category is required'
+            }
+        }
+    });
+    $("#frm_download_cat").validate({
+        rules: {
+            category_name: {
+                required: true,
+            },
+           
+        },
+        messages: {
+            category_name: {
+                required: "Category name is required.",
+            },
+          
+        }
+    });
+    $("#frm_marketing_cat").validate({
+        rules: {
+            category_name: {
+                required: true,
+            },
+           
+        },
+        messages: {
+            category_name: {
+                required: "Category name is required.",
             },
           
         }

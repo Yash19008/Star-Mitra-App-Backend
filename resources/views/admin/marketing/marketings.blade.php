@@ -11,6 +11,12 @@
                     <a href="{{route('marketing_admin.add')}}" class="buttons"><span>Create</span></a>
                 </span>
             </button>
+            <button class="btn btn-primary mr-2">
+                <span class="d-flex align-items-center">
+                   
+                    <a href="{{route('marketing_cat_admin')}}" class="buttons"><span>Marketing Categories</span></a>
+                </span>
+            </button>
         </div>
     </div>
 </div>

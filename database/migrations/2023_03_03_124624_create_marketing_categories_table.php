@@ -13,11 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('marketing_posters', function (Blueprint $table) {
+        Schema::create('marketing_categories', function (Blueprint $table) {
             $table->engine = "InnoDB";
             $table->increments('id')->unsigned();
-            $table->string('poster')->nullable();
-            $table->text('remarks')->nullable();
+            $table->string('category_name',255)->nullable();
+            $table->string('thumbnail_image',255)->nullable();
             $table->enum('is_active', ['yes', 'no'])->default('yes');
             $table->smallInteger('created_by')->nullable();
             $table->smallInteger('updated_by')->nullable();
@@ -33,6 +33,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('marketing_posters');
+        Schema::dropIfExists('marketing_categories');
     }
 };

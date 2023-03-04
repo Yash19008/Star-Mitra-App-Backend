@@ -69,6 +69,8 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('/download-cat',[DownloadController::class,'download_cat_list'])->name('download_cat_admin');
         Route::get('/download-cat/add',[DownloadController::class,'download_cat_add'])->name('download_cat_admin.add');
         Route::post('/download-cat/insert',[DownloadController::class,'download_cat_insert'])->name('download_cat_admin.insert');
+        Route::get('/download-cat/edit/{any}',[DownloadController::class,'download_cat_edit'])->name('download_cat_admin.edit');
+        Route::post('/download-cat/update/{any}',[DownloadController::class,'download_cat_update'])->name('download_cat_admin.update');
         
         /********************MARKETING POSTERS********************/
         Route::get('/marketing-posters',[MarketingAdminController::class,'index'])->name('marketing_admin');
@@ -77,6 +79,13 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('/marketing-posters/edit/{any}',[MarketingAdminController::class,'edit'])->name('marketing_admin.edit');
         Route::post('/marketing-posters/update/{any}',[MarketingAdminController::class,'update'])->name('marketing_admin.update');
         Route::get('/marketing-posters/information/{any}',[MarketingAdminController::class,'proposalInfo'])->name('marketing_admin.information');
+
+
+        Route::get('/marketing-cat',[MarketingAdminController::class,'marketing_cat_list'])->name('marketing_cat_admin');
+        Route::get('/marketing-cat/add',[MarketingAdminController::class,'marketing_cat_add'])->name('marketing_cat_admin.add');
+        Route::post('/marketing-cat/insert',[MarketingAdminController::class,'marketing_cat_insert'])->name('marketing_cat_admin.insert');
+        Route::get('/marketing-cat/edit/{any}',[MarketingAdminController::class,'marketing_cat_edit'])->name('marketing_cat_admin.edit');
+        Route::post('/marketing-cat/update/{any}',[MarketingAdminController::class,'marketing_cat_update'])->name('marketing_cat_admin.update');
 
         /********************SLIDERS********************/
         Route::get('/sliders',[SliderAdminController::class,'index'])->name('slider_admin');

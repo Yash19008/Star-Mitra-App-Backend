@@ -45,7 +45,7 @@ class DownloadController extends Controller
         
         if($data['search']!=''){
             $data['results'] = $data['results']->where(function($query) use ($data){
-                $query->where('id','LIKE','%'.$data['search'].'%');
+                $query->where('category_name','LIKE','%'.$data['search'].'%');
             });  
         }
         $data['results'] =  $data['results']->orderBy('id','DESC')->paginate(10);//config('custom_config.settings.admin_pagination_limit')
@@ -113,10 +113,54 @@ class DownloadController extends Controller
        
         return redirect()->route('download_admin')->withInput()->withSuccess('Download has been added successfully.');
     }
+    public function download_cat_insert(Request $request)
+    {
+        $downloadValues = [
+            'category_name'=>$request->category_name,
+            'created_at'=>$this->currentDateTime,
+            'created_by'=>Auth::guard('admin')->user()->id,
+        ];
+        $file = $request->file;     
+        
+        if($file) {
+            $fileNamePhoto = time().'_'.$file->getClientOriginalName();
+            
+            $filePath = $file->storeAs('uploads/downloads', $fileNamePhoto, 'public');
+            // $fileModel->save();
+
+            $downloadValues['thumbnail_image'] = $fileNamePhoto;
+        }
+        
+        $download = DownloadCategory::create($downloadValues);
+
+        $newData =[
+            'category_name'=>$request->category_name,
+            'created_at'=>$this->currentDateTime,
+            'created_by'=>Auth::guard('admin')->user()->id,
+        ];
+        $newDataArr = json_encode($newData);
+        
+        //AUDIT LOG  ENTRY FOR ACTIONS
+        $auditInfo = [
+            'user_id'=>Auth::guard('admin')->user()->id,
+            'timestamp'=>$this->currentDateTime,
+            'ip_address'=>ip2long(\Request::ip()),
+            'action'=>'Add',
+            'module'=>'Downloads',
+            'message'=>'Download category newly added.',
+            'old_data'=>'',
+            'new_data'=> $newDataArr,
+            'other_info'=>'',
+        ];
+        
+        AuditLog::create($auditInfo);
+       
+        return redirect()->route('download_cat_admin')->withInput()->withSuccess('Download category has been added successfully.');
+    }
     public function edit($id){
         $data = array('title'=>" Edit Download", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/downloads/update/'.$id),'frn_id'=>'frm_download');
 
-        $data['download'] = Download::where('is_active','yes')->where('id','=',$id)->limit(1)->first();
+        $data['download'] = Download::where('id','=',$id)->limit(1)->first();
         $data['download_category'] = DownloadCategory::where('is_active','yes')->get();
         if(!empty($data['download'])) {
             return view('admin.downloads.download_edit', $data);
@@ -179,5 +223,69 @@ class DownloadController extends Controller
         ];
         AuditLog::create($auditInfo);
         return redirect('/admin/downloads')->with('success','Download has been updated successfully.');
+    }
+    public function download_cat_edit($id){
+        $data = array('title'=>" Edit Download Category", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/download-cat/update/'.$id),'frn_id'=>'frm_download_cat');
+
+        $data['download_category'] = DownloadCategory::where('id','=',$id)->limit(1)->first();
+        if(!empty($data['download_category'])) {
+            return view('admin.downloads.download_cat_edit', $data);
+        }
+        else{
+            return redirect('/admin/download_cat');
+        }
+    }
+    public function download_cat_update(Request $request,$id){
+      
+        $oldDownload = DownloadCategory::where('is_active','yes')->where('id',$id)->first();
+        $oldData =  [
+            'category_name'=>$oldDownload->category_name,
+            'is_active'=>$oldDownload->is_active,
+            'created_by'=> $oldDownload->created_by,
+            'created_at'=>$oldDownload->created_at
+        ];
+        $oldDataArr = json_encode($oldData);
+        // UPDATE ARRAY
+        $update_array = array(
+            'category_name'=>$request->category_name,
+            'updated_by'=>Auth::guard('admin')->user()->id,
+            'updated_at' => $this->currentDateTime,            
+        );
+        $file = $request->file;     
+        
+        if($file) {
+            $fileNamePhoto = time().'_'.$file->getClientOriginalName();
+            
+            $filePath = $file->storeAs('uploads/downloads', $fileNamePhoto, 'public');
+            // $fileModel->save();
+
+            $update_array['thumbnail_image'] = $fileNamePhoto;
+        }
+        
+        DownloadCategory::where('id','=',$id)
+                ->update($update_array);
+
+        $newData =  [
+            'download_category'=>$request->download_category,
+            'updated_by'=>Auth::guard('admin')->user()->id,
+            'updated_at' => $this->currentDateTime,            
+        ];
+
+        $newDataArr = json_encode($newData);
+
+        //AUDIT LOG  ENTRY FOR ACTIONS
+        $auditInfo = [
+            'user_id' => Auth::guard('admin')->user()->id,
+            'timestamp' => $this->currentDateTime ,
+            'ip_address' => \Request::ip(),
+            'action' => 'Update',
+            'module' => $this->main_module,
+            'message' => 'Download Category hase been updated',
+            'old_data' => $oldDataArr,
+            'new_data' => $newDataArr,
+            'other_info' => '',
+        ];
+        AuditLog::create($auditInfo);
+        return redirect('/admin/download-cat')->with('success','Download category has been updated successfully.');
     }
 }

@@ -16,7 +16,8 @@ return new class extends Migration
         Schema::create('download_categories', function (Blueprint $table) {
             $table->engine = "InnoDB";
             $table->increments('id')->unsigned();
-            $table->string('category_name')->nullable();
+            $table->string('category_name',255)->nullable();
+            $table->string('thumbnail_image',255)->nullable();
             $table->enum('is_active', ['yes', 'no'])->default('yes');
             $table->smallInteger('created_by')->nullable();
             $table->smallInteger('updated_by')->nullable();
