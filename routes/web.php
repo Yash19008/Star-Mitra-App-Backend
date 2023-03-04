@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\DownloadController;
 use App\Http\Controllers\Admin\MarketingAdminController;
 use App\Http\Controllers\Admin\AjaxdeleteController;
 use App\Http\Controllers\Admin\SliderAdminController;
+use App\Http\Controllers\Admin\ProfileAdminController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -40,8 +41,11 @@ Route::group(['prefix' => 'admin'], function () {
         Route::post('/status',[AjaxstatusController::class,'index'])->name('status');
         Route::post('/delete',[AjaxdeleteController::class,'index'])->name('delete');
 
-        Route::get('/profile',[ProfileController::class,'index'])->name('profile');
-        Route::post('/profile/update',[ProfileController::class,'update'])->name('profile.update');  
+        // Route::get('/profile',[ProfileController::class,'index'])->name('profile');
+        // Route::post('/profile/update',[ProfileController::class,'update'])->name('profile.update');  
+
+        Route::get('/change-password',[ProfileAdminController::class,'index'])->name('change_pass');
+        Route::post('/change-password/update',[ProfileAdminController::class,'update'])->name('change_pass.update');  
         /********************USERS********************/
         Route::get('/users',[UserAdminController::class,'index'])->name('user_admin');
         Route::get('/users/add',[UserAdminController::class,'add'])->name('user_admin.add');

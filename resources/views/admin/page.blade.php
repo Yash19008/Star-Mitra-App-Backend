@@ -16,7 +16,7 @@
                                 <div class="user d-md-flex d-none mr-2"><span class="text-right">{{@$user->full_name}}</span></div><img class="avatar" src="{{@$user->photo ? asset('public/storage/uploads/users/'.@$user->photo) : asset('images/default.png')}}" alt="avatar" height="35" width="35">
                             </a>
                             <div class="dropdown-menu text-left dropdown-menu-right m-0 pb-0" aria-labelledby="dropdownBasic2" style="padding:0">
-                                <a class="dropdown-item" href="">
+                                <a class="dropdown-item" href="{{route('change_pass')}}">
                                     <div class="d-flex align-items-center"><i class="ft-edit mr-2"></i><span>Change Password</span></div>
                                 </a>
                                 <a class="dropdown-item" href="javascript:;" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
