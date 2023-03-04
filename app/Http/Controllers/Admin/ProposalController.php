@@ -39,7 +39,7 @@ class ProposalController extends Controller
     }
     public function add()
     {
-        $data = array('title'=>" Add User",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/proposals/insert'),'frn_id'=>'frm_user'); 
+        $data = array('title'=>" Add User",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/proposals/insert'),'frn_id'=>'frm_proposal'); 
         return view('admin.proposals.proposal_edit', $data);
     }
     public function insert(Request $request)

@@ -253,6 +253,49 @@ $(function () {
             }
         }
     });
+    $("#frm_proposal").validate({
+        rules: {
+            client_name: {
+                required: true,
+            },
+            mobile:{
+                required: true
+            },
+            date:{
+                required: true
+            },
+            time:{
+                required: true
+            },
+            plan_name:{
+                required: true
+            },
+            plan_year:{
+                required: true
+            },
+           
+        },
+        messages: {
+            client_name: {
+                required: "Client name upload is required.",
+            },
+            mobile:{
+                required: 'Mobile is required'
+            },
+            date:{
+                required: 'Date is required'
+            },
+            time:{
+                required: 'Time is required'
+            },
+            plan_name:{
+                required: 'Plan name is required'
+            },
+            plan_year:{
+                required: 'Plan year is required'
+            },
+        }
+    });
     $("#frm_download_cat").validate({
         rules: {
             category_name: {
