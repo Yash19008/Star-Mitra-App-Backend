@@ -75,7 +75,7 @@
                                                 @if($row->file_name)
                                                     <a href="{{asset('storage/uploads/downloads/'.$row->file_name.'')}}" target="_blank">Click here</a>
                                                 @else
-                                                    '-'
+                                                    -
                                                 @endif
                                             </td>
                                           
