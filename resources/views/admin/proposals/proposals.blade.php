@@ -44,13 +44,13 @@
                             <table id="example1" class="table table-bordered table-responsive">
                                 <thead>
                                 <tr>
-                                    <th width="15%">User Name</th>
-                                    <th width="12%">Client Name</th>
-                                    <th width="12%">Mobile</th>
-                                    <th width="15%">Date</th>
-                                    <th width="10%">Time</th>
-                                    <th width="15%">Plan Name</th>
-                                    <th width="10%">Plan Year</th>
+                                    <th width="200">User Name</th>
+                                    <th width="200">Client Name</th>
+                                    <th width="200">Mobile</th>
+                                    <th width="200">Date</th>
+                                    <th width="200">Time</th>
+                                    <th width="200">Plan Name</th>
+                                    <th width="200">Plan Year</th>
                                     <!-- <th width="25%"class="text-center"><a>Action<i class="ml-1"></i></a></th> -->
                                 </tr>
                                 </thead>
