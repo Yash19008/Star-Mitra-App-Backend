@@ -68,7 +68,7 @@ class Kernel extends HttpKernel
         'web_user.guest' => \App\Http\Middleware\RedirectIfWebUser::class,
         'api_user'=>\App\Http\Middleware\ApiUser::class,
         'AppUser' => \App\Http\Middleware\AppUser::class,
-        'apikey' => \App\Http\Middleware\CheckAPIkey::class,
+        'apikey' => \App\Http\Middleware\CheckAPIKey::class,
         'admin' => \App\Http\Middleware\RedirectIfNotAdmin::class,
         'admin.guest' => \App\Http\Middleware\RedirectIfAdmin::class,
         'verifyAdminUser'=>\App\Http\Middleware\VerifyAdminUser::class,
