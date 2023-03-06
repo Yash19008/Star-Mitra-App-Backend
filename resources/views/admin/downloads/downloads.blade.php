@@ -71,7 +71,13 @@
                                         <tr class="data module-list" id="data-{{ $row->id }}">
                                             <td class="img-td">{{@$row->download_category->category_name}}</td>
                                             <td class="img-td">{{@$row->remark ? @$row->remark : '-'}}</td>
-                                            <td class="img-td"><a href="{{asset('storage/uploads/downloads/'.$row->file_name.'')}}" target="_blank">Click here</a></td>
+                                            <td class="img-td">
+                                                @if($row->file_name)
+                                                    <a href="{{asset('storage/uploads/downloads/'.$row->file_name.'')}}" target="_blank">Click here</a>
+                                                @else
+                                                    '-'
+                                                @endif
+                                            </td>
                                           
                                             <td class="text-center stusBtn-td">                                                
                                                 <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">
