@@ -28,10 +28,9 @@ class LoginRequest extends FormRequest
         $arr = explode('@', $this->route()->getActionName());
         $method = $arr[1];
         switch ($method) {
-            case 'login':
+            case 'loginOTP':
                 return [
-                    'mobile' => 'required',
-                    'otp' => 'required',
+                    'mobile_number' => 'required',
                 ];
         }
         return [];

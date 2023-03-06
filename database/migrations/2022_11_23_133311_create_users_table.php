@@ -17,9 +17,7 @@ return new class extends Migration
             $table->engine = "InnoDB";
             $table->increments('id')->unsigned();
             $table->string('full_name',255)->nullable();
-            $table->integer('otp')->nullable();
             $table->string('email_id',255)->nullable();
-            $table->string('password',255)->nullable();
             $table->bigInteger('mobile_number',255)->nullable();
             $table->date('date_of_birth')->nullable();
             $table->text('address')->nullable();

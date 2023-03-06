@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests\Masters;
+namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class EntryAgeRequest extends FormRequest
+class ProfileRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -28,15 +28,15 @@ class EntryAgeRequest extends FormRequest
         $arr = explode('@', $this->route()->getActionName());
         $method = $arr[1];
         switch ($method) {
-            case 'store':
             case 'update':
                 return [
-                    'plan_id' => 'required',
-                    'from_age'=>'required',
-                    'from_unit'=>'required',
-                    'to_age'=>'required',
-                    'to_unit'=>'required',
-                    'is_active'=>'required|in:0,1',
+                    'full_name' => 'required|max:255',
+                    'email_id' => 'required|email',
+                    'mobile'=>'required|numeric',
+                    'date_of_birth'=>'required|date_format:Y-m-d',
+                    'gender'=>'required|in:male,female,other',
+                    'address'=>'required',
+                    'photo'=>'nullable'
                 ];
         }
         return [];

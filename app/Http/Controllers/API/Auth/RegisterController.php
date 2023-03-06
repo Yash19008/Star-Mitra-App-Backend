@@ -19,15 +19,14 @@ class RegisterController extends Controller
 {
     public function index(RegisterRequest $request){
 
-        $check_user = User::where('email_id','=',$request->email)
-        ->orwhere('mobile_number','=',$request->mobile)
+        $check_user = User::where('mobile_number','=',$request->mobile)
         ->where('is_active','=','1')
         ->first();
         //echo '<pre>';print_r($request->email);echo '</pre>';exit();
         
         if($request->email != ''){
             if(!empty($check_user)){
-                return response()->json(['msg'=>'Your account already exists with given email/mobile.','code' => '0']);exit;
+                return response()->json(['msg'=>'Your account already exists with given mobile number.','code' => '0']);exit;
             }
         }
         //REMOVE PASSWORD AS SOON AS GET CODE FOR OTP SEND AND LOGIN RELATED

@@ -2,7 +2,7 @@
 
 @section('title',$title)
 @section('content_header')
-<div class="row">
+<!-- <div class="row">
     <div class="col-12">
         <div class="my-3">
             <button class="btn btn-primary mr-2">
@@ -13,7 +13,7 @@
             </button>
         </div>
     </div>
-</div>
+</div> -->
 @stop
 
 @section('content')
@@ -51,7 +51,7 @@
                                     <th width="10%">Time</th>
                                     <th width="15%">Plan Name</th>
                                     <th width="10%">Plan Year</th>
-                                    <th width="25%"class="text-center"><a>Action<i class="ml-1"></i></a></th>
+                                    <!-- <th width="25%"class="text-center"><a>Action<i class="ml-1"></i></a></th> -->
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -72,10 +72,10 @@
                                             <td class="img-td">{{@$row->time ? @$row->time : '-'}}</td>
                                             <td class="img-td">{{@$row->plan_name ? @$row->plan_name : '-'}}</td>
                                             <td class="img-td">{{@$row->plan_year ? @$row->plan_year : '-'}}</td>
-                                            <td class="text-center list-action actBtn-td">
-                                                <!-- <a href="{{ url('admin/proposals/information/'.$row->id) }}" class="" data-toggle="tooltip" title="View"><i class="ft-eye font-medium-3 mr-2"></i></a> -->
+                                            <!-- <td class="text-center list-action actBtn-td">
+                                                <a href="{{ url('admin/proposals/information/'.$row->id) }}" class="" data-toggle="tooltip" title="View"><i class="ft-eye font-medium-3 mr-2"></i></a>
                                                 <a href="{{ url('admin/proposals/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a>
-                                            </td>
+                                            </td> -->
                                         </tr>
                                     @endforeach
                                 @endif

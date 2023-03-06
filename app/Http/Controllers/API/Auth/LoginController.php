@@ -22,7 +22,7 @@ class LoginController extends Controller
     public function __construct() {
         // $this->maxAttempts  = config('custom_config.maxAttempts');
         // $this->decayMinutes = config('custom_config.decayMinutes');
-       $this->middleware('auth:api', ['except' => ['login', 'register']]);
+       $this->middleware('auth:sanctum', ['except' => ['login', 'register']]);
     }
     
     /**
@@ -51,23 +51,31 @@ class LoginController extends Controller
         return response()->json($response, $status);
     }
 
-    public function login(LoginRequest $request){
+    // public function login(LoginRequest $request){
          
-        //CHECK LOGIN EMAIL AND PASSWORD WITH JWT AUTHENTICATION
-        $input = $request->only('mobile_number', 'otp');
-        $input['otp'] = '1234';
-        $input['password'] = 'admin123';
-        $user = User::where('mobile_number', $request->mobile)->first();
-        if(!$user || ($request->otp != $user->otp))
-        {
-            return $this->failure('Incorrect Mobile or OTP !', null, 500);
-        }
-        $token = explode('|', $user->createToken('auth_token')->plainTextToken, 2);
-        $user->refresh();
-        $user['token'] = $token[1];
-        return $this->success('Login Successully !!', $user, 200);
+    //     //CHECK LOGIN EMAIL AND PASSWORD WITH JWT AUTHENTICATION
+    //     $input = $request->only('mobile_number', 'otp');
+    //     $input['otp'] = '1234';
+    //     $input['password'] = 'admin123';
+    //     $user = User::where('mobile_number', $request->mobile)->first();
+    //     if(!$user || ($request->otp != $user->otp))
+    //     {
+    //         return $this->failure('Incorrect Mobile or OTP !', null, 500);
+    //     }
+    //     $token = explode('|', $user->createToken('auth_token')->plainTextToken, 2);
+    //     $user->refresh();
+    //     $user['token'] = $token[1];
+    //     return $this->success('Login Successully !!', $user, 200);
 
+    // }
+    public function login(LoginRequest $request)
+    {    
+        $user = User::where('mobile_number', $request->mobile_number)->first();
+        // $otp = $this->generateOTP();
+        // $this->sendOTP($input['mobile'], $otp);
+        return response()->json(['code' => '1','is_registered'=>$user ? 'true' : 'false','msg' => 'OTP sent successfully.']);
     }
+   
     // public function login(Request $request){
          
     //     //CHECK LOGIN EMAIL AND PASSWORD WITH JWT AUTHENTICATION

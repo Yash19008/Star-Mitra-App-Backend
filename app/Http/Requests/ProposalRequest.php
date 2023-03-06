@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests\Masters;
+namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class SumAssuredRequest extends FormRequest
+class ProposalRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -31,10 +31,10 @@ class SumAssuredRequest extends FormRequest
             case 'store':
             case 'update':
                 return [
-                    'sum_assured' => 'required|max:255',
-                    'slug' => 'required|max:255',
-                    'description'=>'required',
-                    'is_active'=>'required|in:0,1'
+                    'user_id' => 'required|numeric',
+                    'client_name' => 'required|max:255',
+                    'mobile'=>'required|numeric',
+                    'date'=>'required|date_format:Y-m-d'
                 ];
         }
         return [];

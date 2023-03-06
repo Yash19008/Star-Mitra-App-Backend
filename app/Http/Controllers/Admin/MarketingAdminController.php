@@ -156,7 +156,7 @@ class MarketingAdminController extends Controller
         return redirect()->route('marketing_cat_admin')->withInput()->withSuccess('Marketing category has been added successfully.');
     }
     public function edit($id){
-        $data = array('title'=>" Edit Marketing", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/marketing-posters/update/'.$id),'frn_id'=>'frm_marketing');
+        $data = array('title'=>" Edit Marketing", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/marketing-posters/update/'.$id),'frn_id'=>'frm_marketing_edit');
 
         $data['marketing'] = MarketingPoster::where('id','=',$id)->limit(1)->first();
         $data['marketing_category'] = MarketingCategory::where('is_active','=','yes')->get();

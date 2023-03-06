@@ -158,7 +158,7 @@ class DownloadController extends Controller
         return redirect()->route('download_cat_admin')->withInput()->withSuccess('Download category has been added successfully.');
     }
     public function edit($id){
-        $data = array('title'=>" Edit Download", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/downloads/update/'.$id),'frn_id'=>'frm_download');
+        $data = array('title'=>" Edit Download", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/downloads/update/'.$id),'frn_id'=>'frm_download_edit');
 
         $data['download'] = Download::where('id','=',$id)->limit(1)->first();
         $data['download_category'] = DownloadCategory::where('is_active','yes')->get();

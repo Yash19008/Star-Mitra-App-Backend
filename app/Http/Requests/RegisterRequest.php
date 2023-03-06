@@ -35,10 +35,10 @@ class RegisterRequest extends FormRequest
                     'password'=>'nullable',
                     'mobile'=>'required',
                     'otp'=>'nullable',
-                    'date_of_birth'=>'required',
+                    'date_of_birth'=>'date_format:Y-m-d',
                     'gender'=>'required|in:male,female,other',
                     'address'=>'nullable',
-                    'is_active'=>'required|in:0,1'
+                    'is_active'=>'required|in:no,yes'
                 ];
         }
         return [];
