@@ -18,7 +18,7 @@ return new class extends Migration
             $table->increments('id')->unsigned();
             $table->string('full_name',255)->nullable();
             $table->string('email_id',255)->nullable();
-            $table->bigInteger('mobile_number',255)->nullable();
+            $table->bigInteger('mobile_number')->nullable();
             $table->date('date_of_birth')->nullable();
             $table->text('address')->nullable();
             $table->integer('user_level')->nullable();
