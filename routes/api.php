@@ -27,15 +27,8 @@ Route::group(['middleware' => 'apikey'], function () {
     Route::post('login', [LoginController::class,'login']);//LOGIN 
     Route::post('register', [RegisterController::class,'index']);//REGISTER 
    
-   // Route::middleware('auth:sanctum')->group( function () {
+    Route::middleware('auth:sanctum')->group( function () {
         Route::post('logout', [LoginController::class,'logout']);
-        /* USER API */
-        // Route::get('user', [UserController::class, 'index']);
-        // Route::get('search_users/{any}', [UserController::class,'search_user']);
-        // Route::get('user/{id}', [UserController::class, 'show']);
-        // Route::post('user', [UserController::class, 'store']);
-        // Route::put('user/{id}', [UserController::class, 'update']);
-        // Route::get('users', [UserController::class, 'all']);
 
         /* DOWNLOAD API */
         Route::get('download-category', [DownloadController::class, 'all']);
@@ -59,5 +52,5 @@ Route::group(['middleware' => 'apikey'], function () {
          Route::post('proposal-add', [ProposalController::class, 'store']);
          Route::delete('proposal-delete/{any}', [ProposalController::class,'destroy']);
     
-    //});
+    });
 });
