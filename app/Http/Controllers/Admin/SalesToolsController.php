@@ -70,7 +70,7 @@ class SalesToolsController extends Controller
     {
         $salesValues = [
             'sales_tools_category_id'=>$request->sales_tools_category_id,
-            'remark' => ($request->remark != '') ? $request->remark : NULL,
+            'remarks' => ($request->remark != '') ? $request->remark : NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
         ];
