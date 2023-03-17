@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\MarketingAdminController;
 use App\Http\Controllers\Admin\AjaxdeleteController;
 use App\Http\Controllers\Admin\SliderAdminController;
 use App\Http\Controllers\Admin\ProfileAdminController;
+use App\Http\Controllers\Admin\SalesToolsController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -98,6 +99,22 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('/sliders/edit/{any}',[SliderAdminController::class,'edit'])->name('slider_admin.edit');
         Route::post('/sliders/update/{any}',[SliderAdminController::class,'update'])->name('slider_admin.update');
         Route::get('/sliders/information/{any}',[SliderAdminController::class,'proposalInfo'])->name('slider_admin.information');
+
+        /********************SALES TOOLS********************/
+        Route::get('/sales-tools',[SalesToolsController::class,'index'])->name('sales_admin');
+        Route::get('/sales-tools/add',[SalesToolsController::class,'add'])->name('sales_admin.add');
+        Route::post('/sales-tools/insert',[SalesToolsController::class,'insert'])->name('sales_admin.insert');
+        Route::get('/sales-tools/edit/{any}',[SalesToolsController::class,'edit'])->name('sales_admin.edit');
+        Route::post('/sales-tools/update/{any}',[SalesToolsController::class,'update'])->name('sales_admin.update');
+        Route::get('/sales-tools/information/{any}',[SalesToolsController::class,'proposalInfo'])->name('sales_admin.information');
+
+
+        Route::get('/sales-tools-cat',[SalesToolsController::class,'sales_admin_list'])->name('sales_cat_admin');
+        Route::get('/sales-tools-cat/add',[SalesToolsController::class,'sales_admin_add'])->name('sales_cat_admin.add');
+        Route::post('/sales-tools-cat/insert',[SalesToolsController::class,'sales_admin_insert'])->name('sales_cat_admin.insert');
+        Route::get('/sales-tools-cat/edit/{any}',[SalesToolsController::class,'sales_admin_edit'])->name('sales_cat_admin.edit');
+        Route::post('/sales-tools-cat/update/{any}',[SalesToolsController::class,'sales_admin_update'])->name('sales_cat_admin.update');
+
 
     });
 });

@@ -354,5 +354,51 @@ $(function () {
           
         }
     });
-  
+    $("#frm_sales_tools").validate({
+        rules: {
+            file: {
+                required: true,
+            },
+            sales_tools_category_id:{
+                required: true
+            }
+           
+        },
+        messages: {
+            file: {
+                required: "Poster upload is required.",
+            },
+            sales_tools_category_id:{
+                required: 'Sales Tools category is required'
+            }
+        }
+    });
+    $("#frm_download_edit").validate({
+        rules: {
+            download_category_id:{
+                required: true
+            }
+           
+        },
+        messages: {
+            sales_tools_category_id:{
+                required: 'Sales Tools category is required'
+            }
+        }
+    });
+    $("#frm_sales_cat").validate({
+        rules: {
+            category_name: {
+                required: true,
+            },
+           
+        },
+        messages: {
+            category_name: {
+                required: "Category name is required.",
+            },
+          
+        }
+    });
+    
 });

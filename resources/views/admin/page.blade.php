@@ -53,7 +53,9 @@
                             <li class="nav-item {{(@$main_module == 'Proposal') ? 'active' : ''}}"><a href="{{route('proposal_admin')}}"><i class="icon-star"></i><span class="menu-title" >Proposal</span></a></li>
                             <li class="nav-item {{(@$main_module == 'Downloads') ? 'active' : ''}}"><a href="{{route('download_admin')}}"><i class="icon-star"></i><span class="menu-title" >Downloads</span></a></li>
                             <li class="nav-item {{(@$main_module == 'Marketing') ? 'active' : ''}}"><a href="{{route('marketing_admin')}}"><i class="icon-star"></i><span class="menu-title" >Marketing</span></a></li>
+                            <li class="nav-item {{(@$main_module == 'SalesTools') ? 'active' : ''}}"><a href="{{route('sales_admin')}}"><i class="icon-star"></i><span class="menu-title" >Sales Tools</span></a></li>
                             <li class="nav-item {{(@$main_module == 'Sliders') ? 'active' : ''}}"><a href="{{route('slider_admin')}}"><i class="icon-star"></i><span class="menu-title" >Sliders</span></a></li>
+                            
                         </ul>
                     </div>
                 </div>

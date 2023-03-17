@@ -9,6 +9,8 @@ use App\Http\Controllers\API\DownloadController as DownloadController;
 use App\Http\Controllers\API\MarketingController as MarketingController;
 use App\Http\Controllers\API\ProposalController as ProposalController;
 use App\Http\Controllers\API\ProfileController as ProfileController;
+use App\Http\Controllers\API\SalesToolsController as SalesToolsController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -51,6 +53,11 @@ Route::group(['middleware' => 'apikey'], function () {
 
          Route::post('proposal-add', [ProposalController::class, 'store']);
          Route::delete('proposal-delete/{any}', [ProposalController::class,'destroy']);
+
+         /* SALES TOOLS API */
+         Route::get('sales-tools-category', [SalesToolsController::class, 'all']);
+         Route::get('sales-tools-category-active', [SalesToolsController::class, 'activeSalesToolCategory']);
+         Route::get('sales-tools-categorywise/{any}', [SalesToolsController::class, 'categoryWiseSalesTool']);
     
     });
 });
