@@ -74,6 +74,6 @@ class RegisterController extends Controller
         ];
         
         AuditLog::create($auditInfo);
-        return response()->json(['code' => '1','msg' => 'Registered successfully.']);
+        return response()->json(['code' => '1','msg' => 'Registered successfully.','user'=> $user ? $user : '']);
     }
 }

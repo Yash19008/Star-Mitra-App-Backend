@@ -31,6 +31,7 @@ class LoginRequest extends FormRequest
             case 'loginOTP':
                 return [
                     'mobile_number' => 'required',
+                    'firebase_id'=>'required',
                 ];
         }
         return [];
