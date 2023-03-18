@@ -64,7 +64,7 @@ class MarketingController extends Controller
             array_push($arr,array(
                 'id'=>$value->id,
                 'marketing_category_id'=>$value->marketing_category_id,
-                'category_name'=>$value->download_category->category_name,
+                'category_name'=>$value->marketing_category->category_name,
                 'poster'=>$value->poster ? asset('storage/uploads/downloads/'.$value->poster) : '',
                 'remarks'=>$value->remarks ? $value->remarks : NULL,
                 'is_active'=>$value->is_active,
