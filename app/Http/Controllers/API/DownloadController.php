@@ -25,18 +25,53 @@ class DownloadController extends Controller
     public function activeDownloadCategory() {
         $query = $this->query();
         $query = $query->where('is_active', 'yes')->get();
-        return $this->success('Download Category active List', $query, 200);
+        $arr = [];
+        foreach ($query as $key => $value) {
+            array_push($arr,array(
+                'id'=>$value->id,
+                'category_name'=>$value->category_name,
+                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/downloads/'.$value->thumbnail_image) : '',
+                'is_active'=>$value->is_active,
+                'created_by'=>$value->created_by,
+                'created_at'=>$value->created_at
+            ));
+        }
+        return $this->sendSuccessResponse($arr);
+       // return $this->success('Download Category active List', $query, 200);
     }
     public function all() {
         $query = $this->query();
         $query = $query->get();
-        return $this->success('Download Category List', $query, 200);
+        $arr = [];
+        foreach ($query as $key => $value) {
+            array_push($arr,array(
+                'id'=>$value->id,
+                'category_name'=>$value->category_name,
+                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/downloads/'.$value->thumbnail_image) : '',
+                'is_active'=>$value->is_active,
+                'created_by'=>$value->created_by,
+                'created_at'=>$value->created_at
+            ));
+        }
+        return $this->sendSuccessResponse($arr);
+        //return $this->success('Download Category List', $query, 200);
     }
     public function categoryWiseDownload($id) {
         //PASS ID OF DOWNLOAD CATEGORY ID FOR WHICH WE NEED DOWNLOADS DATA 
         $data = Download::where('download_category_id','=',$id)->get();
-        
-        return $this->success('Downloads List', $data, 200);
+        $arr = [];
+        foreach ($data as $key => $value) {
+            array_push($arr,array(
+                'id'=>$value->id,
+                'category_name'=>$value->category_name,
+                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/downloads/'.$value->thumbnail_image) : '',
+                'is_active'=>$value->is_active,
+                'created_by'=>$value->created_by,
+                'created_at'=>$value->created_at
+            ));
+        }
+        return $this->sendSuccessResponse($arr);
+       // return $this->success('Downloads List', $data, 200);
     }
     public function getTableColumn()
     {

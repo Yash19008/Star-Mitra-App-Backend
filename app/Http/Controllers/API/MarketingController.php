@@ -25,18 +25,53 @@ class MarketingController extends Controller
     public function activeMarketingCategory() {
         $query = $this->query();
         $query = $query->where('is_active', 'yes')->get();
-        return $this->success('Marketing Category active List', $query, 200);
+        $arr = [];
+        foreach ($query as $key => $value) {
+            array_push($arr,array(
+                'id'=>$value->id,
+                'category_name'=>$value->category_name,
+                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/marketing/'.$value->thumbnail_image) : '',
+                'is_active'=>$value->is_active,
+                'created_by'=>$value->created_by,
+                'created_at'=>$value->created_at
+            ));
+        }
+        return $this->sendSuccessResponse($arr);
+      //  return $this->success('Marketing Category active List', $query, 200);
     }
     public function all() {
         $query = $this->query();
         $query = $query->get();
-        return $this->success('Marketing Category List', $query, 200);
+        $arr = [];
+        foreach ($query as $key => $value) {
+            array_push($arr,array(
+                'id'=>$value->id,
+                'category_name'=>$value->category_name,
+                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/marketing/'.$value->thumbnail_image) : '',
+                'is_active'=>$value->is_active,
+                'created_by'=>$value->created_by,
+                'created_at'=>$value->created_at
+            ));
+        }
+        return $this->sendSuccessResponse($arr);
+      //  return $this->success('Marketing Category List', $query, 200);
     }
     public function categoryWiseMarketing($id) {
         //PASS ID OF MARKETING CATEGORY ID FOR WHICH WE NEED MARKETING DATA 
         $data = MarketingPoster::where('marketing_category_id','=',$id)->get();
-        
-        return $this->success('Marketing List', $data, 200);
+        $arr = [];
+        foreach ($data as $key => $value) {
+            array_push($arr,array(
+                'id'=>$value->id,
+                'category_name'=>$value->category_name,
+                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/marketing/'.$value->thumbnail_image) : '',
+                'is_active'=>$value->is_active,
+                'created_by'=>$value->created_by,
+                'created_at'=>$value->created_at
+            ));
+        }
+        return $this->sendSuccessResponse($arr);
+        //return $this->success('Marketing List', $data, 200);
     }
     public function getTableColumn()
     {

@@ -34,11 +34,11 @@
                                         <input type="hidden" name="photo" id="photo" value="">
                                         <input type="file" name="file" id="imagefile" accept="image/*" required class="file-input">
                                         <span class="input-group-addon file-input-img-span" style="overflow: hidden;">
-                                            <img src="{{ @$marketing->thumbnai_image ? asset('storage/uploads/marketings/'.@$marketing->thumbnai_image) : asset('images/default.png') }}" height="30">
+                                            <img src="{{ @$marketing->thumbnail_image ? asset('storage/uploads/marketing/'.@$marketing->thumbnail_image) : asset('images/default.png') }}" height="30">
                                         </span>
                                     </div>
-                                    <input type="text" class="form-control" disabled placeholder="Upload Image" value="{{@$marketing->thumbnai_image}}">
-                                    <input type="hidden" name="oldPhoto" value="{{@$marketing->thumbnai_image}}">
+                                    <input type="text" class="form-control" disabled placeholder="Upload Image" value="{{@$marketing->thumbnail_image}}">
+                                    <input type="hidden" name="oldPhoto" value="{{@$marketing->thumbnail_image}}">
                                     <div class="input-group-append">
                                         <button class="file-input-browse btn btn-dark" type="button"><i class="glyphicon glyphicon-search"></i> Browse</button>
                                     </div>

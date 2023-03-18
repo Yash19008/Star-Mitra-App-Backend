@@ -25,17 +25,52 @@ class SalesToolsController extends Controller
     public function activeSalesToolCategory() {
         $query = $this->query();
         $query = $query->where('is_active', 'yes')->get(); 
+        $arr = [];
+        foreach ($query as $key => $value) {
+            array_push($arr,array(
+                'id'=>$value->id,
+                'category_name'=>$value->category_name,
+                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/sales_tools/'.$value->thumbnail_image) : '',
+                'is_active'=>$value->is_active,
+                'created_by'=>$value->created_by,
+                'created_at'=>$value->created_at
+            ));
+        }
+        return $this->sendSuccessResponse($arr);
         return $this->success('Sales Tool Category active List', $query, 200);
     }
     public function all() {
         $query = $this->query();
         $query = $query->get();
+        $arr = [];
+        foreach ($query as $key => $value) {
+            array_push($arr,array(
+                'id'=>$value->id,
+                'category_name'=>$value->category_name,
+                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/sales_tools/'.$value->thumbnail_image) : '',
+                'is_active'=>$value->is_active,
+                'created_by'=>$value->created_by,
+                'created_at'=>$value->created_at
+            ));
+        }
+        return $this->sendSuccessResponse($arr);
         return $this->success('Sales Tool Category List', $query, 200);
     }
     public function categoryWiseSalesTool($id) {
         //PASS ID OF SALES CATEGORY ID FOR WHICH WE NEED DOWNLOADS DATA 
         $data = SalesTools::where('sales_tools_category_id','=',$id)->get();
-        
+        $arr = [];
+        foreach ($data as $key => $value) {
+            array_push($arr,array(
+                'id'=>$value->id,
+                'category_name'=>$value->category_name,
+                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/sales_tools/'.$value->thumbnail_image) : '',
+                'is_active'=>$value->is_active,
+                'created_by'=>$value->created_by,
+                'created_at'=>$value->created_at
+            ));
+        }
+        return $this->sendSuccessResponse($arr);
         return $this->success('Sales Tools List', $data, 200);
     }
     public function getTableColumn()
