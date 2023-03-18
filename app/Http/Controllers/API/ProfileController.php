@@ -34,6 +34,10 @@ class ProfileController extends Controller
             'is_active' => $request->is_active != '' ? $request->is_active : 'yes',
             'address'=>$request->address ? $request->address : NULL,
             'gender'=>$request->gender,
+            'bio'=>$request->bio ? $request->bio : NULL,
+            'address'=>$request->address ? $request->address : NULL,
+            'achievements'=>$request->achievements ? $request->achievements : NULL,
+            'company_name'=>$request->company_name ? $request->company_name : NULL,
             //'created_by' => Auth::user()->id,
         ];
         $oldDataArr = json_encode($oldData);
@@ -47,9 +51,14 @@ class ProfileController extends Controller
             'is_active' => $request->is_active != '' ? $request->is_active : 'yes',
             'address'=>$request->address ? $request->address : NULL,
             'gender'=>$request->gender,
+            'bio'=>$request->bio ? $request->bio : NULL,
+            'address'=>$request->address ? $request->address : NULL,
+            'achievements'=>$request->achievements ? $request->achievements : NULL,
+            'company_name'=>$request->company_name ? $request->company_name : NULL,
             //'updated_by' => Auth::user()->id,
         ];
         $photo = $request->photo;     
+        $company_logo = $request->company_logo;     
         
         if($photo) {
             $fileNamePhoto = time().'_'.$photo->getClientOriginalName();
@@ -58,6 +67,14 @@ class ProfileController extends Controller
             // $fileModel->save();
 
             $userValues['photo'] = $fileNamePhoto;
+        }
+        if($company_logo) {
+            $fileNamePhotoLogo = time().'_'.$company_logo->getClientOriginalName();
+            
+            $filePath = $company_logo->storeAs('uploads/users', $fileNamePhotoLogo, 'public');
+            // $fileModel->save();
+
+            $userValues['company_logo'] = $fileNamePhotoLogo;
         }
         User::where('id', '=', $id)->update($userValues);
 
@@ -70,6 +87,12 @@ class ProfileController extends Controller
             'is_active' => $request->is_active != '' ? $request->is_active : 'yes',
             'address'=>$request->address ? $request->address : NULL,
             'gender'=>$request->gender,
+            'bio'=>$request->bio ? $request->bio : NULL,
+            'address'=>$request->address ? $request->address : NULL,
+            'achievements'=>$request->achievements ? $request->achievements : NULL,
+            'company_name'=>$request->company_name ? $request->company_name : NULL,
+            'photo'=>$request->photo ? $fileNamePhoto : NULL,
+            'company_logo'=>$request->company_logo ? $fileNamePhotoLogo : NULL,
             //'updated_by' => Auth::user()->id,
         ];
 
@@ -99,7 +122,28 @@ class ProfileController extends Controller
     {
         try {
             $profile = User::findOrFail($id);
-            return $this->success('Profile Details', $profile, 200);
+            $array = array(
+                'id'=>$profile->id,
+                'full_name'=>$profile->full_name,
+               
+                'email_id'=>$profile->email_id,
+                'firebase_id'=>$profile->firebase_id,
+                'mobile_number'=>$profile->mobile_number,
+                'date_of_birth'=>$profile->date_of_birth,
+                'address'=>$profile->address,
+                'user_level'=>$profile->user_level,
+                'bio'=>$profile->bio,
+                'achievements'=>$profile->achievements,
+                'company_name'=>$profile->company_name,
+                'company_logo'=>$profile->company_logo ? asset('storage/uploads/users/'.$profile->company_logo) : '',
+                'photo'=>$profile->photo ? asset('storage/uploads/users/'.$profile->photo) : '',
+                'is_active'=>$profile->is_active,
+                'created_by'=>$profile->created_by,
+                'created_at'=>$profile->created_at
+            );
+          
+            return $this->sendSuccessResponse($array);
+            //return $this->success('Profile Details', $profile, 200);
         } catch (\Exception $e) {
             return $this->failure('Opps! Profile not found', null, 404);
         }

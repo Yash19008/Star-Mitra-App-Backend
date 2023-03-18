@@ -54,7 +54,7 @@ class SalesToolsController extends Controller
             ));
         }
         return $this->sendSuccessResponse($arr);
-        return $this->success('Sales Tool Category List', $query, 200);
+       // return $this->success('Sales Tool Category List', $query, 200);
     }
     public function categoryWiseSalesTool($id) {
         //PASS ID OF SALES CATEGORY ID FOR WHICH WE NEED DOWNLOADS DATA 
