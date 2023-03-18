@@ -63,8 +63,10 @@ class SalesToolsController extends Controller
         foreach ($data as $key => $value) {
             array_push($arr,array(
                 'id'=>$value->id,
-                'category_name'=>$value->category_name,
-                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/sales_tools/'.$value->thumbnail_image) : '',
+                'sales_tools_category_id'=>$value->sales_tools_category_id,
+                'category_name'=>$value->marketing_category->category_name,
+                'file_name'=>$value->file_name ? asset('storage/uploads/sales_tools/'.$value->file_name) : '',
+                'remarks'=>$value->remarks ? $value->remarks : NULL,
                 'is_active'=>$value->is_active,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at
