@@ -63,8 +63,9 @@ class DownloadController extends Controller
         foreach ($data as $key => $value) {
             array_push($arr,array(
                 'id'=>$value->id,
-                'category_name'=>$value->category_name,
-                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/downloads/'.$value->thumbnail_image) : '',
+                'download_category_id'=>$value->download_category_id,
+                'category_name'=>$value->download_category->category_name,
+                'file_name'=>$value->file_name ? asset('storage/uploads/downloads/'.$value->file_name) : '',
                 'is_active'=>$value->is_active,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at
