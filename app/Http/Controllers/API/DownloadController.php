@@ -66,6 +66,7 @@ class DownloadController extends Controller
                 'download_category_id'=>$value->download_category_id,
                 'category_name'=>$value->download_category->category_name,
                 'file_name'=>$value->file_name ? asset('storage/uploads/downloads/'.$value->file_name) : '',
+                'remark'=>$value->remark ? $value->remark : NULL,
                 'is_active'=>$value->is_active,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at
