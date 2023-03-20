@@ -20,11 +20,11 @@ class RegisterController extends Controller
     public function index(RegisterRequest $request){
 
         $check_user = User::where('mobile_number','=',$request->mobile)
-        ->where('is_active','=','1')
+        ->where('is_active','=','yes')
         ->first();
         //echo '<pre>';print_r($request->email);echo '</pre>';exit();
         
-        if($request->email != ''){
+        if($request->mobile != ''){
             if(!empty($check_user)){
                 return response()->json(['msg'=>'Your account already exists with given mobile number.','code' => '0']);exit;
             }
@@ -74,6 +74,11 @@ class RegisterController extends Controller
         ];
         
         AuditLog::create($auditInfo);
+        //User::where('mobile_number','=',$request->mobile_number)->update(['firebase_id'=>$request->firebase_id]);
+        $token = explode('|', $user->createToken('auth_token')->plainTextToken, 2);
+        $user->refresh();
+        $user['token'] = $token[1];
+        User::where('mobile_number','=',$request->mobile)->update(['session'=>$user['token']]);
         return response()->json(['code' => '1','msg' => 'Registered successfully.','user'=> $user ? $user : '']);
     }
 }

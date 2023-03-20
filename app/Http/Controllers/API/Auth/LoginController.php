@@ -74,10 +74,11 @@ class LoginController extends Controller
         // $otp = $this->generateOTP();
         // $this->sendOTP($input['mobile'], $otp);
         if($user){
-            User::where('mobile_number','=',$request->mobile_number)->update(['firebase_id'=>$request->firebase_id]);
+           
             $token = explode('|', $user->createToken('auth_token')->plainTextToken, 2);
             $user->refresh();
             $user['token'] = $token[1];
+            User::where('mobile_number','=',$request->mobile_number)->update(['firebase_id'=>$request->firebase_id,'session'=>$user['token']]);
         }
  
         return response()->json(['code' => '1','is_registered'=>$user ? 'true' : 'false','msg' => 'OTP sent successfully.','user'=> $user ? $user : '']);
