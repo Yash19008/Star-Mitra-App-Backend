@@ -43,7 +43,7 @@ Route::group(['middleware' => 'apikey'], function () {
         Route::get('marketing-categorywise/{any}', [MarketingController::class, 'categoryWiseMarketing']);
 
         /* PROPOSAL API */
-        Route::get('proposals', [ProposalController::class, 'index']);
+        Route::get('proposals/{any}', [ProposalController::class, 'index']);
         Route::post('proposal-add', [ProposalController::class, 'store']);
         Route::delete('proposal-delete/{any}', [ProposalController::class,'destroy']);
 

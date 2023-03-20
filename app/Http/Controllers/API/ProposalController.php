@@ -24,9 +24,9 @@ class ProposalController extends Controller
         $query = Proposal::select($this->getTableColumn());
         return $query;
     }
-    public function index(){
+    public function index($id){
         $searchSortService = new SearchSortService();
-        $query = $this->query()->orderBy('client_name','ASC');
+        $query = $this->query()->where('user_id',$id)->orderBy('client_name','ASC');
         $tablesColumns = $this->getTableColumn();
         $query = $searchSortService->search($query, $tablesColumns, \Request::get('search'));
         $query = $searchSortService->sort($query, $tablesColumns, \Request::get('sort'), 'client_name');
