@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\AjaxdeleteController;
 use App\Http\Controllers\Admin\SliderAdminController;
 use App\Http\Controllers\Admin\ProfileAdminController;
 use App\Http\Controllers\Admin\SalesToolsController;
+use App\Http\Controllers\webpageController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -26,6 +27,7 @@ use App\Http\Controllers\Admin\SalesToolsController;
 */
 
 Route::get('/', [LoginAdminController::class,'showLoginForm'])->name('login_admin.showform');
+Route::get('/privacy-policy', [webpageController::class,'index'])->name('privacy_policy');
 Route::group(['prefix' => 'admin'], function () {
     Route::get('/', [LoginAdminController::class,'showLoginForm'])->name('show_login');
     Route::get('/login', [LoginAdminController::class,'showLoginForm'])->name('login_admin.login');
