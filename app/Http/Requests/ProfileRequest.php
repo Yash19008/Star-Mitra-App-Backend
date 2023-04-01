@@ -34,7 +34,7 @@ class ProfileRequest extends FormRequest
                     'email_id' => 'required|email',
                     'mobile'=>'required|numeric',
                     'date_of_birth'=>'required|date_format:Y-m-d',
-                    'gender'=>'required|in:male,female,other',
+                    'gender'=>'in:male,female,other',
                     'address'=>'required',
                     'photo'=>'nullable'
                 ];
