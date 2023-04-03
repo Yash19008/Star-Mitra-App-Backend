@@ -38,6 +38,12 @@ class ProfileController extends Controller
             'address'=>$request->address ? $request->address : NULL,
             'achievements'=>$request->achievements ? $request->achievements : NULL,
             'company_name'=>$request->company_name ? $request->company_name : NULL,
+            'short_description' => $request->short_description ? $request->short_description : NULL,
+            'facebook' => $request->facebook ? $request->facebook : NULL,
+            'whatsapp' => $request->whatsapp ? $request->whatsapp : NULL,
+            'twitter' => $request->twitter ? $request->twitter : NULL,
+            'linkedin' => $request->linkedin ? $request->linkedin : NULL,
+            'instagram' => $request->instagram ? $request->instagram : NULL,
             //'created_by' => Auth::user()->id,
         ];
         $oldDataArr = json_encode($oldData);
@@ -55,6 +61,12 @@ class ProfileController extends Controller
             'address'=>$request->address ? $request->address : NULL,
             'achievements'=>$request->achievements ? $request->achievements : NULL,
             'company_name'=>$request->company_name ? $request->company_name : NULL,
+            'short_description' => $request->short_description ? $request->short_description : NULL,
+            'facebook' => $request->facebook ? $request->facebook : NULL,
+            'whatsapp' => $request->whatsapp ? $request->whatsapp : NULL,
+            'twitter' => $request->twitter ? $request->twitter : NULL,
+            'linkedin' => $request->linkedin ? $request->linkedin : NULL,
+            'instagram' => $request->instagram ? $request->instagram : NULL,
             //'updated_by' => Auth::user()->id,
         ];
         $photo = $request->photo;     

@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\ProposalController;
 use App\Http\Controllers\Admin\DownloadController;
 use App\Http\Controllers\Admin\MarketingAdminController;
 use App\Http\Controllers\Admin\AjaxdeleteController;
+use App\Http\Controllers\VcardController;
 use App\Http\Controllers\Admin\SliderAdminController;
 use App\Http\Controllers\Admin\ProfileAdminController;
 use App\Http\Controllers\Admin\SalesToolsController;
@@ -27,7 +28,8 @@ use App\Http\Controllers\webpageController;
 */
 
 Route::get('/', [LoginAdminController::class,'showLoginForm'])->name('login_admin.showform');
-Route::get('/privacy-policy', [webpageController::class,'index'])->name('privacy_policy');
+Route::get('/vcards/{id}/{user_id}', [VcardController::class,'index'])->name('vcard');
+Route::get('/privacy-policy', [webpageController::class,'VcardController'])->name('privacy_policy');
 Route::group(['prefix' => 'admin'], function () {
     Route::get('/', [LoginAdminController::class,'showLoginForm'])->name('show_login');
     Route::get('/login', [LoginAdminController::class,'showLoginForm'])->name('login_admin.login');
