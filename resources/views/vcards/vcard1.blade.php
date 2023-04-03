@@ -171,6 +171,7 @@
 
 
         {{--achievements--}}
+        @if(@$user->achievements)
         <div class="vcard-two__testimonial mt-3 py-3 position-relative px-3">
             <h4 class="vcard-two-heading text-center pb-4">Achievements</h4>
             <div class="container">
@@ -190,6 +191,7 @@
                 </div>
             </div>
         </div>
+        @endif
 
         {{--qr code--}}
         <!-- <div class="vcard-two__qr-code py-3 position-relative px-3">
