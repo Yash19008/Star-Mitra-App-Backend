@@ -41,13 +41,13 @@
                     <img src="{{@$user->photo ? asset('storage/uploads/users/'.@$user->photo) : asset('images/default.png')}}" width="150px"
                          class="pro-img me-sm-4 rounded-circle mb-4"/>
                     <div>
-                        <h3 class="big-title">{{@$user->company_name}}</h3>
-                        <p class="small-title">{{@$user->short_description}}</p>
+                        <h3 class="big-title">{{@$user->company_name ? @$user->company_name : ''}}</h3>
+                        <p class="small-title">{{@$user->short_description ? @$user->short_description : ''}}</p>
                     </div>
 
                 </div>
                 <div class="d-flex align-items-center ">
-                    <span class="pt-2 px-2 profile-description"> {{@$user->bio}}</span>
+                    <span class="pt-2 px-2 profile-description"> {{@$user->bio ? @$user->bio : ''}}</span>
                 </div>
                 <br>
             </div>
