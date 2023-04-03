@@ -52,6 +52,7 @@
                 <br>
             </div>
             {{--social-icon--}}
+            @if(@$user->facebook || @$user->instagram || @$user->linkedin || @$user->whatsapp || @$user->twitter)
             <div class="container">
                 <div class="social-section pb-4 px-sm-5">
                     <div class="social-icon">
@@ -73,6 +74,7 @@
                     </div>
                 </div>
             </div>
+            @endif
 
             {{--about-section--}}
             <div class="container">
