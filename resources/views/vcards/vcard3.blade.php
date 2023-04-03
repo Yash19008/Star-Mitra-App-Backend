@@ -46,10 +46,12 @@
                     </div>
 
                 </div>
+                @if(@$user->bio)
                 <div class="d-flex align-items-center ">
                     <span class="pt-2 px-2 profile-description"> {{@$user->bio ? @$user->bio : ''}}</span>
                 </div>
                 <br>
+                @endif
             </div>
             {{--social-icon--}}
             @if(@$user->facebook || @$user->instagram || @$user->linkedin || @$user->whatsapp || @$user->twitter)
