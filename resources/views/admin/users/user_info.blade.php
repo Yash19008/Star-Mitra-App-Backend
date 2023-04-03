@@ -76,10 +76,42 @@
                                     <p class="text-muted">{{@$user->gender ? (@$user->gender) : '-'}}</p>
                                 </div>
                                 <div class="col-md-4">
-                                <strong>Company Logo</strong>
+                                    <strong>Company Logo</strong>
+                                    @if(@$user->company_logo)
                                     <img width="100px" height="100px" class="profile-user-img img-responsive img-circle" src="{{@$user->company_logo ? asset('/storage/uploads/users/'.@$user->company_logo) : asset('images/default.png')}}">
+                                    @else
+                                    '-'
+                                    @endif
                                 </div>
-                                
+                                <div class="col-md-4">
+                                    <strong>Short Description</strong>
+                                    <p class="text-muted">{{@$user->short_description ? (@$user->short_description) : '-'}}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <strong>Twitter</strong>
+                                    <p class="text-muted"><a href="{{@$user->twitter}}">{{@$user->twitter ? (@$user->twitter) : '-'}}</a></p>
+                                </div>
+                                <div class="col-md-4">
+                                    <strong>LinkedIn</strong>
+                                    <p class="text-muted"><a href="{{@$user->linkedin}}">{{@$user->linkedin ? (@$user->linkedin) : '-'}}</a></p>
+                                </div>
+                                <div class="col-md-4">
+                                    <strong>Instagram</strong>
+                                    <p class="text-muted"><a href="{{@$user->instagram}}">{{@$user->instagram ? (@$user->instagram) : '-'}}</a></p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <strong>Facbook</strong>
+                                    <p class="text-muted"><a href="{{@$user->facebook}}">{{@$user->facebook ? (@$user->facebook) : '-'}}</a></p>
+                                </div>
+                                <div class="col-md-4">
+                                    <strong>whatsapp</strong>
+                                    <p class="text-muted"><a href="{{@$user->whatsapp}}">{{@$user->whatsapp ? (@$user->whatsapp) : '-'}}</a></p>
+                                </div>
+                              
                             </div>
                         </div>
                       
