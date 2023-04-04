@@ -64,7 +64,7 @@ class SalesToolsController extends Controller
             array_push($arr,array(
                 'id'=>$value->id,
                 'sales_tools_category_id'=>$value->sales_tools_category_id,
-                'category_name'=>$value->marketing_category->category_name,
+                'category_name'=>$value->sales_category->category_name,
                 'file_name'=>$value->file_name ? asset('storage/uploads/sales_tools/'.$value->file_name) : '',
                 'remarks'=>$value->remarks ? $value->remarks : NULL,
                 'is_active'=>$value->is_active,
