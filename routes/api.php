@@ -10,7 +10,7 @@ use App\Http\Controllers\API\MarketingController as MarketingController;
 use App\Http\Controllers\API\ProposalController as ProposalController;
 use App\Http\Controllers\API\ProfileController as ProfileController;
 use App\Http\Controllers\API\SalesToolsController as SalesToolsController;
-
+use App\Http\Controllers\API\BugsReportController as BugsReportController;
 
 /*
 |--------------------------------------------------------------------------
@@ -58,6 +58,9 @@ Route::group(['middleware' => 'apikey'], function () {
          Route::get('sales-tools-category', [SalesToolsController::class, 'all']);
          Route::get('sales-tools-category-active', [SalesToolsController::class, 'activeSalesToolCategory']);
          Route::get('sales-tools-categorywise/{any}', [SalesToolsController::class, 'categoryWiseSalesTool']);
+
+          /* BUG API */
+        Route::post('bugs-report', [BugsReportController::class, 'store']);
     
     });
 });

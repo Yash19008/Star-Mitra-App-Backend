@@ -143,5 +143,5 @@ return [
     'succ_user_forgot_password_sent' => "We've sent the code to your mobile number.",
     'succ_user_created'=>'User has been created',
     'succ_user_updated'=>'User has been updated',
-   
+    'succ_bug_created'=>'Bug has been created',
 ];
