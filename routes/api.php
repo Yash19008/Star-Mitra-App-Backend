@@ -11,7 +11,7 @@ use App\Http\Controllers\API\ProposalController as ProposalController;
 use App\Http\Controllers\API\ProfileController as ProfileController;
 use App\Http\Controllers\API\SalesToolsController as SalesToolsController;
 use App\Http\Controllers\API\BugsReportController as BugsReportController;
-
+use App\Http\Controllers\API\HelpController as HelpController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -61,6 +61,10 @@ Route::group(['middleware' => 'apikey'], function () {
 
           /* BUG API */
         Route::post('bugs-report', [BugsReportController::class, 'store']);
+
+        Route::get('help-category', [HelpController::class, 'all']);
+        Route::get('help-active', [HelpController::class, 'activeHelpCategory']);
+        Route::get('help-helpwise/{any}', [HelpController::class, 'categoryWiseHelp']);
     
     });
 });

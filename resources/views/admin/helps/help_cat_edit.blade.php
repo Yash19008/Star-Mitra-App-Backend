@@ -22,7 +22,7 @@
                         <div class="form-group row">
                         <label for="ingredients" class="col-sm-2 control-label">Category Name<i class="text-danger">*</i></label>
                         <div class="col-sm-5">
-                                <input type='text' name="category_name"  class="form-control"  value="{{ old('category_name',@$download_category->category_name) }}" placeholder="Category Name" required>
+                                <input type='text' name="category_name"  class="form-control"  value="{{ old('category_name',@$help_category->category_name) }}" placeholder="Category Name" required>
 
                             </div>
                         </div>
@@ -34,11 +34,11 @@
                                         <input type="hidden" name="photo" id="photo" value="">
                                         <input type="file" name="file" id="imagefile" accept="image/*" required class="file-input">
                                         <span class="input-group-addon file-input-img-span" style="overflow: hidden;">
-                                            <img src="{{ @$download_category->thumbnail_image ? asset('storage/uploads/downloads/'.@$download_category->thumbnail_image) : asset('images/default.png') }}" height="30">
+                                            <img src="{{ @$help_category->thumbnail_image ? asset('storage/uploads/helps/'.@$help_category->thumbnail_image) : asset('images/default.png') }}" height="30">
                                         </span>
                                     </div>
-                                    <input type="text" class="form-control" disabled placeholder="Upload Image" value="{{@$download_category->thumbnail_image}}">
-                                    <input type="hidden" name="oldPhoto" value="{{@$download_category->thumbnail_image}}">
+                                    <input type="text" class="form-control" disabled placeholder="Upload Image" value="{{@$help_category->thumbnail_image}}">
+                                    <input type="hidden" name="oldPhoto" value="{{@$help_category->thumbnail_image}}">
                                     <div class="input-group-append">
                                         <button class="file-input-browse btn btn-dark" type="button"><i class="glyphicon glyphicon-search"></i> Browse</button>
                                     </div>

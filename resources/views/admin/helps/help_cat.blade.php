@@ -8,12 +8,12 @@
             <button class="btn btn-primary mr-2">
                 <span class="d-flex align-items-center">
                     <i class="ft-plus mr-1"></i>
-                    <a href="{{route('download_cat_admin.add')}}" class="buttons"><span>Create</span></a>
+                    <a href="{{route('help_admin_cat.add')}}" class="buttons"><span>Create</span></a>
                 </span>
             </button>
             <button class="btn btn-primary mr-2">
                 <span class="d-flex align-items-center">
-                    <a href="{{ route('download_admin') }}" data-toggle="tooltip" title="Back" class="buttons a_back">Back</a>
+                    <a href="{{ route('help_admin') }}" data-toggle="tooltip" title="Back" class="buttons a_back">Back</a>
                 </span>
             </button>
            
@@ -32,13 +32,13 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <div id="" class="dataTables_filter custom-filter">
-                                <form action="{{url('admin/download-cat')}}" method="get">
+                                <form action="{{url('admin/help-cat')}}" method="get">
                                 <div class="justify-content-end row" style="margin-right:2px;margin-bottom:10px">
                                         <input type="text" class="form-control input-crtl search-box col-sm-3" name="search" value="{{@$search}}" placeholder="Search by category" style="font-size:14px;line-height:1.0;box-shadow:none;">
                                         <button class="btn btn-default" style="width: 39px;border:1px solid #ced4da;border-top-left-radius: unset;border-bottom-left-radius: unset;" type="submit"><i class="fa fa-search"></i></button>
                                         @if(@$search!='')
                                         <div class="ml-1" style="width:auto;">
-                                            <a href="{{url('admin/download-cat')}}" class="btn btn-dark btn-md btn-block">ALL</a>
+                                            <a href="{{url('admin/help-cat')}}" class="btn btn-dark btn-md btn-block">ALL</a>
                                         </div>
                                         @endif
                                     </div>
@@ -83,7 +83,7 @@
                                             </td>
                                             <td class="text-center list-action actBtn-td">
                                                 <!-- <a href="{{ url('admin/users/information/'.$row->id) }}" class="" data-toggle="tooltip" title="View"><i class="ft-eye font-medium-3 mr-2"></i></a> -->
-                                                <a href="{{ url('admin/download-cat/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a>
+                                                <a href="{{ url('admin/help-cat/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a>
                                             </td>
                                         </tr>
                                     @endforeach

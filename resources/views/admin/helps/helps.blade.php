@@ -8,13 +8,13 @@
             <button class="btn btn-primary mr-2">
                 <span class="d-flex align-items-center">
                     <i class="ft-plus mr-1"></i>
-                    <a href="{{route('download_admin.add')}}" class="buttons"><span>Create</span></a>
+                    <a href="{{route('help_admin.add')}}" class="buttons"><span>Create</span></a>
                 </span>
             </button>
             <button class="btn btn-primary mr-2">
                 <span class="d-flex align-items-center">
                    
-                    <a href="{{route('download_cat_admin')}}" class="buttons"><span>Download Categories</span></a>
+                    <a href="{{route('help_admin_cat')}}" class="buttons"><span>Help Categories</span></a>
                 </span>
             </button>
         </div>
@@ -32,13 +32,13 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <div id="" class="dataTables_filter custom-filter">
-                                <form action="{{url('admin/downloads')}}" method="get">
+                                <form action="{{url('admin/helps')}}" method="get">
                                 <div class="justify-content-end row" style="margin-right:2px;margin-bottom:10px">
                                         <input type="text" class="form-control input-crtl search-box col-sm-3" name="search" value="{{@$search}}" placeholder="Search by category" style="font-size:14px;line-height:1.0;box-shadow:none;">
                                         <button class="btn btn-default" style="width: 39px;border:1px solid #ced4da;border-top-left-radius: unset;border-bottom-left-radius: unset;" type="submit"><i class="fa fa-search"></i></button>
                                         @if(@$search!='')
                                         <div class="ml-1" style="width:auto;">
-                                            <a href="{{url('admin/downloads')}}" class="btn btn-dark btn-md btn-block">ALL</a>
+                                            <a href="{{url('admin/helps')}}" class="btn btn-dark btn-md btn-block">ALL</a>
                                         </div>
                                         @endif
                                     </div>
@@ -51,9 +51,9 @@
                             <table id="example1" class="table table-bordered table-responsive">
                                 <thead>
                                 <tr>
-                                    <th width="200">Download Category</th>
+                                    <th width="200">Help Category</th>
+                                    <th width="200">Title</th>
                                     <th width="200">Remark</th>
-                                    <th width="200">File</th>
                                     <th width="200" class="text-center"><a>Status<i class="ml-1"></i></a></th>
                                     <th width="200"class="text-center"><a>Action<i class="ml-1"></i></a></th>
                                 </tr>
@@ -69,15 +69,9 @@
                                     @endphp
                                     @foreach($results as $key=>$row)
                                         <tr class="data module-list" id="data-{{ $row->id }}">
-                                            <td class="img-td">{{@$row->download_category->category_name}}</td>
+                                            <td class="img-td">{{@$row->help_category->category_name}}</td>
+                                            <td class="img-td">{{@$row->title ? @$row->title : '-'}}</td>
                                             <td class="img-td">{{@$row->remark ? @$row->remark : '-'}}</td>
-                                            <td class="img-td">
-                                                @if($row->file_name)
-                                                    <a href="{{asset('storage/uploads/downloads/'.$row->file_name.'')}}" target="_blank">Click here</a>
-                                                @else
-                                                    -
-                                                @endif
-                                            </td>
                                           
                                             <td class="text-center stusBtn-td">                                                
                                                 <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">
@@ -88,7 +82,7 @@
                                             </td>
                                             <td class="text-center list-action actBtn-td">
                                                 <!-- <a href="{{ url('admin/users/information/'.$row->id) }}" class="" data-toggle="tooltip" title="View"><i class="ft-eye font-medium-3 mr-2"></i></a> -->
-                                                <a href="{{ url('admin/downloads/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a>
+                                                <a href="{{ url('admin/helps/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a>
                                                 <a href="javascript:;" class="delete" data-toggle="tooltip" data-module="{{@$main_module}}"  title="Delete"><i class="ft-trash-2 font-medium-3 mr-2"></i></a>
                                             </td>
                                         </tr>

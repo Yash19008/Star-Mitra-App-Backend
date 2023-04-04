@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\SliderAdminController;
 use App\Http\Controllers\Admin\ProfileAdminController;
 use App\Http\Controllers\Admin\SalesToolsController;
 use App\Http\Controllers\webpageController;
+use App\Http\Controllers\Admin\HelpAdminController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -119,6 +120,18 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('/sales-tools-cat/edit/{any}',[SalesToolsController::class,'sales_admin_edit'])->name('sales_cat_admin.edit');
         Route::post('/sales-tools-cat/update/{any}',[SalesToolsController::class,'sales_admin_update'])->name('sales_cat_admin.update');
 
+        Route::get('/help-cat',[HelpAdminController::class,'help_admin_list'])->name('help_admin_cat');
+        Route::get('/help-cat/add',[HelpAdminController::class,'help_admin_add'])->name('help_admin_cat.add');
+        Route::post('/help-cat/insert',[HelpAdminController::class,'help_admin_insert'])->name('help_admin_cat.insert');
+        Route::get('/help-cat/edit/{any}',[HelpAdminController::class,'help_admin_edit'])->name('help_admin_cat.edit');
+        Route::post('/help-cat/update/{any}',[HelpAdminController::class,'help_admin_update'])->name('help_admin_cat.update');
+
+        Route::get('/helps',[HelpAdminController::class,'index'])->name('help_admin');
+        Route::get('/helps/add',[HelpAdminController::class,'add'])->name('help_admin.add');
+        Route::post('/helps/insert',[HelpAdminController::class,'insert'])->name('help_admin.insert');
+        Route::get('/helps/edit/{any}',[HelpAdminController::class,'edit'])->name('help_admin.edit');
+        Route::post('/helps/update/{any}',[HelpAdminController::class,'update'])->name('help_admin.update');
+        Route::get('/helps/information/{any}',[HelpAdminController::class,'proposalInfo'])->name('help_admin.information');
 
     });
 });
