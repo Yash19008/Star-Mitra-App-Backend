@@ -30,10 +30,19 @@ class BugsReportController extends Controller
             'user_id' => ($request->user_id != '') ? $request->user_id : NULL,
             'timestamp' =>  $this->currentDateTime,
             'remarks' => ($request->remarks !='' ? $request->remarks : NULL),
-            'attachment' => ($request->attachment !='' ? $request->attachment : NULL),
             'is_active' => ($request->is_active !='' ? $request->is_active : 'yes'),
             'created_by'=>Auth::user()->id,
         ];
+        $file = $request->file;     
+        
+        if($file) {
+            $fileNamePhoto = time().'_'.$file->getClientOriginalName();
+            
+            $filePath = $file->storeAs('uploads/bugs', $fileNamePhoto, 'public');
+            // $fileModel->save();
+
+            $bugValues['attachment'] = $fileNamePhoto;
+        }
 
         $bug = Bugs::create($bugValues);
      
@@ -41,7 +50,7 @@ class BugsReportController extends Controller
             'user_id' => ($request->user_id != '') ? $request->user_id : NULL,
             'timestamp' =>  $this->currentDateTime,
             'remarks' => ($request->remarks !='' ? $request->remarks : NULL),
-            'attachment' => ($request->attachment !='' ? $request->attachment : NULL),
+            'attachment' => ($request->attachment !='' ? $fileNamePhoto : NULL),
             'is_active' => ($request->is_active !='' ? $request->is_active : 'yes'),
             'created_by'=>Auth::user()->id,
         ];

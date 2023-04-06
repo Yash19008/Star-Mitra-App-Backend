@@ -20,8 +20,8 @@
                     <div class="card-body">
                         <!-- ./form sub header-->
                         <div class="form-group row">
-                        <label for="ingredients" class="col-sm-2 control-label">Category Name<i class="text-danger">*</i></label>
-                        <div class="col-sm-5">
+                            <label for="ingredients" class="col-sm-2 control-label">Category Name<i class="text-danger">*</i></label>
+                            <div class="col-sm-5">
                                 <input type='text' name="category_name"  class="form-control"  value="{{ old('category_name',@$help_category->category_name) }}" placeholder="Category Name" required>
 
                             </div>

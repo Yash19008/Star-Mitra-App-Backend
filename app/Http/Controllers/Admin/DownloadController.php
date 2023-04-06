@@ -171,7 +171,7 @@ class DownloadController extends Controller
     }
     public function update(Request $request,$id){
       
-        $oldDownload = Download::where('is_active','yes')->where('id',$id)->first();
+        $oldDownload = Download::where('id',$id)->first();
         $oldData =  [
             'download_category_id'=>$oldDownload->download_category_id,
             'remark' => ($oldDownload->remark != '') ? $oldDownload->remark : NULL,
@@ -237,7 +237,7 @@ class DownloadController extends Controller
     }
     public function download_cat_update(Request $request,$id){
       
-        $oldDownload = DownloadCategory::where('is_active','yes')->where('id',$id)->first();
+        $oldDownload = DownloadCategory::where('id',$id)->first();
         $oldData =  [
             'category_name'=>$oldDownload->category_name,
             'is_active'=>$oldDownload->is_active,

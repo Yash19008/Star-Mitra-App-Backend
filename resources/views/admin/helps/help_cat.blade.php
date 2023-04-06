@@ -70,7 +70,7 @@
                                         <tr class="data module-list" id="data-{{ $row->id }}">
                                             <td class="img-td">
                                                 <div class="">
-                                                    <img style="text-align:center;width:80px;height:60px;object-fit:contain;" src="{{ $row->thumbnail_image ?  asset('storage/uploads/downloads/'.@$row->thumbnail_image) : asset('images/default.png') }}" class="list-image-prof">
+                                                    <img style="text-align:center;width:80px;height:60px;object-fit:contain;" src="{{ $row->thumbnail_image ?  asset('storage/uploads/helps/'.@$row->thumbnail_image) : asset('images/default.png') }}" class="list-image-prof">
                                                 </div>
                                             </td>
                                             <td class="img-td">{{@$row->category_name}}</td>

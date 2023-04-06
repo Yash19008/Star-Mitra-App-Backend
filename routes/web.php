@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\ProfileAdminController;
 use App\Http\Controllers\Admin\SalesToolsController;
 use App\Http\Controllers\webpageController;
 use App\Http\Controllers\Admin\HelpAdminController;
+use App\Http\Controllers\Admin\BugReportAdminController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -132,6 +133,8 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('/helps/edit/{any}',[HelpAdminController::class,'edit'])->name('help_admin.edit');
         Route::post('/helps/update/{any}',[HelpAdminController::class,'update'])->name('help_admin.update');
         Route::get('/helps/information/{any}',[HelpAdminController::class,'proposalInfo'])->name('help_admin.information');
+
+        Route::get('/bugs-reports',[BugReportAdminController::class,'index'])->name('bugs_admin');
 
     });
 });

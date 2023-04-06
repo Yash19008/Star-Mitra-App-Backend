@@ -236,7 +236,7 @@ class SalesToolsController extends Controller
     }
     public function sales_admin_update(Request $request,$id){
       
-        $oldSales = SalesToolCategory::where('is_active','yes')->where('id',$id)->first();
+        $oldSales = SalesToolCategory::where('id',$id)->first();
         $oldData =  [
             'category_name'=>$oldSales->category_name,
             'is_active'=>$oldSales->is_active,

@@ -56,6 +56,7 @@
                             <li class="nav-item {{(@$main_module == 'SalesTools') ? 'active' : ''}}"><a href="{{route('sales_admin')}}"><i class="icon-star"></i><span class="menu-title" >Sales Tools</span></a></li>
                             <li class="nav-item {{(@$main_module == 'Help') ? 'active' : ''}}"><a href="{{route('help_admin')}}"><i class="icon-star"></i><span class="menu-title" >Help</span></a></li>
                             <li class="nav-item {{(@$main_module == 'Sliders') ? 'active' : ''}}"><a href="{{route('slider_admin')}}"><i class="icon-star"></i><span class="menu-title" >Sliders</span></a></li>
+                            <li class="nav-item {{(@$main_module == 'BugsReport') ? 'active' : ''}}"><a href="{{route('bugs_admin')}}"><i class="icon-star"></i><span class="menu-title" >Bugs Report</span></a></li>
                             
                         </ul>
                     </div>

@@ -53,7 +53,8 @@
                                 <tr>
                                     <th width="200">Help Category</th>
                                     <th width="200">Title</th>
-                                    <th width="200">Remark</th>
+                                    <th width="200">Description</th>
+                                    <th width="200">Video Link</th>
                                     <th width="200" class="text-center"><a>Status<i class="ml-1"></i></a></th>
                                     <th width="200"class="text-center"><a>Action<i class="ml-1"></i></a></th>
                                 </tr>
@@ -71,8 +72,8 @@
                                         <tr class="data module-list" id="data-{{ $row->id }}">
                                             <td class="img-td">{{@$row->help_category->category_name}}</td>
                                             <td class="img-td">{{@$row->title ? @$row->title : '-'}}</td>
-                                            <td class="img-td">{{@$row->remark ? @$row->remark : '-'}}</td>
-                                          
+                                            <td class="img-td">{{@$row->description ? @$row->description : '-'}}</td>
+                                            <td class="img-td">@if(@$row->video_link)<a href="{{@$row->video_link}}" target="_blank">{{@$row->video_link }}@else '-' @endif</td>
                                             <td class="text-center stusBtn-td">                                                
                                                 <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">
                                                     <input type="checkbox" class="custom-control-input switch" id="custom-switch-{{$key}}" {{$row->is_active == 'yes' ? 'checked' : ''}}>

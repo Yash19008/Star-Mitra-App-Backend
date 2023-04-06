@@ -400,5 +400,37 @@ $(function () {
           
         }
     });
+    $("#frm_help_cat").validate({
+        rules: {
+            category_name: {
+                required: true,
+            },
+           
+        },
+        messages: {
+            category_name: {
+                required: "Category name is required.",
+            },
+          
+        }
+    });
+    $("#frm_help").validate({
+        rules: {
+            help_category_id:{
+                required: true
+            },
+            title:{
+                required: true,
+                maxlength:200
+            }
+           
+        },
+        messages: {
+            help_category_id:{
+                required: 'Help category is required',
+                maxlength:"Maximum 200 characters are allowed"
+            }
+        }
+    });
     
 });

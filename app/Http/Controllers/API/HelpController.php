@@ -48,7 +48,7 @@ class HelpController extends Controller
             array_push($arr,array(
                 'id'=>$value->id,
                 'category_name'=>$value->category_name,
-                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/downloads/'.$value->thumbnail_image) : '',
+                'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/helps/'.$value->thumbnail_image) : '',
                 'is_active'=>$value->is_active,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at

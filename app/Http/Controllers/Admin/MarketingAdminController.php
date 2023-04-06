@@ -234,7 +234,7 @@ class MarketingAdminController extends Controller
     }
     public function marketing_cat_update(Request $request,$id){
       
-        $oldMarketing = MarketingCategory::where('is_active','yes')->where('id',$id)->first();
+        $oldMarketing = MarketingCategory::where('id',$id)->first();
         $oldData =  [
             'category_name'=>$oldMarketing->category_name,
             'is_active'=>$oldMarketing->is_active,
