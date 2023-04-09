@@ -84,36 +84,7 @@ class LoginController extends Controller
         return response()->json(['code' => '1','is_registered'=>$user ? 'true' : 'false','msg' => 'OTP sent successfully.','user'=> $user ? $user : '']);
     }
    
-    // public function login(Request $request){
-         
-    //     //CHECK LOGIN EMAIL AND PASSWORD WITH JWT AUTHENTICATION
-    //     $input = $request->only('mobile', 'otp');
-    //     $input['otp'] = '1234';
-    //     $input['password'] = 'admin123';
-    //     try {
-    //         $holder = User::where('mobile', $input['mobile'])->where('otp', '1234')->firstOrFail();
-          
-    //     } catch (\Exception $e) {
-    //         return $this->failure('Incorrect Mobile or OTP !', null, 500);
-    //     }
-     
-    //     $user_payload = [
-    //         'user' => $holder
-    //     ];
-    //   // echo '<pre>';print_r($input);echo '</pre>';exit();
-       
-    //     $token = JWTAuth::attempt($input);
-    //     if (!$token) {
-    //         return $this->failure('Incorrect Mobile or OTP !', null, 500);
-    //     }
-    //     $user_payload['token'] = $token;
-
-    //    // return $this->success('Login Successully !!', $user_payload, 200);
-        
-    //     User::where('id',Auth::user()->id)->update(['session'=>$token]);
-    //     return $this->sendResponse($user_payload, 'successful login', 200);
-
-    // }
+    
     public function generateNumericOTP($n)
     {
 

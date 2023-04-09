@@ -66,8 +66,9 @@ class HelpController extends Controller
                 'id'=>$value->id,
                 'help_category_id'=>$value->help_category_id,
                 'category_name'=>$value->help_category->category_name,
+                'video_link'=>$value->video_link ? $value->video_link : NULL,
                 'title'=>$value->tile ? $value->title : NULL,
-                'remarks'=>$value->remarks ? $value->remarks : NULL,
+                'description'=>$value->description ? $value->description : NULL,
                 'is_active'=>$value->is_active,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at
