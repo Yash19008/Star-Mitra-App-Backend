@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Controllers\API;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Carbon\Carbon;
+use Validator;
+use App\Models\Slider;
+use App\Services\SearchSortService;
+use Illuminate\Support\Facades\Auth;
+
+class SliderController extends Controller
+{
+    public function __construct(){
+        $this->main_module = 'Proposals';
+        $current = Carbon::now();
+        $this->currentDateTime = $current->toDateTimeString();
+    }
+  
+    public function sliders() {
+        //PASS ID OF MARKETING CATEGORY ID FOR WHICH WE NEED MARKETING DATA 
+        $data = Slider::where('is_active','=','yes')->get();
+        $arr = [];
+        foreach ($data as $key => $value) {
+            array_push($arr,array(
+                'id'=>$value->id,
+                'top_slider'=>$value->top_slider ? asset('storage/uploads/sliders/'.$value->top_slider) : '',
+                'bottom_slider'=>$value->bottom_slider ? asset('storage/uploads/sliders/'.$value->bottom_slider) : '',
+                'remarks'=>$value->remarks ? $value->remarks : NULL,
+                'is_active'=>$value->is_active,
+                'created_by'=>$value->created_by,
+                'created_at'=>$value->created_at
+            ));
+        }
+        return $this->sendSuccessResponse($arr);
+    }
+    public function getTableColumn()
+    {
+        return array("id"=>"id","top_slider" => "top_slider","bottom_slider"=>"bottom_slider",'remarks'=>'remarks','created_by'=>'created_by','created_at'=>'created_at');
+    }
+}

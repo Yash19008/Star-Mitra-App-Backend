@@ -12,6 +12,7 @@ use App\Http\Controllers\API\ProfileController as ProfileController;
 use App\Http\Controllers\API\SalesToolsController as SalesToolsController;
 use App\Http\Controllers\API\BugsReportController as BugsReportController;
 use App\Http\Controllers\API\HelpController as HelpController;
+use App\Http\Controllers\API\SliderController as SliderController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -65,6 +66,7 @@ Route::group(['middleware' => 'apikey'], function () {
         Route::get('help-category', [HelpController::class, 'all']);
         Route::get('help-active', [HelpController::class, 'activeHelpCategory']);
         Route::get('help-helpwise/{any}', [HelpController::class, 'categoryWiseHelp']);
-    
+
+        Route::get('sliders', [SliderController::class, 'sliders']);
     });
 });
