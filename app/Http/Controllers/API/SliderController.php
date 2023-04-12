@@ -25,7 +25,7 @@ class SliderController extends Controller
         foreach ($data as $key => $value) {
             array_push($arr,array(
                 'id'=>$value->id,
-                'top_slider'=>$value->top_slider ? asset('storage/uploads/sliders/'.$value->top_slider) : '',
+                'slider'=>$value->slider ? asset('storage/uploads/sliders/'.$value->slider) : '',
                 'bottom_slider'=>$value->bottom_slider ? asset('storage/uploads/sliders/'.$value->bottom_slider) : '',
                 'remarks'=>$value->remarks ? $value->remarks : NULL,
                 'is_active'=>$value->is_active,
@@ -37,6 +37,6 @@ class SliderController extends Controller
     }
     public function getTableColumn()
     {
-        return array("id"=>"id","top_slider" => "top_slider","bottom_slider"=>"bottom_slider",'remarks'=>'remarks','created_by'=>'created_by','created_at'=>'created_at');
+        return array("id"=>"id","slider" => "slider","bottom_slider"=>"bottom_slider",'remarks'=>'remarks','created_by'=>'created_by','created_at'=>'created_at');
     }
 }
