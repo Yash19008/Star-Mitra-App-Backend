@@ -78,14 +78,15 @@
 
     <script src="{{asset('adminlte/js/select2.js')}}"></script>
     <!-- Datatable js -->
-    <script src="{{ asset('js/admin/validate_init.js').'?v='.config('custom_config.css_js_version')  }}"></script>
-    <script src="{{  asset('js/admin/custom.js').'?v='.config('custom_config.css_js_version')  }}"></script>
+    
     <!-- END APEX JS-->
     <!-- BEGIN PAGE LEVEL JS-->
     
     <!-- END PAGE LEVEL JS-->
     <!-- BEGIN: Custom CSS-->
     <script src="{{asset('adminlte/js/scripts.js')}}"></script>
+    <script src="{{ asset('js/admin/validate_init.js').'?v='.config('custom_config.css_js_version')  }}"></script>
+    <script src="{{  asset('js/admin/custom.js').'?v='.config('custom_config.css_js_version')  }}"></script>
     <!-- END: Custom CSS-->
     @yield('extra_js')
     <script type="text/javascript">
