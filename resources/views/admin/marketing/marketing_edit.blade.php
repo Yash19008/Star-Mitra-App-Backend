@@ -22,12 +22,13 @@
                         <div class="form-group row">
                             <label for="ingredients" class="col-sm-2 control-label">Marketing Category<i class="text-danger">*</i></label>
                             <div class="col-sm-5">
-                            <div class="input-group">
-                                <select id="marketing_category_id" name="marketing_category_id" class="form-control" placeholder="Select marketing category">
-                                    @foreach($marketing_category as $cat)
-                                        <option value="{{ $cat->id }}" {{($cat->id == @$marketing->marketing_category_id) ? "selected" : ""}} > {{ $cat->category_name }} </option>
-                                    @endforeach
-                                </select>
+                                <div class="input-group">
+                                    <select id="marketing_category_id" name="marketing_category_id" class="form-control" placeholder="Select marketing category">
+                                        @foreach($marketing_category as $cat)
+                                            <option value="{{ $cat->id }}" {{($cat->id == @$marketing->marketing_category_id) ? "selected" : ""}} > {{ $cat->category_name }} </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
                         </div>
                         <div class="form-group row">
@@ -38,7 +39,7 @@
                                         <input type="hidden" name="photo" id="photo" value="">
                                         <input type="file" name="file" id="imagefile" accept="image/*" required class="file-input">
                                         <span class="input-group-addon file-input-img-span" style="overflow: hidden;">
-                                            <img src="{{ @$marketing->poster ? asset('storage/uploads/marketings/'.@$marketing->poster) : asset('images/default.png') }}" height="30">
+                                            <img src="{{ @$marketing->poster ? asset('storage/uploads/marketing/'.@$marketing->poster) : asset('images/default.png') }}" height="30">
                                         </span>
                                     </div>
                                     <input type="text" class="form-control" disabled placeholder="Upload Image" value="{{@$marketing->poster}}">
@@ -54,7 +55,7 @@
                         <div class="form-group row">
                             <label for="inputName" class="col-sm-2 control-label">Remarks</label>
                             <div class="col-sm-5">
-                                <textarea class="form-control" name="remarks" id="remarks">{{ old('remarks',@$poster->remarks) }}</textarea>
+                                <textarea class="form-control" name="remarks" id="remarks">{{ old('remarks',@$marketing->remarks) }}</textarea>
 
                             </div>
                         </div>
