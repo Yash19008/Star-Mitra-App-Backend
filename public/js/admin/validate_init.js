@@ -443,7 +443,7 @@ $(function () {
             help_category_id:{
                 required: 'Help category is required',
                 maxlength:"Maximum 200 characters are allowed"
-            }
+            },
             title:{
                 required: 'Title is required',
                 maxlength:"Maximum 200 characters are allowed"
