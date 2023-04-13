@@ -23,22 +23,20 @@
                             <label for="inputName" class="col-sm-2 control-label">Slider<i class="text-danger">*</i></label>
                             <div class="col-sm-5 ">
                                 <div class="input-group">
-                                    <div class="input-group-prepend">
-                                                <input type="hidden" name="photo" id="photo" value="">
-                                                <input type="file" name="file" id="imagefile" accept="image/*" required class="file-input">
-                                                <span class="input-group-addon file-input-img-span" style="overflow: hidden;">
-                                                    <img src="{{ @$slider->slider ? asset('storage/uploads/sliders/'.@$slider->slider) : asset('images/default.png') }}" height="30">
-                                                </span>
-                                            </div>
-                                            <input type="text" class="form-control" disabled placeholder="Upload Image" value="{{@$slider->slider}}">
-                                            <input type="hidden" name="oldPhoto" value="{{@$slider->slider}}">
-                                            <div class="input-group-append">
-                                                <button class="file-input-browse btn btn-dark" type="button"><i class="glyphicon glyphicon-search"></i> Browse</button>
-                                            </div>
-                                        </div>
-                                <span id="fileerr" class="help-block" style="color:red;font-size:14px;"></span>
+                                        <div class="input-group-prepend">
+                                        <input type="hidden" name="photo" id="photo" value="">
+                                        <input type="file" name="file" id="imagefile" accept="image/*" required class="file-input">
+                                        
+                                    </div>
+                                    <input type="text" class="form-control" disabled placeholder="Upload Image" value="{{@$slider->slider}}">
+                                    <input type="hidden" name="oldPhoto" value="{{@$slider->slider}}">
+                                    <div class="input-group-append">
+                                        <button class="file-input-browse btn btn-dark" type="button"><i class="glyphicon glyphicon-search"></i> Browse</button>
+                                    </div>
                                 </div>
+                                <span id="fileerr" class="help-block" style="color:red;font-size:14px;"></span>
                             </div>
+                        </div>
                         <div class="form-group row">
                             <label for="inputName" class="col-sm-2 control-label">Remarks</label>
                             <div class="col-sm-5">

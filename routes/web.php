@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\SalesToolsController;
 use App\Http\Controllers\webpageController;
 use App\Http\Controllers\Admin\HelpAdminController;
 use App\Http\Controllers\Admin\BugReportAdminController;
+use App\Http\Controllers\Admin\SliderBottomController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -98,14 +99,20 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('/marketing-cat/edit/{any}',[MarketingAdminController::class,'marketing_cat_edit'])->name('marketing_cat_admin.edit');
         Route::post('/marketing-cat/update/{any}',[MarketingAdminController::class,'marketing_cat_update'])->name('marketing_cat_admin.update');
 
-        /********************SLIDERS********************/
+        /********************TOP SLIDERS********************/
         Route::get('/sliders',[SliderAdminController::class,'index'])->name('slider_admin');
         Route::get('/sliders/add',[SliderAdminController::class,'add'])->name('slider_admin.add');
         Route::post('/sliders/insert',[SliderAdminController::class,'insert'])->name('slider_admin.insert');
         Route::get('/sliders/edit/{any}',[SliderAdminController::class,'edit'])->name('slider_admin.edit');
         Route::post('/sliders/update/{any}',[SliderAdminController::class,'update'])->name('slider_admin.update');
-        Route::get('/sliders/information/{any}',[SliderAdminController::class,'proposalInfo'])->name('slider_admin.information');
 
+        /********************BOTTOM SLIDERS********************/
+        Route::get('/bottom-sliders',[SliderBottomController::class,'index'])->name('bottom_slider_admin');
+        Route::get('/bottom-sliders/add',[SliderBottomController::class,'add'])->name('bottom_slider_admin.add');
+        Route::post('/bottom-sliders/insert',[SliderBottomController::class,'insert'])->name('bottom_slider_admin.insert');
+        Route::get('/bottom-sliders/edit/{any}',[SliderBottomController::class,'edit'])->name('bottom_slider_admin.edit');
+        Route::post('/bottom-sliders/update/{any}',[SliderBottomController::class,'update'])->name('bottom_slider_admin.update');
+        
         /********************SALES TOOLS********************/
         Route::get('/sales-tools',[SalesToolsController::class,'index'])->name('sales_admin');
         Route::get('/sales-tools/add',[SalesToolsController::class,'add'])->name('sales_admin.add');

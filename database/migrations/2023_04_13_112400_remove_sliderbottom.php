@@ -13,8 +13,10 @@ return new class extends Migration
      */
     public function up()
     {
+        
         Schema::table('sliders', function (Blueprint $table) {
-            $table->string('bottom_slider',true)->after('slider')->nullable();
+            $table->dropColumn('bottom_slider');
+
         });
     }
 
@@ -25,8 +27,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('sliders', function (Blueprint $table) {
-            //
-        });
+        //
     }
 };

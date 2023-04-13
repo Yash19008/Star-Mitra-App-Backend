@@ -22,18 +22,11 @@ class SliderAdminController extends Controller
     public function index(Request $request){
         $data = array('title'=>"Sliders",'main_module'=>  $this->main_module);
 
-        $data['search'] = $request->input('search');
         $data['results'] = new Slider;
-        
-        if($data['search']!=''){
-            $data['results'] = $data['results']->where(function($query) use ($data){
-                $query->where('id','LIKE','%'.$data['search'].'%');
-            });  
-        }
+
         $data['results'] =  $data['results']->orderBy('id','DESC')->paginate(10);//config('custom_config.settings.admin_pagination_limit')
-        $data['tbl'] = Common_function::encrypt('marketing_posters');
+        $data['tbl'] = Common_function::encrypt('sliders');
       
-        $data['results']->appends(['search'=>$data['search']]);
         return view('admin.sliders.sliders',$data);
     }
     public function add()
@@ -50,7 +43,7 @@ class SliderAdminController extends Controller
             'created_by'=>Auth::guard('admin')->user()->id,
         ];
         $file = $request->file;     
-        
+            
         if($file) {
             $fileNamePhoto = time().'_'.$file->getClientOriginalName();
             
@@ -87,7 +80,7 @@ class SliderAdminController extends Controller
         return redirect()->route('slider_admin')->withInput()->withSuccess('Slider has been added successfully.');
     }
     public function edit($id){
-        $data = array('title'=>" Edit Slider", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/sliders/update/'.$id),'frn_id'=>'frm_slider');
+        $data = array('title'=>" Edit Slider", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/sliders/update/'.$id),'frn_id'=>'frm_edit_slider');
 
         $data['slider'] = Slider::where('id','=',$id)->limit(1)->first();
         if(!empty($data['slider'])) {

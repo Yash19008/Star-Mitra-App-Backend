@@ -67,6 +67,7 @@ Route::group(['middleware' => 'apikey'], function () {
         Route::get('help-active', [HelpController::class, 'activeHelpCategory']);
         Route::get('help-helpwise/{any}', [HelpController::class, 'categoryWiseHelp']);
 
-        Route::get('sliders', [SliderController::class, 'sliders']);
+        Route::get('top-sliders', [SliderController::class, 'sliders']);
+        Route::get('bottom-sliders', [SliderController::class, 'bottom_sliders']);
     });
 });

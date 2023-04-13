@@ -250,6 +250,20 @@ $(function () {
           
         }
     });
+    $("#frm_bottom_slider").validate({
+        rules: {
+            file: {
+                required: true,
+            },
+           
+        },
+        messages: {
+            file: {
+                required: "Slider upload is required.",
+            },
+          
+        }
+    });
     $("#frm_download").validate({
         rules: {
             file: {
