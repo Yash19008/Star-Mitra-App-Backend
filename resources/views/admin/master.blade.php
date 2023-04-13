@@ -54,9 +54,9 @@
     <script src="{{asset('adminlte/vendors/js/vendors.min.js')}}"></script>
     <!-- <script src="http://code.jquery.com/jquery-1.8.3.min.js" type="text/javascript"></script> -->
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" />
-    <script src="http://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
+    <script src="https://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
     <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-    <script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.10.0/jquery.validate.js" type="text/javascript"></script>
+    <script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.10.0/jquery.validate.js" type="text/javascript"></script>
      <script src="{{ asset('js/bootstrap.bundle.min.js')}}"></script>
      <!-- BEGIN VENDOR JS-->
     <script src="{{asset('adminlte/vendors/js/switchery.min.js')}}"></script>
