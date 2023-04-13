@@ -34,7 +34,7 @@
                                     <th width="200">Timestamp</th>
                                     <th width="200">Remarks</th>
                                     <th width="200">Attachment</th>
-                                    <th width="200" class="text-center"><a>Status<i class="ml-1"></i></a></th>
+                                    <!-- <th width="200" class="text-center"><a>Status<i class="ml-1"></i></a></th> -->
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -58,13 +58,13 @@
                                                     -
                                                 @endif
                                             </td>
-                                            <td class="text-center stusBtn-td">                                                
+                                            <!-- <td class="text-center stusBtn-td">                                                
                                                 <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">
                                                     <input type="checkbox" class="custom-control-input switch" id="custom-switch-{{$key}}" {{$row->is_active == 'yes' ? 'checked' : ''}}>
                                                     <label class="custom-control-label mr-1" for="custom-switch-{{$key}}">
                                                     </label>
                                                 </div>
-                                            </td>
+                                            </td> -->
                                            
                                         </tr>
                                     @endforeach
