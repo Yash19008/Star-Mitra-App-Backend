@@ -70,16 +70,6 @@ $(function () {
         onfocusout: false,
     });
 
-    $.validator.addMethod(
-        "validatePostelcode",
-        function (value, element) {
-            var patt =
-                /\b((?:(?:gir)|(?:[a-pr-uwyz])(?:(?:[0-9](?:[a-hjkpstuw]|[0-9])?)|(?:[a-hk-y][0-9](?:[0-9]|[abehmnprv-y])?)))) ?([0-9][abd-hjlnp-uw-z]{2})\b/i;
-
-            return (res = patt.test(value));
-        },
-        "Invalid postel code."
-    );
 
     function scrollOnError(validator) {
         $("html, body").animate(
@@ -105,64 +95,6 @@ $(function () {
             );
         },
         "Invalid email address"
-    );
-
-    $.validator.addMethod("filesize", function (value, element, param) {
-        // param = size (en bytes)
-        // element = element to validate (<input>)
-        // value = value of the element (file name)
-        return this.optional(element) || element.files[0].size <= param;
-    });
-
-    $.validator.addMethod(
-        "phoneUK",
-        function (phone_number, element) {
-            return (
-                this.optional(element) ||
-                (phone_number.length > 9 &&
-                    phone_number.match(
-                        /^(\+44\s?7\d{3}|\(?07\d{3}\)?)\s?\d{3}\s?\d{3}$/
-                    ))
-            );
-        },
-        "Please specify a valid phone number"
-    );
-
-    $.validator.addMethod(
-        "alpha",
-        function (value, element) {
-            return (
-                this.optional(element) || value == value.match(/^[a-zA-Z]+$/)
-            );
-        },
-        "Only alphabets are allowed."
-    );
-
-    $.validator.addMethod("checklower", function (value) {
-        return /[a-z]/.test(value);
-    });
-    $.validator.addMethod("checkupper", function (value) {
-        return /[A-Z]/.test(value);
-    });
-    $.validator.addMethod("checkdigit", function (value) {
-        return /[0-9]/.test(value);
-    });
-    $.validator.addMethod("checkdigit", function (value) {
-        return /[0-9]/.test(value);
-    });
-    $.validator.addMethod("checkspecialchar", function (value) {
-        return /[!@#$%^&*(),.?":{}|<>]/.test(value);
-    });
-
-    $.validator.addMethod(
-        "reasonSpace",
-        function (value, element) {
-            return (
-                this.optional(element) ||
-                value == value.match(/^[^-\s][a-zA-Z0-9_\s-]+$/)
-            );
-        },
-        "Please Enter Valid Reason."
     );
 
     $.validator.addMethod(
