@@ -30,10 +30,10 @@
                             <table id="example1" class="table table-bordered table-responsive">
                                 <thead>
                                 <tr>
-                                    <th width="200">User Name</th>
-                                    <th width="200">Timestamp</th>
-                                    <th width="200">Remarks</th>
-                                    <th width="200">Attachment</th>
+                                    <th width="400">User Name</th>
+                                    <th width="400">Timestamp</th>
+                                    <th width="400">Remarks</th>
+                                    <th width="400">Attachment</th>
                                     <!-- <th width="200" class="text-center"><a>Status<i class="ml-1"></i></a></th> -->
                                 </tr>
                                 </thead>
