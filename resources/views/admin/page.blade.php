@@ -92,7 +92,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                 <h3 class="modal-title"><i class="icon fa fa-warning"></i> Confirmation</h3>
-                    <button type="button" class="close closes" data-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close closes" data-bs-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                     
@@ -100,7 +100,7 @@
                 <div class="modal-body">
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default pull-left closes" data-dismiss="modal">No</button>
+                    <button type="button" class="btn btn-default pull-left closes" data-bs-dismiss="modal">No</button>
                     <button type="button" class="btn btn-dark confirm">Yes</button>
                 </div>
             </div>
