@@ -63,8 +63,7 @@
     <!-- BEGIN VENDOR JS-->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js"></script>
     <!-- BEGIN APEX JS-->
-    <script src="{{asset('adminlte/js/core/app-menu.js')}}"></script>
-    <script src="{{asset('adminlte/js/core/app.js')}}"></script>
+        <script src="{{asset('adminlte/js/core/app-menu.js')}}"></script>
     <script src="{{asset('adminlte/js/notification-sidebar.js')}}"></script>
   
     <script src="{{asset('adminlte/js/scroll-top.js')}}"></script>
@@ -73,7 +72,6 @@
     
     <script src="{{asset('adminlte/vendors/js/pickadate/picker.time.js')}}"></script>
     <script src="{{asset('adminlte/vendors/js/pickadate/legacy.js')}}"></script>
-    <script src="{{asset('adminlte/js/form-datetimepicker.js')}}"></script>
     <script src="{{asset('adminlte/vendors/js/select2.full.min.js')}}"></script>
 
     <script src="{{asset('adminlte/js/select2.js')}}"></script>
