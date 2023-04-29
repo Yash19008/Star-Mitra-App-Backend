@@ -34,7 +34,7 @@
                                         <input type="hidden" name="photo" id="photo" value="">
                                         <input type="file" name="file" id="imagefile" accept="image/*" required class="file-input">
                                         <span class="input-group-addon file-input-img-span" style="overflow: hidden;">
-                                            <img src="{{ @$marketing_category->thumbnail_image ?  asset('storage/uploads/marketings/'.@$marketing_category->thumbnail_image): asset('images/default.png') }}" height="30">
+                                            <img src="{{ @$marketing_category->thumbnail_image ?  asset('storage/uploads/marketing/'.@$marketing_category->thumbnail_image): asset('images/default.png') }}" height="30">
                                         </span>
                                     </div>
                                     <input type="text" class="form-control" disabled placeholder="Upload Image" value="{{@$marketing_category->thumbnail_image}}">
