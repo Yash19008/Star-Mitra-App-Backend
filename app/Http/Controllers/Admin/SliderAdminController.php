@@ -45,7 +45,7 @@ class SliderAdminController extends Controller
         $file = $request->file;     
             
         if($file) {
-            $fileNamePhoto = Carbon::now();;
+            $fileNamePhoto = time().'_'.microtime(true);
             
             $filePath = $file->storeAs('uploads/sliders', $fileNamePhoto, 'public');
             // $fileModel->save();
@@ -108,7 +108,7 @@ class SliderAdminController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = Carbon::now();;
+            $fileNamePhoto = time().'_'.microtime(true);
             
             $filePath = $file->storeAs('uploads/sliders', $fileNamePhoto, 'public');
             // $fileModel->save();

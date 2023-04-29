@@ -69,7 +69,7 @@ class HelpAdminController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = Carbon::now();;
+            $fileNamePhoto = time().'_'.microtime(true);
             
             $filePath = $file->storeAs('uploads/helps', $fileNamePhoto, 'public');
             // $fileModel->save();
@@ -134,7 +134,7 @@ class HelpAdminController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = Carbon::now();;
+            $fileNamePhoto = time().'_'.microtime(true);
             
             $filePath = $file->storeAs('uploads/helps', $fileNamePhoto, 'public');
             // $fileModel->save();

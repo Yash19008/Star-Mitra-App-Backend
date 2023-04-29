@@ -77,7 +77,7 @@ class SalesToolsController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = Carbon::now();;
+            $fileNamePhoto = time().'_'.microtime(true);
             
             $filePath = $file->storeAs('uploads/sales_tools', $fileNamePhoto, 'public');
             // $fileModel->save();
@@ -122,7 +122,7 @@ class SalesToolsController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = Carbon::now();;
+            $fileNamePhoto = time().'_'.microtime(true);
             
             $filePath = $file->storeAs('uploads/sales_tools', $fileNamePhoto, 'public');
             // $fileModel->save();
@@ -188,7 +188,7 @@ class SalesToolsController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = Carbon::now();;
+            $fileNamePhoto = time().'_'.microtime(true);
             
             $filePath = $file->storeAs('uploads/downloads', $fileNamePhoto, 'public');
             // $fileModel->save();
@@ -253,7 +253,7 @@ class SalesToolsController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = Carbon::now();;
+            $fileNamePhoto = time().'_'.microtime(true);
             
             $filePath = $file->storeAs('uploads/sales-tools', $fileNamePhoto, 'public');
             // $fileModel->save();
