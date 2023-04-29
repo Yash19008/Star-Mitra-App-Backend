@@ -36,7 +36,7 @@ class BugsReportController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = time().'_'.$file->getClientOriginalName();
+            $fileNamePhoto = Carbon::now();;
             
             $filePath = $file->storeAs('uploads/bugs', $fileNamePhoto, 'public');
             // $fileModel->save();

@@ -44,7 +44,7 @@ class SliderBottomController extends Controller
         $file = $request->file;     
             
         if($file) {
-            $fileNamePhoto = time().'_'.$file->getClientOriginalName();
+            $fileNamePhoto = Carbon::now();;
             
             $filePath = $file->storeAs('uploads/sliders', $fileNamePhoto, 'public');
             // $fileModel->save();
@@ -107,7 +107,7 @@ class SliderBottomController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = time().'_'.$file->getClientOriginalName();
+            $fileNamePhoto = Carbon::now();;
             
             $filePath = $file->storeAs('uploads/sliders', $fileNamePhoto, 'public');
             // $fileModel->save();
