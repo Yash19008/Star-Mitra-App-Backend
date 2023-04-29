@@ -77,7 +77,7 @@ class MarketingAdminController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = time().'_'.microtime(true);
+            $fileNamePhoto = time().'_'.trim($file->getClientOriginalName());
             
             $filePath = $file->storeAs('uploads/marketing', $fileNamePhoto, 'public');
             // $fileModel->save();
@@ -122,7 +122,7 @@ class MarketingAdminController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = time().'_'.microtime(true);
+            $fileNamePhoto =time().'_'.trim($file->getClientOriginalName());
             
             $filePath = $file->storeAs('uploads/marketing', $fileNamePhoto, 'public');
             // $fileModel->save();
@@ -187,7 +187,7 @@ class MarketingAdminController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = time().'_'.microtime(true);
+            $fileNamePhoto =time().'_'.trim($file->getClientOriginalName());
             
             $filePath = $file->storeAs('uploads/marketing', $fileNamePhoto, 'public');
             // $fileModel->save();
@@ -251,7 +251,7 @@ class MarketingAdminController extends Controller
         $file = $request->file;     
         
         if($file) {
-            $fileNamePhoto = time().'_'.microtime(true);
+            $fileNamePhoto =time().'_'.trim($file->getClientOriginalName());
             
             $filePath = $file->storeAs('uploads/marketing', $fileNamePhoto, 'public');
             // $fileModel->save();
