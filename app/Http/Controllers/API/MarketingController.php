@@ -65,7 +65,7 @@ class MarketingController extends Controller
                 'id'=>$value->id,
                 'marketing_category_id'=>$value->marketing_category_id,
                 'category_name'=>$value->marketing_category->category_name,
-                'poster'=>$value->poster ? asset('storage/uploads/downloads/'.$value->poster) : '',
+                'poster'=>$value->poster ? asset('storage/uploads/marketing/'.$value->poster) : '',
                 'remarks'=>$value->remarks ? $value->remarks : NULL,
                 'is_active'=>$value->is_active,
                 'created_by'=>$value->created_by,
