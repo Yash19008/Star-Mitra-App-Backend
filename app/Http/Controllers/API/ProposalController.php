@@ -44,6 +44,7 @@ class ProposalController extends Controller
             'time'=>$request->time,
             'plan_name'=>$request->plan_name,
             'plan_year'=>$request->plan_year,
+            'proposal_status_id'=>$request->proposal_status_id,
             //'created_by' => Auth::user()->id,
         ];
         
@@ -57,6 +58,7 @@ class ProposalController extends Controller
             'time'=>$request->time,
             'plan_name'=>$request->plan_name,
             'plan_year'=>$request->plan_year,
+            'proposal_status_id'=>$request->proposal_status_id,
             //'created_by' => Auth::user()->id,
         ];
         $newDataArr = json_encode($newData);
@@ -82,52 +84,52 @@ class ProposalController extends Controller
             'proposalId' => $proposal->id,
         ));
     }
-    public function destroy(Request $request, $id)
-    {
-        //$user = Auth::user();
+    // public function destroy(Request $request, $id)
+    // {
+    //     //$user = Auth::user();
 
-        $proposal = Proposal::where('id', '=', $id)->where('deleted_at', NULL)->first();
+    //     $proposal = Proposal::where('id', '=', $id)->where('deleted_at', NULL)->first();
 
-        if ($proposal) {
-            $proposalDestroy = Proposal::destroy($id);       
+    //     if ($proposal) {
+    //         $proposalDestroy = Proposal::destroy($id);       
             
-            //Proposal::withTrashed()->find($id)->update(['deleted_by' => $user->id]);
+    //         //Proposal::withTrashed()->find($id)->update(['deleted_by' => $user->id]);
 
-            $oldData =  [
-                'user_id' => $proposal->user_id,
-                'client_name' => $proposal->client_name,
-                'mobile' => $proposal->mobile,
-                'date' => $proposal->date,
-                'time'=>$proposal->time,
-                'plan_name'=>$proposal->plan_name,
-                'plan_year'=>$proposal->plan_year,
-                //'created_by' => Auth::user()->id,
-            ];
-            $oldDataArr = json_encode($oldData);
+    //         $oldData =  [
+    //             'user_id' => $proposal->user_id,
+    //             'client_name' => $proposal->client_name,
+    //             'mobile' => $proposal->mobile,
+    //             'date' => $proposal->date,
+    //             'time'=>$proposal->time,
+    //             'plan_name'=>$proposal->plan_name,
+    //             'plan_year'=>$proposal->plan_year,
+    //             //'created_by' => Auth::user()->id,
+    //         ];
+    //         $oldDataArr = json_encode($oldData);
 
-            //AUDIT LOG  ENTRY FOR ACTIONS
-            $auditInfo = [
-                'user_id' => '1',
-                'timestamp' => Carbon::now(),
-                'ip_address' => ip2long(\Request::ip()),
-                'action' => 'Delete',
-                'module' => $this->main_module,
-                'message' => 'Proposal been deleted by administrator',
-                'old_data' => $oldDataArr,
-                'new_data' => '',
-                'other_info' => '',
-            ];
+    //         //AUDIT LOG  ENTRY FOR ACTIONS
+    //         $auditInfo = [
+    //             'user_id' => '1',
+    //             'timestamp' => Carbon::now(),
+    //             'ip_address' => ip2long(\Request::ip()),
+    //             'action' => 'Delete',
+    //             'module' => $this->main_module,
+    //             'message' => 'Proposal been deleted by administrator',
+    //             'old_data' => $oldDataArr,
+    //             'new_data' => '',
+    //             'other_info' => '',
+    //         ];
 
-            AuditLog::create($auditInfo);
-            // SUCCESS RESPONSE
-            return $this->sendPostSuccessResponse(array(
-                'message' => trans('custom.succ_proposal_deleted'),
-                'entryAgeId' => $id,
-            ));
-        } else {
-            return $this->sendErrorResponse(array('message' => trans('custom.error_proposal_not_exists')));
-        }
-    }
+    //         AuditLog::create($auditInfo);
+    //         // SUCCESS RESPONSE
+    //         return $this->sendPostSuccessResponse(array(
+    //             'message' => trans('custom.succ_proposal_deleted'),
+    //             'entryAgeId' => $id,
+    //         ));
+    //     } else {
+    //         return $this->sendErrorResponse(array('message' => trans('custom.error_proposal_not_exists')));
+    //     }
+    // }
     public function fullListProposalStatus(){
         $query = ProposalStatus::where('is_active','yes')->get();
         $arr = [];
@@ -154,7 +156,7 @@ class ProposalController extends Controller
             'updated_by' => Auth::user()->id,
         ];
         $oldDataArr = json_encode($oldData);
-        
+
         $proposalValue = [
             'proposal_status_id'=>$request->status_id ? $request->status_id : $oldProposalStatus->proposal_status_id,
             'updated_by' => Auth::user()->id,
@@ -192,6 +194,6 @@ class ProposalController extends Controller
     public function getTableColumn()
     {
         return array("id"=>"id","user_id" => "user_id",'client_name'=>'client_name',
-        'mobile'=>'mobile','date'=>'date','time'=>'time','plan_name'=>'plan_name','plan_year'=>'plan_year','created_by'=>'created_by','created_at'=>'created_at');
+        'mobile'=>'mobile','proposal_status_id'=>'proposal_status_id','date'=>'date','time'=>'time','plan_name'=>'plan_name','plan_year'=>'plan_year','created_by'=>'created_by','created_at'=>'created_at');
     }
 }

@@ -51,7 +51,7 @@ Route::group(['middleware' => 'apikey'], function () {
         /* PROPOSAL API */
         Route::get('proposals/{any}', [ProposalController::class, 'index']);
         Route::post('proposal-add', [ProposalController::class, 'store']);
-        Route::delete('proposal-delete/{any}', [ProposalController::class,'destroy']);
+      //  Route::delete('proposal-delete/{any}', [ProposalController::class,'destroy']);
 
          Route::post('proposal-add', [ProposalController::class, 'store']);
          Route::delete('proposal-delete/{any}', [ProposalController::class,'destroy']);
