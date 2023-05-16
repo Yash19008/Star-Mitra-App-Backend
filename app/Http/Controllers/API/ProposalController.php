@@ -9,6 +9,7 @@ use Validator;
 use App\Http\Requests\ProposalRequest;
 use App\Models\Proposal;
 use App\Models\AuditLog;
+use App\Models\ProposalStatus;
 use App\Services\SearchSortService;
 use Illuminate\Support\Facades\Auth;
 
@@ -126,6 +127,20 @@ class ProposalController extends Controller
         } else {
             return $this->sendErrorResponse(array('message' => trans('custom.error_proposal_not_exists')));
         }
+    }
+    public function fullListProposalStatus(){
+        $query = ProposalStatus::where('is_active','yes')->get();
+        $arr = [];
+        foreach ($query as $key => $value) {
+            array_push($arr,array(
+                'id'=>$value->id,
+                'status'=>$value->status,
+                'is_active'=>$value->is_active,
+                'created_by'=>$value->created_by,
+                'created_at'=>$value->created_at
+            ));
+        }
+        return $this->sendSuccessResponse($arr);
     }
     public function getTableColumn()
     {
