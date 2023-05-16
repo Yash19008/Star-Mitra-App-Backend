@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('proposals', function (Blueprint $table) {
-            $table->integer('proposal_status_id')->nullable()->after('plan_year')->unsigned();
+            $table->integer('proposal_status_id')->nullable()->default('1')->after('plan_year')->unsigned();
             $table->foreign('proposal_status_id')->references('id')->on('proposal_statuses');
         });
     }

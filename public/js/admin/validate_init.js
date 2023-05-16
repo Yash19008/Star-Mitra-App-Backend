@@ -382,5 +382,17 @@ $(function () {
             }
         }
     });
-    
+    $("#frm_proposal_status").validate({
+        rules: {
+            status:{
+                required: true
+            },
+           
+        },
+        messages: {
+            status:{
+                required: 'Proposal status is required',
+            },
+        }
+    });
 });

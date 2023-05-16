@@ -44,7 +44,6 @@ class ProposalController extends Controller
             'time'=>$request->time,
             'plan_name'=>$request->plan_name,
             'plan_year'=>$request->plan_year,
-            'proposal_status_id'=>$request->proposal_status_id,
             //'created_by' => Auth::user()->id,
         ];
         
@@ -58,7 +57,6 @@ class ProposalController extends Controller
             'time'=>$request->time,
             'plan_name'=>$request->plan_name,
             'plan_year'=>$request->plan_year,
-            'proposal_status_id'=>$request->proposal_status_id,
             //'created_by' => Auth::user()->id,
         ];
         $newDataArr = json_encode($newData);

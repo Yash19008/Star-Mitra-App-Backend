@@ -57,6 +57,7 @@
                             <li class="nav-item {{(@$main_module == 'Help') ? 'active' : ''}}"><a href="{{route('help_admin')}}"><i class="icon-star"></i><span class="menu-title" >Help</span></a></li>
                             <li class="nav-item {{(@$main_module == 'Sliders') ? 'active' : ''}}"><a href="{{route('slider_admin')}}"><i class="icon-star"></i><span class="menu-title" >Top Sliders</span></a></li>
                             <li class="nav-item {{(@$main_module == 'Bottom Sliders') ? 'active' : ''}}"><a href="{{route('bottom_slider_admin')}}"><i class="icon-star"></i><span class="menu-title" >Bottom Sliders</span></a></li>
+                            <li class="nav-item {{(@$main_module == 'ProposalStatus') ? 'active' : ''}}"><a href="{{route('proposal_status_admin')}}"><i class="icon-star"></i><span class="menu-title" >Proposal Status</span></a></li>
                             <li class="nav-item {{(@$main_module == 'BugsReport') ? 'active' : ''}}"><a href="{{route('bugs_admin')}}"><i class="icon-star"></i><span class="menu-title" >Bugs Report</span></a></li>
                             
                         </ul>

@@ -143,5 +143,11 @@ Route::group(['prefix' => 'admin'], function () {
 
         Route::get('/bugs-reports',[BugReportAdminController::class,'index'])->name('bugs_admin');
 
+        //PROPOSAL STATUS MODULE
+        Route::get('/proposal-status',[ProposalController::class,'proposalStatusList'])->name('proposal_status_admin');
+        Route::get('/proposal-status/add',[ProposalController::class,'add'])->name('proposal_status_admin.add');
+        Route::post('/proposal-status/insert',[ProposalController::class,'insert'])->name('proposal_status_admin.insert');
+        Route::get('/proposal-status/edit/{any}',[ProposalController::class,'edit'])->name('proposal_status_admin.edit');
+        Route::post('/proposal-status/update/{any}',[ProposalController::class,'update'])->name('proposal_status_admin.update');
     });
 });
