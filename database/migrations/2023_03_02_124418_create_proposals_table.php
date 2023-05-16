@@ -26,8 +26,6 @@ return new class extends Migration
             $table->integer('plan_year')->nullable();
             $table->smallInteger('created_by')->nullable();
             $table->smallInteger('updated_by')->nullable();
-            $table->smallInteger('deleted_by')->nullable();
-            $table->softDeletes()->nullable();
             $table->timestamps();
             
         });

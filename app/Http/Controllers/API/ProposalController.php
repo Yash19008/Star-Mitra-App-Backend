@@ -142,6 +142,53 @@ class ProposalController extends Controller
         }
         return $this->sendSuccessResponse($arr);
     }
+    public function changeProposalstatus(Request $request){
+        $oldProposalStatus = Proposal::where('id', '=', $request->proposal_id)->first();
+      
+        if (!$oldProposalStatus) {
+            return $this->sendErrorResponse(array('message' => 'Proposal does not exists'));
+        }
+        $oldData =  [
+            'id'=>$oldProposalStatus->id,
+            'proposal_status_id'=>$oldProposalStatus->proposal_status_id,
+            'updated_by' => Auth::user()->id,
+        ];
+        $oldDataArr = json_encode($oldData);
+        
+        $proposalValue = [
+            'proposal_status_id'=>$request->status_id ? $request->status_id : $oldProposalStatus->proposal_status_id,
+            'updated_by' => Auth::user()->id,
+        ];
+        
+        Proposal::where('id', '=', $request->proposal_id)->update($proposalValue);
+
+        $newData =  [
+            'proposal_status_id'=>$request->proposal_status_id ? $request->proposal_status_id : $oldProposalStatus->proposal_status_id,
+            'updated_by' => Auth::user()->id,
+        ];
+
+        $newDataArr = json_encode($newData);
+
+        //AUDIT LOG  ENTRY FOR ACTIONS
+        $auditInfo = [
+            'user_id' => Auth::user()->id,
+            'timestamp' => $this->currentDateTime,
+            'ip_address' => ip2long(\Request::ip()),
+            'action' => 'Update',
+            'module' => $this->main_module,
+            'message' => 'Proposal status been updated.',
+            'old_data' => $oldDataArr,
+            'new_data' => $newDataArr,
+            'other_info' => '',
+        ];
+
+        AuditLog::create($auditInfo);
+        // SUCCESS RESPONSE
+        return $this->sendPostSuccessResponse(array(
+            'message' => 'Proposal status has been changes',
+            'proposalId' => $request->proposal_id,
+        ));
+    }
     public function getTableColumn()
     {
         return array("id"=>"id","user_id" => "user_id",'client_name'=>'client_name',

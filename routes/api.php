@@ -56,6 +56,7 @@ Route::group(['middleware' => 'apikey'], function () {
          Route::post('proposal-add', [ProposalController::class, 'store']);
          Route::delete('proposal-delete/{any}', [ProposalController::class,'destroy']);
          Route::get('proposal-status-all', [ProposalController::class, 'fullListProposalStatus']);
+         Route::post('change-proposal-status', [ProposalController::class, 'changeProposalstatus']);
          
 
          /* SALES TOOLS API */
