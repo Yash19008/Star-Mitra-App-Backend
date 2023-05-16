@@ -77,6 +77,7 @@
                                             <td class="text-center list-action actBtn-td">
                                                 <!-- <a href="{{ url('admin/users/information/'.$row->id) }}" class="" data-toggle="tooltip" title="View"><i class="ft-eye font-medium-3 mr-2"></i></a> -->
                                                 <a href="{{ url('admin/bottom-sliders/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a>
+                                                <a href="javascript:;" class="delete" data-toggle="tooltip" data-module="{{@$main_module}}"  title="Delete"><i class="ft-trash-2 font-medium-3 mr-2"></i></a>
                                             </td>
                                         </tr>
                                     @endforeach
