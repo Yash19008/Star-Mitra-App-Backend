@@ -13,7 +13,7 @@ class MarketingPoster extends Model
     protected $guarded = [
         'id'
     ];
-    public function marketing_category(){
-        return $this->belongsTo('App\Models\MarketingCategory', 'marketing_category_id');
-    }
+public function marketing_category(){
+    return $this->belongsTo('App\Models\MarketingCategory', 'marketing_category_id');
+}
 }

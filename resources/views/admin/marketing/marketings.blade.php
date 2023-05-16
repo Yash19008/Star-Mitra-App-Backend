@@ -51,6 +51,7 @@
                                 <thead>
                                 <tr>
                                     <th width="300">Poster</th>
+                                    <th width="300">Category</th>
                                     <th width="300">Remarks</th>
                                     <th width="300" class="text-center"><a>Status<i class="ml-1"></i></a></th>
                                     <th width="300"class="text-center"><a>Action<i class="ml-1"></i></a></th>
@@ -72,6 +73,7 @@
                                                     <img style="text-align:center;width:125px;height:80px;object-fit:contain;" src="{{ $row->poster ?  asset('storage/uploads/marketing/'.@$row->poster) : asset('images/default.png') }}" class="list-image-prof">
                                                 </div>
                                             </td>
+                                            <td class="img-td">{{@$row->marketing_category->category_name}}</td>
                                             <td class="img-td">{{@$row->remarks ? @$row->remarks : '-'}}</td>
                                             <td class="text-center stusBtn-td">                                                
                                                 <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">
@@ -81,8 +83,8 @@
                                                 </div>
                                             </td>
                                             <td class="text-center list-action actBtn-td">
-                                                <!-- <a href="{{ url('admin/users/information/'.$row->id) }}" class="" data-toggle="tooltip" title="View"><i class="ft-eye font-medium-3 mr-2"></i></a> -->
                                                 <a href="{{ url('admin/marketing-posters/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a>
+                                                <a href="javascript:;" class="delete" data-toggle="tooltip" data-module="{{@$main_module}}"  title="Delete"><i class="ft-trash-2 font-medium-3 mr-2"></i></a>
                                             </td>
                                         </tr>
                                     @endforeach

@@ -52,7 +52,7 @@
                         <div class="form-group row">
                             <label for="inputName" class="col-sm-2 control-label">Remark</label>
                             <div class="col-sm-5">  
-                                <textarea class="form-control" name="remark" id="remark" required>{{ old('remark',@$download->remark) }}</textarea>
+                                <textarea class="form-control" name="remark" id="remark">{{ old('remark',@$download->remark) }}</textarea>
                             </div>
                         </div>
                        

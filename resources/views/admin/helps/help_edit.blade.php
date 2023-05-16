@@ -47,7 +47,7 @@
                     <div class="form-group row">
                         <label for="inputName" class="col-sm-2 control-label">Description</label>
                         <div class="col-sm-5">  
-                            <textarea class="form-control" cols="4" rows="4" name="description" id="description" required>{{ old('description',@$help->description) }}</textarea>
+                            <textarea class="form-control" cols="4" rows="4" name="description" id="description">{{ old('description',@$help->description) }}</textarea>
                         </div>
                     </div>
                        

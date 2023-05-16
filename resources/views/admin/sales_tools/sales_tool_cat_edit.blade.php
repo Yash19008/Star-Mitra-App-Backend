@@ -32,7 +32,7 @@
                                 <div class="input-group">
                                     <div class="input-group-prepend">
                                         <input type="hidden" name="photo" id="photo" value="">
-                                        <input type="file" name="file" id="imagefile" accept="image/*" required class="file-input">
+                                        <input type="file" name="file" id="imagefile" accept="image/*"  class="file-input">
                                         <span class="input-group-addon file-input-img-span" style="overflow: hidden;">
                                             <img src="{{ @$sales_tool_category->thumbnail_image ? asset('storage/uploads/sales_tools/'.@$sales_tool_category->thumbnail_image) : asset('images/default.png') }}" height="30">
                                         </span>
