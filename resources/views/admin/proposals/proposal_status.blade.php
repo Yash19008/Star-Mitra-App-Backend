@@ -26,13 +26,13 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <div id="" class="dataTables_filter custom-filter">
-                                <form action="{{url('admin/proposal_status')}}" method="get">
+                                <form action="{{url('admin/proposal-status')}}" method="get">
                                 <div class="justify-content-end row" style="margin-right:2px;margin-bottom:10px">
                                         <input type="text" class="form-control input-crtl search-box col-sm-3" name="search" value="{{@$search}}" placeholder="Search by status" style="font-size:14px;line-height:1.0;box-shadow:none;">
                                         <button class="btn btn-default" style="width: 39px;border:1px solid #ced4da;border-top-left-radius: unset;border-bottom-left-radius: unset;" type="submit"><i class="fa fa-search"></i></button>
                                         @if(@$search!='')
                                         <div class="ml-1" style="width:auto;">
-                                            <a href="{{url('admin/proposal_status')}}" class="btn btn-dark btn-md btn-block">ALL</a>
+                                            <a href="{{url('admin/proposal-status')}}" class="btn btn-dark btn-md btn-block">ALL</a>
                                         </div>
                                         @endif
                                     </div>
