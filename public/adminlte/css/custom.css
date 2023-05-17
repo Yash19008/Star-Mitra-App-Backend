@@ -241,3 +241,6 @@ input.radio {
   clear: none;
   margin: 2px 0 0 2px;
 }
+.app-sidebar .navigation li > a{
+  padding: 10px 14px 2px 14px !important;
+}
