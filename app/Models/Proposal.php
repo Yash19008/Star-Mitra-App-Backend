@@ -15,4 +15,7 @@ class Proposal extends Model
     public function user(){
         return $this->belongsTo('App\Models\User', 'user_id');
     }
+    public function proposalStatus(){
+        return $this->belongsTo('App\Models\ProposalStatus', 'proposal_status_id');
+    }
 }
