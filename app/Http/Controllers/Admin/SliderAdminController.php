@@ -104,6 +104,7 @@ class SliderAdminController extends Controller
         $oldDataArr = json_encode($oldData);
         // UPDATE ARRAY
         $update_array = array(
+            'link'=>$request->link != '' ? $request->link : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
             'updated_by'=>Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,            
