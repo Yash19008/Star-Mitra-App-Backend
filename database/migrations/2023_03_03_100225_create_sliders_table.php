@@ -22,7 +22,7 @@ return new class extends Migration
             $table->smallInteger('created_by')->nullable();
             $table->smallInteger('updated_by')->nullable();
             $table->softDeletes()->nullable();
-            $table->timestamps();
+            $table->nullableTimestamps();
         });
     }
 
