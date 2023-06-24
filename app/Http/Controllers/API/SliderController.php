@@ -27,6 +27,7 @@ class SliderController extends Controller
             array_push($arr,array(
                 'id'=>$value->id,
                 'slider'=>$value->slider ? asset('storage/uploads/sliders/'.$value->slider) : '',
+                'link'=>$value->link ? $value->link : NULL,
                 'remarks'=>$value->remarks ? $value->remarks : NULL,
                 'is_active'=>$value->is_active,
                 'created_by'=>$value->created_by,
@@ -43,6 +44,7 @@ class SliderController extends Controller
                 'id'=>$value->id,
                 'slider'=>$value->slider ? asset('storage/uploads/sliders/'.$value->slider) : '',
                 'remarks'=>$value->remarks ? $value->remarks : NULL,
+                'link'=>$value->link ? $value->link : NULL,
                 'is_active'=>$value->is_active,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at

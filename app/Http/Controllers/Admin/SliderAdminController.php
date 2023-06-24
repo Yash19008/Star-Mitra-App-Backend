@@ -38,6 +38,7 @@ class SliderAdminController extends Controller
     {
         //REMOVE PASSWORD AS SOON AS GET CODE FOR OTP SEND AND LOGIN RELATED
         $Values = [
+            'link'=>$request->link != '' ? $request->link : NULL, 
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
@@ -56,6 +57,7 @@ class SliderAdminController extends Controller
         $slider = Slider::create($Values);
 
         $newData =[
+            'link'=>$request->link != '' ? $request->link : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
@@ -94,6 +96,7 @@ class SliderAdminController extends Controller
       
         $oldSlider = Slider::where('id',$id)->first();
         $oldData =  [
+            'link'=>$oldSlider->link != '' ? $oldSlider->link : NULL,
             'remarks' => ($oldSlider->remarks != '') ? $oldSlider->remarks : NULL,
             'created_by'=> $oldSlider->created_by,
             'created_at'=>$oldSlider->created_at
@@ -119,6 +122,7 @@ class SliderAdminController extends Controller
                 ->update($update_array);
 
         $newData =  [
+            'link'=>$request->link != '' ? $request->link : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
             'updated_by'=>Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,            

@@ -45,6 +45,7 @@
                                 <thead>
                                 <tr>
                                     <th width="300">Slider</th>
+                                    <th width="300">Link</th>
                                     <th width="300">Remarks</th>
                                     <th width="300" class="text-center"><a>Status<i class="ml-1"></i></a></th>
                                     <th width="300"class="text-center"><a>Action<i class="ml-1"></i></a></th>
@@ -66,6 +67,7 @@
                                                     <img style="text-align:center;width:125px;height:80px;object-fit:contain;" src="{{ $row->slider ?  asset('storage/uploads/sliders/'.@$row->slider) : asset('images/default.png') }}" class="list-image-prof">
                                                 </div>
                                             </td>
+                                            <td class="img-td"><a href="{{@$row->link}}" target="_new">{{@$row->link ? @$row->link : '-'}}</a></td>
                                             <td class="img-td">{{@$row->remarks ? @$row->remarks : '-'}}</td>
                                             <td class="text-center stusBtn-td">                                                
                                                 <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">

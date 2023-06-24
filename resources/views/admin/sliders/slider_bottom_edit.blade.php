@@ -38,6 +38,12 @@
                             </div>
                         </div>
                         <div class="form-group row">
+                            <label for="inputName" class="col-sm-2 control-label">Link</label>
+                            <div class="col-sm-5">
+                                <input type='text' name="link"  class="form-control"  value="{{ old('link',@$slider->link) }}" placeholder="Link">
+                            </div>
+                        </div>
+                        <div class="form-group row">
                             <label for="inputName" class="col-sm-2 control-label">Remarks</label>
                             <div class="col-sm-5">
                                 <textarea class="form-control" name="remarks" id="remarks">{{ old('remarks',@$slider->remarks) }}</textarea>
