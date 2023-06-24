@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('slider_bottoms', function (Blueprint $table) {
-            $table->string('link',255)->nullable();
+            $table->string('link',255)->after('link')->nullable();
         });
     }
 
