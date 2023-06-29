@@ -67,6 +67,7 @@ class SalesToolsController extends Controller
                 'category_name'=>$value->sales_category->category_name,
                 'file_name'=>$value->file_name ? asset('storage/uploads/sales_tools/'.$value->file_name) : '',
                 'remarks'=>$value->remarks ? $value->remarks : NULL,
+                'link'=>$value->link ? $value->link : NULL,
                 'is_active'=>$value->is_active,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at

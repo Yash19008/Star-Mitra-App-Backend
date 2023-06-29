@@ -13,6 +13,7 @@ use App\Http\Controllers\API\SalesToolsController as SalesToolsController;
 use App\Http\Controllers\API\BugsReportController as BugsReportController;
 use App\Http\Controllers\API\HelpController as HelpController;
 use App\Http\Controllers\API\SliderController as SliderController;
+use App\Http\Controllers\API\ServicingToolController as ServicingToolController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -59,10 +60,10 @@ Route::group(['middleware' => 'apikey'], function () {
          Route::post('change-proposal-status', [ProposalController::class, 'changeProposalstatus']);
          
 
-         /* SALES TOOLS API */
-         Route::get('sales-tools-category', [SalesToolsController::class, 'all']);
-         Route::get('sales-tools-category-active', [SalesToolsController::class, 'activeSalesToolCategory']);
-         Route::get('sales-tools-categorywise/{any}', [SalesToolsController::class, 'categoryWiseSalesTool']);
+        /* SALES TOOLS API */
+        Route::get('sales-tools-category', [SalesToolsController::class, 'all']);
+        Route::get('sales-tools-category-active', [SalesToolsController::class, 'activeSalesToolCategory']);
+        Route::get('sales-tools-categorywise/{any}', [SalesToolsController::class, 'categoryWiseSalesTool']);
 
           /* BUG API */
         Route::post('bugs-report', [BugsReportController::class, 'store']);
@@ -71,7 +72,13 @@ Route::group(['middleware' => 'apikey'], function () {
         Route::get('help-active', [HelpController::class, 'activeHelpCategory']);
         Route::get('help-helpwise/{any}', [HelpController::class, 'categoryWiseHelp']);
 
+        /* SLIDERS RELATED APIS */
         Route::get('top-sliders', [SliderController::class, 'sliders']);
         Route::get('bottom-sliders', [SliderController::class, 'bottom_sliders']);
+
+        /* SERVICING TOOLS API */
+        Route::get('servicing-tools-category', [ServicingToolController::class, 'all']);
+        Route::get('servicing-tools-category-active', [ServicingToolController::class, 'activeServicingToolCategory']);
+        Route::get('servicing-tools-categorywise/{any}', [ServicingToolController::class, 'categoryWiseServicingTool']);
     });
 });
