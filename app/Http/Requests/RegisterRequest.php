@@ -37,7 +37,10 @@ class RegisterRequest extends FormRequest
                     'otp'=>'nullable',
                     'date_of_birth'=>'date_format:Y-m-d',
                     'gender'=>'required|in:male,female,other',
-                    'address'=>'nullable',
+                    'address'=>'required',
+                    'city'=>'required',
+                    'state'=>'required',
+                    'pincode'=>'required',
                     'is_active'=>'required|in:no,yes'
                 ];
         }

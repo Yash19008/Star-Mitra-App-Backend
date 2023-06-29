@@ -36,6 +36,9 @@ class ProfileRequest extends FormRequest
                     'date_of_birth'=>'required|date_format:Y-m-d',
                     'gender'=>'in:male,female,other',
                     'address'=>'required',
+                    'city'=>'required',
+                    'state'=>'required',
+                    'pincode'=>'required',
                     'photo'=>'nullable'
                 ];
         }
