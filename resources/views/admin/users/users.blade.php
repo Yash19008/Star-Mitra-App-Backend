@@ -93,7 +93,14 @@
                             </table>
                         </div>
                     </div>
-                    {{ $results->links('vendor.pagination.custom') }}
+                    @if($results->total()>0)
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div  class="pagination-txt">Showing <span>{{$results->firstItem()}} - {{$results->lastItem()}} </span> of <span>{{$results->total()}}</span> entries</div>
+                        </div>
+                        {{ $results->links('vendor.pagination.custom') }}
+                    </div>
+                    @endif
                 </div>
             </div>
             <!-- /.box-body -->

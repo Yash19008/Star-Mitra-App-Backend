@@ -7,6 +7,7 @@
 <!-- resources/views/vendor/pagination/custom.blade.php -->
   
 @if ($paginator->hasPages())
+
 <nav aria-label="Page navigation example">
     <ul class="pagination justify-content-center">
         @if ($paginator->onFirstPage())
