@@ -70,6 +70,7 @@ public function insert(Request $request)
 {
     $salesValues = [
         'sales_tools_category_id'=>$request->sales_tools_category_id,
+        'link'=>$request->link ? $request->link : NULL,
         'remarks' => ($request->remark != '') ? $request->remark : NULL,
         'created_at'=>$this->currentDateTime,
         'created_by'=>Auth::guard('admin')->user()->id,
@@ -90,6 +91,7 @@ public function insert(Request $request)
     $newData =[
         'sales_tools_category_id'=>$request->sales_tools_category_id,
         'remark' => ($request->remark != '') ? $request->remark : NULL,
+        'link'=>$request->link ? $request->link : NULL,
         'created_at'=>$this->currentDateTime,
         'created_by'=>Auth::guard('admin')->user()->id,
     ];
@@ -173,6 +175,7 @@ public function update(Request $request,$id){
     $oldSales = SalesTools::where('is_active','yes')->where('id',$id)->first();
     $oldData =  [
         'sales_tools_category_id'=>$oldSales->sales_tools_category_id,
+        'link'=>$oldSales->link ? $oldSales->link : NULL,
         'remarks' => ($oldSales->remark != '') ? $oldSales->remark : NULL,
         'created_by'=> $oldSales->created_by,
         'created_at'=>$oldSales->created_at
@@ -182,6 +185,7 @@ public function update(Request $request,$id){
     $update_array = array(
         'sales_tools_category_id'=>$request->sales_tools_category_id,
         'remarks' => ($request->remark != '') ? $request->remark : NULL,
+        'link'=>$request->link ? $request->link : NULL,
         'updated_by'=>Auth::guard('admin')->user()->id,
         'updated_at' => $this->currentDateTime,            
     );
@@ -202,6 +206,7 @@ public function update(Request $request,$id){
     $newData =  [
         'sales_tools_category_id'=>$request->sales_tools_category_id,
         'remarks' => ($request->remark != '') ? $request->remark : NULL,
+        'link'=>$request->link ? $request->link : NULL,
         'updated_by'=>Auth::guard('admin')->user()->id,
         'updated_at' => $this->currentDateTime,            
     ];

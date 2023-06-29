@@ -50,6 +50,13 @@
                                 </div>
                         </div>
                         <div class="form-group row">
+                            <label for="inputName" class="col-sm-2 control-label">Link</label>
+                            <div class="col-sm-5">
+                                <input type='text' name="link"  class="form-control"  value="{{ old('link',@$sales_tools->link) }}" placeholder="Link">
+
+                            </div>
+                        </div>
+                        <div class="form-group row">
                             <label for="inputName" class="col-sm-2 control-label">Remark</label>
                             <div class="col-sm-5">  
                                 <textarea class="form-control" name="remark" id="remark">{{ old('remarks',@$sales_tools->remarks) }}</textarea>
