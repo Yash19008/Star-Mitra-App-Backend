@@ -395,4 +395,37 @@ $(function () {
             },
         }
     });
+    $("#frm_servicing_tools").validate({
+        rules: {
+            file: {
+                required: true,
+            },
+            servicing_tools_category_id:{
+                required: true
+            }
+           
+        },
+        messages: {
+            file: {
+                required: "Poster upload is required.",
+            },
+            servicing_tools_category_id:{
+                required: 'Servicing Tools category is required'
+            }
+        }
+    });
+    $("#frm_servicing_cat").validate({
+        rules: {
+            category_name: {
+                required: true,
+            },
+           
+        },
+        messages: {
+            category_name: {
+                required: "Category name is required.",
+            },
+          
+        }
+    });
 });

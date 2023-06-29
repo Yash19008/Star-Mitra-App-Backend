@@ -18,7 +18,7 @@ use App\Http\Controllers\Admin\SalesToolsController;
 use App\Http\Controllers\webpageController;
 use App\Http\Controllers\Admin\HelpAdminController;
 use App\Http\Controllers\Admin\BugReportAdminController;
-use App\Http\Controllers\Admin\SliderBottomController;
+use App\Http\Controllers\Admin\ServicingToolAdminController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -149,5 +149,20 @@ Route::group(['prefix' => 'admin'], function () {
         Route::post('/proposal-status/insert',[ProposalController::class,'insert'])->name('proposal_status_admin.insert');
         Route::get('/proposal-status/edit/{any}',[ProposalController::class,'edit'])->name('proposal_status_admin.edit');
         Route::post('/proposal-status/update/{any}',[ProposalController::class,'update'])->name('proposal_status_admin.update');
+
+        /********************SERVICING TOOLS********************/
+        Route::get('/servicing-tools',[ServicingToolAdminController::class,'index'])->name('servicing_admin');
+        Route::get('/servicing-tools/add',[ServicingToolAdminController::class,'add'])->name('servicing_admin.add');
+        Route::post('/servicing-tools/insert',[ServicingToolAdminController::class,'insert'])->name('servicing_admin.insert');
+        Route::get('/servicing-tools/edit/{any}',[ServicingToolAdminController::class,'edit'])->name('servicing_admin.edit');
+        Route::post('/servicing-tools/update/{any}',[ServicingToolAdminController::class,'update'])->name('servicing_admin.update');
+        Route::get('/servicing-tools/information/{any}',[ServicingToolAdminController::class,'proposalInfo'])->name('servicing_admin.information');
+
+
+        Route::get('/servicing-tools-cat',[ServicingToolAdminController::class,'servicing_admin_list'])->name('servicing_cat_admin');
+        Route::get('/servicing-tools-cat/add',[ServicingToolAdminController::class,'servicing_admin_add'])->name('servicing_cat_admin.add');
+        Route::post('/servicing-tools-cat/insert',[ServicingToolAdminController::class,'servicing_admin_insert'])->name('servicing_cat_admin.insert');
+        Route::get('/servicing-tools-cat/edit/{any}',[ServicingToolAdminController::class,'servicing_admin_edit'])->name('servicing_cat_admin.edit');
+        Route::post('/servicing-tools-cat/update/{any}',[ServicingToolAdminController::class,'servicing_admin_update'])->name('servicing_cat_admin.update');
     });
 });

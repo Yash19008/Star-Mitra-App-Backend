@@ -23,7 +23,7 @@
                         <label for="ingredients" class="col-sm-2 control-label">Sales Tools Category<i class="text-danger">*</i></label>
                         <div class="col-sm-5">
                             <div class="input-group">
-                                <select id="sales_tools_category_id" name="sales_tools_category_id" class="form-control" placeholder="Select sales_tools category">
+                                <select id="sales_tools_category_id" name="sales_tools_category_id" class="form-control" placeholder="Select sales_tools category" required>
                                     @foreach($sales_tool_category as $cat)
                                         <option value="{{ $cat->id }}" {{($cat->id == @$sales_tools->sales_tools_category_id) ? "selected" : ""}} > {{ $cat->category_name }} </option>
                                     @endforeach
