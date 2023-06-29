@@ -2,18 +2,17 @@
 
 @section('title',$title)
 @section('content_header')
-<!-- <div class="row">
+<div class="row">
     <div class="col-12">
         <div class="my-3">
             <button class="btn btn-primary mr-2">
                 <span class="d-flex align-items-center">
-                    <i class="ft-plus mr-1"></i>
-                    <a href="{{route('user_admin.add')}}" class="buttons"><span>Create</span></a>
+                    <a id="export-data" href="javascript:;" class="buttons"><span>Export Data</span></a>
                 </span>
             </button>
         </div>
     </div>
-</div> -->
+</div>
 @stop
 
 @section('content')
@@ -25,10 +24,10 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <div id="" class="dataTables_filter custom-filter">
-                                <form action="{{url('admin/users')}}" method="get">
+                                <form action="{{url('admin/users')}}" id="users_form" method="get">
                                 <div class="justify-content-end row" style="margin-right:2px;margin-bottom:10px">
                                         <input type="text" class="form-control input-crtl search-box col-sm-3" name="search" value="{{@$search}}" placeholder="Search by name" style="font-size:14px;line-height:1.0;box-shadow:none;">
-                                        <button class="btn btn-default" style="width: 39px;border:1px solid #ced4da;border-top-left-radius: unset;border-bottom-left-radius: unset;" type="submit"><i class="fa fa-search"></i></button>
+                                        <button class="btn btn-default search-button" style="width: 39px;border:1px solid #ced4da;border-top-left-radius: unset;border-bottom-left-radius: unset;" type="submit"><i class="fa fa-search"></i></button>
                                         @if(@$search!='')
                                         <div class="ml-1" style="width:auto;">
                                             <a href="{{url('admin/users')}}" class="btn btn-dark btn-md btn-block">ALL</a>
@@ -103,3 +102,27 @@
     </div>
     <input type="hidden" id="hdn" value="{{$tbl}}">
 @stop
+
+@section('extra_js')
+<script>
+    $(document).ready(function() { 
+        $(document).on('click', '#export-data', function (e) {
+            e.preventDefault();
+            var data =  $( "#users_form" ).serialize();
+            $('#users_form').attr('action', siteUrl+'/export-users?'+data);
+            $('#users_form').submit();
+            
+        });
+        $(document).on('click', '.search-button', function (e) {
+            e.preventDefault();
+          
+            $('#users_form').attr('action', siteUrl+'/users');
+            $('#users_form').submit();
+        })
+        
+        
+    });
+</script>
+@stop
+
+

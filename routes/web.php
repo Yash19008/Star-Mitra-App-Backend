@@ -61,6 +61,7 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('/users/edit/{any}',[UserAdminController::class,'edit'])->name('user_admin.edit');
         Route::post('/users/update/{any}',[UserAdminController::class,'update'])->name('user_admin.update');
         Route::get('/users/information/{any}',[UserAdminController::class,'UserInfo'])->name('user_admin.information');
+        Route::get('/export-users',[UserAdminController::class,'exportUsers'])->name('export_excel_user');
 
         /********************PROPOSALS********************/
         Route::get('/proposals',[ProposalController::class,'index'])->name('proposal_admin');

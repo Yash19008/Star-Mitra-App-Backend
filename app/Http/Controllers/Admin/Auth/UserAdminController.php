@@ -9,6 +9,8 @@ use App\Models\AuditLog;
 use App\Helpers\Common_function;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use App\Exports\ExportUser;
+use Maatwebsite\Excel\Facades\Excel;
 
 class UserAdminController extends Controller
 {
@@ -19,7 +21,7 @@ class UserAdminController extends Controller
         $current = Carbon::now();
         $this->currentDateTime = $current->toDateTimeString();
     }
-    public function index(Request $request){
+    public function index(Request $request,$export=false){
        
         $data = array('title'=>"User",'main_module'=>'Users');
 
@@ -31,6 +33,12 @@ class UserAdminController extends Controller
                 $query->where('full_name','LIKE','%'.$data['search'].'%');
             });  
         }
+        if(!empty($export))
+        { 
+            $now = Carbon::now()->format('d-m-Y_H:i:s');
+            $exports = new ExportUser($data['results']->orderBy('id','DESC')->paginate(100000000));
+            return \Excel::download($exports, 'user_'.$now.'.xlsx');
+        }  
         $data['results'] =  $data['results']->orderBy('id','DESC')->paginate(10);//config('custom_config.settings.admin_pagination_limit')
         $data['tbl'] = Common_function::encrypt('users');
       
@@ -255,5 +263,8 @@ class UserAdminController extends Controller
         } else {
             return redirect(route('user_admin'));
         }
+    }
+    public function exportUsers(Request $request){
+      return $this->index($request,true);
     }
 }
