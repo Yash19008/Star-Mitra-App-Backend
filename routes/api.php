@@ -14,6 +14,7 @@ use App\Http\Controllers\API\BugsReportController as BugsReportController;
 use App\Http\Controllers\API\HelpController as HelpController;
 use App\Http\Controllers\API\SliderController as SliderController;
 use App\Http\Controllers\API\ServicingToolController as ServicingToolController;
+use App\Http\Controllers\API\SettingsController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -81,4 +82,6 @@ Route::group(['middleware' => 'apikey'], function () {
         Route::get('servicing-tools-category-active', [ServicingToolController::class, 'activeServicingToolCategory']);
         Route::get('servicing-tools-categorywise/{any}', [ServicingToolController::class, 'categoryWiseServicingTool']);
     });
+
+    Route::get('get-settings', [SettingsController::class,'get_settings']);
 });
