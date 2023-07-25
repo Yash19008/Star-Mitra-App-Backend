@@ -61,6 +61,9 @@
 <p>Phone number</p>
 </li>
 <li>
+<p>Profile image/picture/photo</p>
+</li>
+<li>
 <p>Address, State, Province, ZIP/Postal code, City</p>
 </li>
 <li>
@@ -96,7 +99,7 @@
 <p><strong>To provide and maintain our Service</strong>, including to monitor the usage of our Service.</p>
 </li>
 <li>
-<p><strong>To manage Your Account:</strong> to manage Your registration as a user of the Service. The Personal Data You provide can give You access to different functionalities of the Service that are available to You as a registered user.</p>
+<p><strong>To manage Your Account:</strong> to manage Your registration as a user of the Service. The Personal Data You provide can give You access to different functionalities of the Service that are available to You as a registered user. Star Mitra app asking a permission(for CAMERA and WRITE_EXTERNAL_STORAGE) first to user for take image/photo/picture from Gallery or Camera, if app user allow it then profile image updated.</p>
 </li>
 <li>
 <p><strong>For the performance of a contract:</strong> the development, compliance and undertaking of the purchase contract for the products, items or services You have purchased or of any other contract with Us through the Service.</p>
