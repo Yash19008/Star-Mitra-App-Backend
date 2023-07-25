@@ -64,7 +64,7 @@
 <p>Profile image/picture/photo</p>
 </li>
 <li>
-<p>Company image/picture/photo</p>
+<p>Company logo/image/picture/photo</p>
 </li>
 <li>
 <p>Address, State, Province, ZIP/Postal code, City</p>
