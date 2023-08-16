@@ -97,18 +97,11 @@
                         </div>
                         <div class="col-sm-6 pb-4">
                             <div class="about-details">
-                                <img src="{{asset('img/aboutcake.png')}}" class="mb-2"/>
-                                <p class="about-title mb-0">{{date('d M Y', strtotime(@$user->date_of_birth))}}</p>
-                                <!-- 30 October 1997 -->
-                            </div>
-                        </div>
-                        <div class="col-sm-6 pb-4">
-                            <div class="about-details">
                                 <img src="{{asset('img/aboutcall.png')}}" class="mb-2"/>
                                 <p class="about-title mb-0">{{@$user->mobile_number}}</p>
                             </div>
                         </div>
-                        <div class="col-sm-6 pb-4">
+                        <div class="col-12 pb-4">
                             <div class="about-details">
                                 <img src="{{asset('img/aboutlocation.png')}}" class="mb-2"/>
                                 <p class="about-title mb-0">{{@$user->address}}</p>

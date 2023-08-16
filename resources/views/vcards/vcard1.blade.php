@@ -73,15 +73,6 @@
                 <span>{{@$user->email_id}}</span>
             </div>
             @endif
-            @if(@$user->date_of_birth)
-            <div class="event-details d-flex">
-                <div class="event-image">
-                    <img src="{{asset('img/vcard2/vcard2-birthday.png')}}" alt="birthday" class=""/>
-                </div>
-                <span>{{@$user->date_of_birth ? date('d - M Y', strtotime(@$user->date_of_birth)) : ''}}
-                    </span>
-            </div>
-            @endif
             @if(@$user->mobile_number)
             <div class="event-details d-flex">
                 <div class="event-image">

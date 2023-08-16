@@ -116,19 +116,8 @@
                                 </div>
                             </div>
                             @endif
-                            @if(@$user->date_of_birth)
-                            <div class="col-sm-6 col-12">
-                                <div class="event-icon rounded-circle d-flex justify-content-center align-items-center mx-auto mb-2">
-                                    <img src="{{asset('img/vcard8/vcard8-birthday.png')}}" alt="birthday"/>
-                                </div>
-                                <div class="event-details">
-                                    <span class="text-white text-center d-block mb-1">Date of Birth</span>
-                                    <h5 class="text-center mb-0 text-white">{{date('d M Y', strtotime(@$user->date_of_birth))}}</h5>
-                                </div>
-                            </div>
-                            @endif
-                            @if(@$user->date_of_birth)
-                            <div class="col-sm-6 col-12">
+                            @if(@$user->address)
+                            <div class="col-12">
                                 <div class="event-icon rounded-circle d-flex justify-content-center align-items-center mx-auto mb-2">
                                     <img src="{{asset('img/vcard8/vcard8-location.png')}}" alt="location"/>
                                 </div>
