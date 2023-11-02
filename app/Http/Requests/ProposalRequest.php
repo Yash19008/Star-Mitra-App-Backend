@@ -33,7 +33,6 @@ class ProposalRequest extends FormRequest
                 return [
                     'user_id' => 'required|numeric',
                     'client_name' => 'required|max:255',
-                    'mobile'=>'required|numeric',
                     'date'=>'required|date_format:Y-m-d'
                 ];
         }
