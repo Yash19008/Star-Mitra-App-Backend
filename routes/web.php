@@ -32,6 +32,7 @@ use App\Http\Controllers\Admin\ServicingToolAdminController;
 
 Route::get('/', [LoginAdminController::class,'showLoginForm'])->name('login_admin.showform');
 Route::get('/vcards/{id}/{user_id}', [VcardController::class,'index'])->name('vcard');
+Route::get('/vcards/{id}/{user_id}/pdf', [VcardController::class,'pdf'])->name('vcard_pdf');
 Route::get('/privacy-policy', [webpageController::class,'index'])->name('privacy_policy');
 Route::group(['prefix' => 'admin'], function () {
     Route::get('/', [LoginAdminController::class,'showLoginForm'])->name('show_login');
