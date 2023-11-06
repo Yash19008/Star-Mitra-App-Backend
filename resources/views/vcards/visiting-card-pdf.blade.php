@@ -83,33 +83,51 @@
                 @if (@$user->facebook || @$user->instagram || @$user->linkedin || @$user->whatsapp || @$user->twitter)
                     <div class="container">
                         <div class="social-section pb-4 mt-3 px-sm-5 p-2">
-                            <div class="social-icon"
-                                style="background: #fff;
-                    border-radius: 10px;
-                    padding: 10px;text-align:center;">
+                            <div class="social-icon" style="background: #fff;border-radius: 10px;padding: 10px;text-align:center;">
                                 @if (@$user->facebook)
-                                    <a href="{{ @$user->facebook }}" target="_blank" style="text-decoration:none;">
-                                        <img class="facebook-icon" style="color:#806eaf"
-                                            src="{{ asset('img/facebook.svg') }}" class="me-4" style="width:50px;">
+                                    <a href="{{ @$user->facebook }}" target="_blank"
+                                        style="text-decoration:none;disply:inline-block;height:35px;width:35px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:10px;">
+                                        <span
+                                        style="disply:inline-block;margin:auto;">
+                                        <img class="facebook-icon" src="{{ asset('img/fb.png') }}" class="me-4"
+                                            style="width:40px;">
+                                        </span>
                                     </a>
                                 @endif
                                 @if (@$user->instagram)
-                                    <a href="{{ @$user->instagram }}" target="_blank" style="text-decoration:none;">
-                                        <img src="{{ asset('img/insta.png') }}" class="me-4" style="width:50px;"></a>
+                                    <a href="{{ @$user->instagram }}" target="_blank"
+                                        style="text-decoration:none;disply:inline-block;height:35px;width:35px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:10px;">
+                                        <span
+                                            style="disply:inline-block;margin:auto;">
+                                            <img src="{{ asset('img/insta.png') }}" class="me-4" style="width:40px;margin:auto;">
+                                        </span>
+                                    </a>
                                 @endif
                                 @if (@$user->linkedin)
-                                    <a href="{{ @$user->linkedin }}" target="_blank" style="text-decoration:none;">
-                                        <img src="{{ asset('img/linkedin.png') }}" class="me-4" style="width:50px;">
+                                    <a href="{{ @$user->linkedin }}" target="_blank"
+                                        style="text-decoration:none;disply:inline-block;height:35px;width:35px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:10px;">
+                                        <span
+                                        style="disply:inline-block;margin:auto;">
+                                        <img src="{{ asset('img/linkedin.png') }}" class="me-4" style="width:40px;">
+                                        </span>
                                     </a>
                                 @endif
                                 @if (@$user->whatsapp)
-                                    <a href="{{ @$user->whatsapp }}" target="_blank" style="text-decoration:none;">
-                                        <img src="{{ asset('img/whatsapp.png') }}" class="me-4" style="width:50px;">
+                                    <a href="{{ @$user->whatsapp }}" target="_blank"
+                                        style="text-decoration:none;disply:inline-block;height:35px;width:35px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:10px;">
+                                        <span
+                                        style="disply:inline-block;margin:auto;">
+                                        <img src="{{ asset('img/whatsapp.png') }}" class="me-4" style="width:40px;">
+                                        </span>
                                     </a>
                                 @endif
                                 @if (@$user->twitter)
-                                    <a href="{{ @$user->twitter }}" target="_blank" style="text-decoration:none;">
-                                        <i class="fab fa-twitter pro-icon twitter-icon"></i>1
+                                    <a href="{{ @$user->twitter }}" target="_blank"
+                                        style="text-decoration:none;disply:inline-block;height:35px;width:35px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:10px;">
+                                        <span
+                                        style="disply:inline-block;margin:auto;">
+                                        <img src="{{ asset('img/twitter.png') }}" class="me-4" style="width:40px;">
+                                        </span>
                                     </a>
                                 @endif
                             </div>
@@ -192,7 +210,8 @@
                             </div>
                             <div class="row">
                                 <div class="col-12 mb-4">
-                                    <div class="service-info d-flex align-items-center" style="background: #fff;
+                                    <div class="service-info d-flex align-items-center"
+                                        style="background: #fff;
                                     border-radius: 10px;
                                     padding: 15px;
                                     text-align: center;">
