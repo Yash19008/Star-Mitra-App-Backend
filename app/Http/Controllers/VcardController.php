@@ -32,27 +32,11 @@ class VcardController extends Controller
       
         $data = array('title'=>"Vcard1",'main_module'=>  'Vcard');
         $data['user'] = User::where('id',$user_id)->where('is_active','yes')->first();
-        
-        // if($vcard_id == '1'){
-        //     return view('vcards.vcard1',$data);
-        // }
-        // if($vcard_id == '2'){
-        //     return view('vcards.vcard2',$data);
-        // }
-        // if($vcard_id == '3'){
-           //  return view('vcards.vcard3',$data);
-        // }
 
-        //     $testview = view('vcards.vcard3')->with(compact('data'));
-        // return $testview;
-    
-          //return $view;
-         // return view('vcards.visiting-card-pdf', compact('data'))->with('user',$data['user']);
-            $viewFile = 'vcards.vcard3';
-            $viewFile = 'vcards.visiting-card-pdf';
-          //  return view($viewFile,$data);
+        $viewFile = 'vcards.vcard3';
+        $viewFile = 'vcards.visiting-card-pdf';
+       
         $pdf = PDF::setOptions(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true,'setDebugCss' => true])->loadView($viewFile,$data);
-        //return $pdf;
         return $pdf->stream();
     }
 }
