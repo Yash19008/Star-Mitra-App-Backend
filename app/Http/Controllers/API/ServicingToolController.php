@@ -65,7 +65,7 @@ class ServicingToolController extends Controller
                 'id'=>$value->id,
                 'servicing_tools_category_id'=>$value->servicing_tools_category_id,
                 'category_name'=>$value->servicing_category->category_name,
-                'file_name'=>$value->file_name ? asset('storage/uploads/sales_tools/'.$value->file_name) : '',
+                'file_name'=>$value->file_name ? asset('storage/uploads/sales_tools/'.$value->file_name) : NULL,
                 'link'=>$value->link ? $value->link : NULL,
                 'remarks'=>$value->remarks ? $value->remarks : NULL,
                 'is_active'=>$value->is_active,
