@@ -35,7 +35,7 @@ class VcardController extends Controller
 
         $viewFile = 'vcards.vcard3';
         $viewFile = 'vcards.visiting-card-pdf';
-       
+    
         $pdf = PDF::setOptions(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true,'setDebugCss' => true])->loadView($viewFile,$data);
         return $pdf->stream();
     }
