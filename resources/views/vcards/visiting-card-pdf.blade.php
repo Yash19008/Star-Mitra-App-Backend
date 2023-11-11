@@ -285,8 +285,10 @@
                             border-radius: 10px;
                             padding: 15px;
                             text-align: center;">
+                            <a href="mailto:{{ @$user->email_id }}">
                                                 <img src="{{ asset('img/aboutemail.png') }}" class="mb-2" />
                                                 <p class="about-title mb-0">{{ @$user->email_id }}</p>
+                                            </a>
                                             </div>
                                         </div>
                                     </td>
@@ -299,8 +301,10 @@
                             border-radius: 10px;
                             padding: 15px;
                             text-align: center;">
+                             <a href="tel:{{@$user->mobile_number}}">
                                                 <img src="{{ asset('img/aboutcall.png') }}" class="mb-2" />
                                                 <p class="about-title mb-0">{{ @$user->mobile_number }}</p>
+                             </a>
                                             </div>
                                         </div>
                                     </td>
