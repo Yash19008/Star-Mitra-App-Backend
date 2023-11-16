@@ -197,12 +197,13 @@
                                         {{ @$user->bio ? @$user->bio : '' }}</span>
                                 </div>
                                 <br>
+                                @endif
                         </div>
                     </div>
                 </div>
 
-                <hr style="border-top: 0px">
-                @endif
+                <hr style="border-top: 0px;margin-bottom:20px">
+               
                 @if (@$user->facebook || @$user->instagram || @$user->linkedin || @$user->whatsapp || @$user->twitter)
                     <div class="container">
                         <div class="social-section pb-4 mt-4 px-sm-5 p-2">
