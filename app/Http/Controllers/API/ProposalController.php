@@ -27,10 +27,10 @@ class ProposalController extends Controller
     }
     public function index($id){
         $searchSortService = new SearchSortService();
-        $query = $this->query()->where('user_id',$id)->orderBy('client_name','ASC');
+        $query = $this->query()->where('user_id',$id)->orderBy('id','DESC');
         $tablesColumns = $this->getTableColumn();
         $query = $searchSortService->search($query, $tablesColumns, \Request::get('search'));
-        $query = $searchSortService->sort($query, $tablesColumns, \Request::get('sort'), 'client_name');
+        $query = $searchSortService->sort($query, $tablesColumns, \Request::get('sort'), 'id','DESC');
         $query = $query->paginate(config('custom_config.api_pagination'));
         return $this->success('Proposal List', $query, 200);
     }
