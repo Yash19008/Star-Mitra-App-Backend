@@ -211,45 +211,45 @@
                                 style="background: #fff;border-radius: 10px;padding: 10px;text-align:center;">
                                 @if (@$user->facebook)
                                     <a href="{{ @$user->facebook }}" target="_blank"
-                                        style="text-decoration:none;disply:inline-block;height:35px;width:35px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:10px;">
+                                        style="text-decoration:none;disply:inline-block;height:40px;width:40px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:15px;">
                                         <span style="disply:inline-block;margin:auto;">
-                                            <img class="facebook-icon" src="{{ asset('img/fb.png') }}" class="me-4"
+                                            <img class="facebook-icon" src="{{ asset('img/fb.png') }}"
                                                 style="width:40px;">
                                         </span>
                                     </a>
                                 @endif
                                 @if (@$user->instagram)
                                     <a href="{{ @$user->instagram }}" target="_blank"
-                                        style="text-decoration:none;disply:inline-block;height:35px;width:35px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:10px;">
+                                        style="text-decoration:none;disply:inline-block;height:40px;width:40px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:15px;">
                                         <span style="disply:inline-block;margin:auto;">
-                                            <img src="{{ asset('img/insta.png') }}" class="me-4"
-                                                style="width:40px;margin:auto;">
+                                            <img src="{{ asset('img/insta.png') }}" 
+                                                style="width:40px;">
                                         </span>
                                     </a>
                                 @endif
                                 @if (@$user->linkedin)
                                     <a href="{{ @$user->linkedin }}" target="_blank"
-                                        style="text-decoration:none;disply:inline-block;height:35px;width:35px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:10px;">
+                                        style="text-decoration:none;disply:inline-block;height:40px;width:40px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:15px;">
                                         <span style="disply:inline-block;margin:auto;">
-                                            <img src="{{ asset('img/linkedin.png') }}" class="me-4"
+                                            <img src="{{ asset('img/linkedin.png') }}"
                                                 style="width:40px;">
                                         </span>
                                     </a>
                                 @endif
                                 @if (@$user->whatsapp)
                                     <a href="{{ @$user->whatsapp }}" target="_blank"
-                                        style="text-decoration:none;disply:inline-block;height:35px;width:35px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:10px;">
+                                        style="text-decoration:none;disply:inline-block;height:40px;width:40px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:15px;">
                                         <span style="disply:inline-block;margin:auto;">
-                                            <img src="{{ asset('img/whatsapp.png') }}" class="me-4"
+                                            <img src="{{ asset('img/whatsapp.png') }}"
                                                 style="width:40px;">
                                         </span>
                                     </a>
                                 @endif
                                 @if (@$user->twitter)
                                     <a href="{{ @$user->twitter }}" target="_blank"
-                                        style="text-decoration:none;disply:inline-block;height:35px;width:35px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:10px;">
+                                        style="text-decoration:none;disply:inline-block;height:40px;width:40px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:15px;">
                                         <span style="disply:inline-block;margin:auto;">
-                                            <img src="{{ asset('img/twitter.png') }}" class="me-4"
+                                            <img src="{{ asset('img/twitter.png') }}"
                                                 style="width:40px;">
                                         </span>
                                     </a>
