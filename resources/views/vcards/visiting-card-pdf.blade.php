@@ -219,7 +219,7 @@
                                     </a>
                                 @endif
                                 @if (@$user->instagram)
-                                    <a href="{{ @$user->instagram }}" target="_parent"
+                                    <a href="{{ @$user->instagram }}" target="_blank"
                                         style="text-decoration:none;disply:inline-block;height:35px;width:35px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:10px;">
                                         <span style="disply:inline-block;margin:auto;">
                                             <img src="{{ asset('img/insta.png') }}" class="me-4"
@@ -228,7 +228,7 @@
                                     </a>
                                 @endif
                                 @if (@$user->linkedin)
-                                    <a href="{{ @$user->linkedin }}" target="_top"
+                                    <a href="{{ @$user->linkedin }}" target="_blank"
                                         style="text-decoration:none;disply:inline-block;height:35px;width:35px;display:inline-block;text-align:center;margin-right:35px; margin-left:35px;margin-top:10px;">
                                         <span style="disply:inline-block;margin:auto;">
                                             <img src="{{ asset('img/linkedin.png') }}" class="me-4"
