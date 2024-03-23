@@ -35,6 +35,7 @@ Route::get('/vcards/{id}/{user_id}', [VcardController::class,'index'])->name('vc
 Route::get('/vcards/{id}/{user_id}/pdf', [VcardController::class,'pdf'])->name('vcard_pdf');
 Route::get('/privacy-policy', [webpageController::class,'index'])->name('privacy_policy');
 Route::get('/delete-account', [webpageController::class,'deleteAccount'])->name('delete_account');
+Route::post('/delete-account', [webpageController::class,'deleteAccountPost']);
 Route::group(['prefix' => 'admin'], function () {
     Route::get('/', [LoginAdminController::class,'showLoginForm'])->name('show_login');
     Route::get('/login', [LoginAdminController::class,'showLoginForm'])->name('login_admin.login');
