@@ -11,4 +11,10 @@ class webpageController extends Controller
         $data = array('title'=>"Privacy Policy");
         return view('admin.privacy_policy',$data);
     }
+
+    public function deleteAccount(Request $request)
+    {
+        $data = array('title'=>"Privacy Policy");
+        return view('delete-account',$data);
+    }
 }
