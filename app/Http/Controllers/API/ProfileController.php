@@ -146,6 +146,7 @@ class ProfileController extends Controller
             $array = array(
                 'id'=>$profile->id,
                 'full_name'=>$profile->full_name,
+                'company_name'=>$profile->company_name,
                 'email_id'=>$profile->email_id,
                 'firebase_id'=>$profile->firebase_id,
                 'mobile_number'=>$profile->mobile_number,
