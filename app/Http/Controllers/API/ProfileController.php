@@ -20,7 +20,8 @@ class ProfileController extends Controller
         $current = Carbon::now();
         $this->currentDateTime = $current->toDateTimeString();
     }
-    public function update(ProfileRequest $request, $id){
+    public function update(ProfileRequest $request, $id)
+    {
         $oldUser = User::where('id', '=', $id)->first();
         if (!$oldUser) {
             return $this->sendErrorResponse(array('message' => 'User does not exists'));
@@ -30,17 +31,17 @@ class ProfileController extends Controller
             'email_id' => $oldUser->email_id ? $oldUser->email_id : NULL,
             //'password' =>'$2y$10$Q1rhcNaM2JpNNTexJdgPh./X9rkdTI05CqujPK4vMgt3pAWxSPlJ6',
             'mobile_number' => $oldUser->mobile ? $oldUser->mobile : NULL,
-            'date_of_birth'=>$oldUser->date_of_birth != '' ? $oldUser->date_of_birth : NULL,
+            'date_of_birth' => $oldUser->date_of_birth != '' ? $oldUser->date_of_birth : NULL,
             'is_active' => $oldUser->is_active != '' ? $oldUser->is_active : 'yes',
-            'address'=>$oldUser->address ? $oldUser->address : NULL,
-            'gender'=>$oldUser->gender,
-            'bio'=>$oldUser->bio ? $oldUser->bio : NULL,
-            'address'=>$oldUser->address ? $oldUser->address : NULL,
-            'city'=>$oldUser->city,
-            'state'=>$oldUser->state,
-            'pincode'=>$oldUser->pincode,
-            'achievements'=>$oldUser->achievements ? $oldUser->achievements : NULL,
-            'company_name'=>$oldUser->company_name ? $oldUser->company_name : NULL,
+            'address' => $oldUser->address ? $oldUser->address : NULL,
+            'gender' => $oldUser->gender,
+            'bio' => $oldUser->bio ? $oldUser->bio : NULL,
+            'address' => $oldUser->address ? $oldUser->address : NULL,
+            'city' => $oldUser->city,
+            'state' => $oldUser->state,
+            'pincode' => $oldUser->pincode,
+            'achievements' => $oldUser->achievements ? $oldUser->achievements : NULL,
+            'company_name' => $oldUser->company_name ? $oldUser->company_name : NULL,
             'short_description' => $oldUser->short_description ? $oldUser->short_description : NULL,
             'facebook' => $oldUser->facebook ? $oldUser->facebook : NULL,
             'whatsapp' => $oldUser->whatsapp ? $oldUser->whatsapp : NULL,
@@ -54,19 +55,19 @@ class ProfileController extends Controller
         $userValues = [
             'full_name' => ($request->full_name != '') ? $request->full_name : NULL,
             'email_id' => $request->email_id ? $request->email_id : NULL,
-          //  'password' =>'$2y$10$Q1rhcNaM2JpNNTexJdgPh./X9rkdTI05CqujPK4vMgt3pAWxSPlJ6',
+            //  'password' =>'$2y$10$Q1rhcNaM2JpNNTexJdgPh./X9rkdTI05CqujPK4vMgt3pAWxSPlJ6',
             'mobile_number' => $request->mobile ? $request->mobile : NULL,
-            'date_of_birth'=>$request->date_of_birth != '' ? $request->date_of_birth : NULL,
+            'date_of_birth' => $request->date_of_birth != '' ? $request->date_of_birth : NULL,
             'is_active' => $request->is_active != '' ? $request->is_active : 'yes',
-            'address'=>$request->address ? $request->address : NULL,
-            'gender'=>$request->gender,
-            'bio'=>$request->bio ? $request->bio : NULL,
-            'address'=>$request->address ? $request->address : NULL,
-            'city'=>$request->city,
-            'state'=>$request->state,
-            'pincode'=>$request->pincode,
-            'achievements'=>$request->achievements ? $request->achievements : NULL,
-            'company_name'=>$request->company_name ? $request->company_name : NULL,
+            'address' => $request->address ? $request->address : NULL,
+            'gender' => $request->gender,
+            'bio' => $request->bio ? $request->bio : NULL,
+            'address' => $request->address ? $request->address : NULL,
+            'city' => $request->city,
+            'state' => $request->state,
+            'pincode' => $request->pincode,
+            'achievements' => $request->achievements ? $request->achievements : NULL,
+            'company_name' => $request->company_name ? $request->company_name : NULL,
             'short_description' => $request->short_description ? $request->short_description : NULL,
             'facebook' => $request->facebook ? $request->facebook : NULL,
             'whatsapp' => $request->whatsapp ? $request->whatsapp : NULL,
@@ -75,20 +76,20 @@ class ProfileController extends Controller
             'instagram' => $request->instagram ? $request->instagram : NULL,
             //'updated_by' => Auth::user()->id,
         ];
-        $photo = $request->photo;     
-        $company_logo = $request->company_logo;     
-        
-        if($photo) {
-            $fileNamePhoto = time().'_'.$photo->getClientOriginalName();
-            
+        $photo = $request->photo;
+        $company_logo = $request->company_logo;
+
+        if ($photo) {
+            $fileNamePhoto = time() . '_' . $photo->getClientOriginalName();
+
             $filePath = $photo->storeAs('uploads/users', $fileNamePhoto, 'public');
             // $fileModel->save();
 
             $userValues['photo'] = $fileNamePhoto;
         }
-        if($company_logo) {
-            $fileNamePhotoLogo = time().'_'.$company_logo->getClientOriginalName();
-            
+        if ($company_logo) {
+            $fileNamePhotoLogo = time() . '_' . $company_logo->getClientOriginalName();
+
             $filePath = $company_logo->storeAs('uploads/users', $fileNamePhotoLogo, 'public');
             // $fileModel->save();
 
@@ -101,19 +102,19 @@ class ProfileController extends Controller
             'email_id' => $request->email_id ? $request->email_id : NULL,
             //'password' =>'$2y$10$Q1rhcNaM2JpNNTexJdgPh./X9rkdTI05CqujPK4vMgt3pAWxSPlJ6',
             'mobile_number' => $request->mobile ? $request->mobile : NULL,
-            'date_of_birth'=>$request->date_of_birth != '' ? $request->date_of_birth : NULL,
+            'date_of_birth' => $request->date_of_birth != '' ? $request->date_of_birth : NULL,
             'is_active' => $request->is_active != '' ? $request->is_active : 'yes',
-            'address'=>$request->address ? $request->address : NULL,
-            'gender'=>$request->gender,
-            'bio'=>$request->bio ? $request->bio : NULL,
-            'address'=>$request->address ? $request->address : NULL,
-            'city'=>$request->city,
-            'state'=>$request->state,
-            'pincode'=>$request->pincode,
-            'achievements'=>$request->achievements ? $request->achievements : NULL,
-            'company_name'=>$request->company_name ? $request->company_name : NULL,
-            'photo'=>$request->photo ? $fileNamePhoto : NULL,
-            'company_logo'=>$request->company_logo ? $fileNamePhotoLogo : NULL,
+            'address' => $request->address ? $request->address : NULL,
+            'gender' => $request->gender,
+            'bio' => $request->bio ? $request->bio : NULL,
+            'address' => $request->address ? $request->address : NULL,
+            'city' => $request->city,
+            'state' => $request->state,
+            'pincode' => $request->pincode,
+            'achievements' => $request->achievements ? $request->achievements : NULL,
+            'company_name' => $request->company_name ? $request->company_name : NULL,
+            'photo' => $request->photo ? $fileNamePhoto : NULL,
+            'company_logo' => $request->company_logo ? $fileNamePhotoLogo : NULL,
             //'updated_by' => Auth::user()->id,
         ];
 
@@ -121,7 +122,7 @@ class ProfileController extends Controller
 
         //AUDIT LOG  ENTRY FOR ACTIONS
         $auditInfo = [
-            'user_id' => '1',//Auth::user()->id,
+            'user_id' => '1', //Auth::user()->id,
             'timestamp' =>  $this->currentDateTime,
             'ip_address' => ip2long(\Request::ip()),
             'action' => 'Update',
@@ -144,34 +145,46 @@ class ProfileController extends Controller
         try {
             $profile = User::findOrFail($id);
             $array = array(
-                'id'=>$profile->id,
-                'full_name'=>$profile->full_name,
-                'company_name'=>$profile->company_name,
-                'email_id'=>$profile->email_id,
-                'firebase_id'=>$profile->firebase_id,
-                'mobile_number'=>$profile->mobile_number,
-                'date_of_birth'=>$profile->date_of_birth,
-                'address'=>$profile->address,
-                'city'=>$profile->city ? $profile->city : NULL,
-                'state'=>$profile->state ? $profile->state : NULL,
-                'pincode'=>$profile->pincode ? $profile->pincode : NULL,
-                'user_level'=>$profile->user_level,
-                'bio'=>$profile->bio,
-                'achievements'=>$profile->achievements,
-                'facebook'=>$profile->facebook,
-                'instagram'=>$profile->instagram,
-                'whatsapp'=>$profile->whatsapp,
-                'twitter'=>$profile->twitter,
-                'linkedin'=>$profile->linkedin,
-                'company_logo'=>$profile->company_logo ? asset('storage/uploads/users/'.$profile->company_logo) : '',
-                'photo'=>$profile->photo ? asset('storage/uploads/users/'.$profile->photo) : '',
-                'is_active'=>$profile->is_active,
-                'created_by'=>$profile->created_by,
-                'created_at'=>$profile->created_at
+                'id' => $profile->id,
+                'full_name' => $profile->full_name,
+                'company_name' => $profile->company_name,
+                'email_id' => $profile->email_id,
+                'firebase_id' => $profile->firebase_id,
+                'mobile_number' => $profile->mobile_number,
+                'date_of_birth' => $profile->date_of_birth,
+                'address' => $profile->address,
+                'city' => $profile->city ? $profile->city : NULL,
+                'state' => $profile->state ? $profile->state : NULL,
+                'pincode' => $profile->pincode ? $profile->pincode : NULL,
+                'user_level' => $profile->user_level,
+                'bio' => $profile->bio,
+                'achievements' => $profile->achievements,
+                'facebook' => $profile->facebook,
+                'instagram' => $profile->instagram,
+                'whatsapp' => $profile->whatsapp,
+                'twitter' => $profile->twitter,
+                'linkedin' => $profile->linkedin,
+                'company_logo' => $profile->company_logo ? asset('storage/uploads/users/' . $profile->company_logo) : '',
+                'photo' => $profile->photo ? asset('storage/uploads/users/' . $profile->photo) : '',
+                'is_active' => $profile->is_active,
+                'created_by' => $profile->created_by,
+                'created_at' => $profile->created_at
             );
-          
+
             return $this->sendSuccessResponse($array);
             //return $this->success('Profile Details', $profile, 200);
+        } catch (\Exception $e) {
+            return $this->failure('Opps! Profile not found', null, 404);
+        }
+    }
+
+    public function setUserVersion(Request $request)
+    {
+        try {
+            User::where('id', '=', Auth::user()->id)->update(['app_version' => $request->app_version]);
+            return $this->sendPostSuccessResponse(array(
+                'message' => 'App version of user has been updated'
+            ));
         } catch (\Exception $e) {
             return $this->failure('Opps! Profile not found', null, 404);
         }

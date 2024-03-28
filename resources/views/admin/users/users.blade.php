@@ -47,8 +47,9 @@
                                     <th width="20%">Full Name</th>
                                     <th width="15%">Email</th>
                                     <th width="15%">Mobile</th>
-                                    <th width="20%">Date of Birth</th>
-                                    <th width="15%">Gender</th>
+                                    <th width="15%">Date of Birth</th>
+                                    <th width="10%">Gender</th>
+                                    <th width="10%">App Version</th>
                                     <th width="10%" class="text-center"><a>Status<i class="ml-1"></i></a></th>
                                     <th width="15%"class="text-center"><a>Action<i class="ml-1"></i></a></th>
                                 </tr>
@@ -75,6 +76,7 @@
                                             <td class="img-td">{{@$row->date_of_birth ? @$row->date_of_birth : '-'}}</td>
                                           
                                             <td class="img-td">{{@$row->gender ? @$row->gender : '-'}}</td>
+                                            <td class="img-td">{{@$row->app_version ? @$row->app_version : '-'}}</td>
                                             <td class="text-center stusBtn-td">                                                
                                                 <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">
                                                     <input type="checkbox" class="custom-control-input switch" id="custom-switch-{{$key}}" {{$row->is_active == 'yes' ? 'checked' : ''}}>

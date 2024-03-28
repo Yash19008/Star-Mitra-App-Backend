@@ -49,6 +49,7 @@ Route::group(['middleware' => 'apikey'], function () {
          /* PROFILE API */
          Route::post('profile-update/{any}', [ProfileController::class, 'update']);
          Route::get('profile-show/{any}', [ProfileController::class, 'show']);
+         Route::post('set-user-version', [ProfileController::class, 'setUserVersion']);
 
         /* PROPOSAL API */
         Route::get('proposals/{any}', [ProposalController::class, 'index']);
