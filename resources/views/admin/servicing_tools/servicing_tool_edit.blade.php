@@ -62,6 +62,12 @@
                                 <textarea class="form-control" name="remark" id="remark">{{ old('remarks',@$servicing_tools->remarks) }}</textarea>
                             </div>
                         </div>
+                        <div class="form-group row">
+                            <label for="inputName" class="col-sm-2 control-label">Message</label>
+                            <div class="col-sm-5">  
+                                <textarea class="form-control" name="message" id="message">{{ old('message',@$servicing_tools->message) }}</textarea>
+                            </div>
+                        </div>
                        
                         <div class="form-group row">
                             <div class="offset-2 col-sm-10">

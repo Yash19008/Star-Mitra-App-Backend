@@ -70,6 +70,7 @@ class ServicingToolAdminController extends Controller
         $salesValues = [
             'servicing_tools_category_id'=>$request->servicing_tools_category_id,
             'remarks' => ($request->remark != '') ? $request->remark : NULL,
+            'message' => ($request->message != '') ? $request->message : NULL,
             'link'=>$request->link ? $request->link : NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
@@ -90,6 +91,7 @@ class ServicingToolAdminController extends Controller
         $newData =[
             'servicing_tools_category_id'=>$request->servicing_tools_category_id,
             'remark' => ($request->remark != '') ? $request->remark : NULL,
+            'message' => ($request->message != '') ? $request->message : NULL,
             'link'=>$request->link ? $request->link : NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
@@ -175,6 +177,7 @@ class ServicingToolAdminController extends Controller
         $oldData =  [
             'servicing_tools_category_id'=>$oldSales->servicing_tools_category_id,
             'remarks' => ($oldSales->remark != '') ? $oldSales->remark : NULL,
+            'message' => ($oldSales->message != '') ? $oldSales->message : NULL,
             'link'=>$oldSales->link,
             'created_by'=> $oldSales->created_by,
             'created_at'=>$oldSales->created_at
@@ -184,6 +187,7 @@ class ServicingToolAdminController extends Controller
         $update_array = array(
             'servicing_tools_category_id'=>$request->servicing_tools_category_id,
             'remarks' => ($request->remark != '') ? $request->remark : NULL,
+            'message' => ($request->message != '') ? $request->message : NULL,
             'link'=>$request->link ? $request->link : NULL,
             'updated_by'=>Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,            
@@ -205,6 +209,7 @@ class ServicingToolAdminController extends Controller
         $newData =  [
             'servicing_tools_category_id'=>$request->servicing_tools_category_id,
             'remarks' => ($request->remark != '') ? $request->remark : NULL,
+            'message' => ($request->message != '') ? $request->message : NULL,
             'link'=>$request->link ? $request->link : NULL,
             'updated_by'=>Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,            
