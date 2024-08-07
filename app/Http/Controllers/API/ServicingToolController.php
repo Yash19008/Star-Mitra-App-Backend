@@ -19,7 +19,7 @@ class ServicingToolController extends Controller
     }
     public function query()
     {
-        $query = ServicingToolCategory::select($this->getTableColumn());
+        $query = ServicingToolCategory::select($this->getTableColumn())->orderBy('id', 'DESC');
         return $query;
     }
     public function activeServicingToolCategory() {
@@ -58,7 +58,7 @@ class ServicingToolController extends Controller
     }
     public function categoryWiseServicingTool($id) {
         //PASS ID OF SALES CATEGORY ID FOR WHICH WE NEED DOWNLOADS DATA 
-        $data = ServicingTool::where('servicing_tools_category_id','=',$id)->get();
+        $data = ServicingTool::where('servicing_tools_category_id','=',$id)->orderBy('id', 'DESC')->get();
         $arr = [];
         foreach ($data as $key => $value) {
             array_push($arr,array(
