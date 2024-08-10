@@ -68,7 +68,7 @@ class ServicingToolController extends Controller
                 'file_name'=>$value->file_name ? asset('storage/uploads/sales_tools/'.$value->file_name) : NULL,
                 'link'=>$value->link ? $value->link : NULL,
                 'remarks'=>$value->remarks ? $value->remarks : NULL,
-                'message'=> ($value->message ? $value->message : NULL) + '\n\n' + ($value->link ? $value->link : NULL),
+                'message'=> ($value->message ? $value->message : NULL) . '\n\n' . ($value->link ? $value->link : NULL),
                 'is_active'=>$value->is_active,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at
