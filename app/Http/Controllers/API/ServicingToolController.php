@@ -24,7 +24,7 @@ class ServicingToolController extends Controller
     }
     public function activeServicingToolCategory() {
         $query = $this->query();
-        $query = $query->where('is_active', 'yes')->get(); 
+        $query = $query->where('is_active', 'yes')->get();
         $arr = [];
         foreach ($query as $key => $value) {
             array_push($arr,array(
@@ -57,7 +57,7 @@ class ServicingToolController extends Controller
        // return $this->success('Sales Tool Category List', $query, 200);
     }
     public function categoryWiseServicingTool($id) {
-        //PASS ID OF SALES CATEGORY ID FOR WHICH WE NEED DOWNLOADS DATA 
+        //PASS ID OF SALES CATEGORY ID FOR WHICH WE NEED DOWNLOADS DATA
         $data = ServicingTool::where('servicing_tools_category_id','=',$id)->orderBy('id', 'DESC')->get();
         $arr = [];
         foreach ($data as $key => $value) {
@@ -65,7 +65,7 @@ class ServicingToolController extends Controller
                 'id'=>$value->id,
                 'servicing_tools_category_id'=>$value->servicing_tools_category_id,
                 'category_name'=>$value->servicing_category->category_name,
-                'file_name'=>$value->file_name ? asset('storage/uploads/sales_tools/'.$value->file_name) : NULL,
+                'file_name'=>$value->file_name ? asset('storage/uploads/servicing_tools/'.$value->file_name) : NULL,
                 'link'=>$value->link ? $value->link : NULL,
                 'remarks'=>$value->remarks ? $value->remarks : NULL,
                 'message'=> ($value->message ? $value->message : NULL) . '\n\n' . ($value->link ? $value->link : NULL),
