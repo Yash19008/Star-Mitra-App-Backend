@@ -13,12 +13,12 @@
             </button>
             <button class="btn btn-primary mr-2">
                 <span class="d-flex align-items-center">
-                   
+
                     <a href="{{route('servicing_cat_admin')}}" class="buttons"><span>Servicing Tools Categories</span></a>
                 </span>
             </button>
         </div>
-        
+
     </div>
 </div>
 @stop
@@ -54,6 +54,7 @@
                                     <th width="200">Servicing Tool Category</th>
                                     <th width="200">Remark</th>
                                     <th width="200">File</th>
+                                    <th width="200">Is New</th>
                                     <th width="200" class="text-center"><a>Status<i class="ml-1"></i></a></th>
                                     <th width="200"class="text-center"><a>Action<i class="ml-1"></i></a></th>
                                 </tr>
@@ -78,8 +79,8 @@
                                                     -
                                                 @endif
                                             </td>
-                                          
-                                            <td class="text-center stusBtn-td">                                                
+                                            <td>{{ @$row->is_new == "true" ? "Yes" : "No" }}</td>
+                                            <td class="text-center stusBtn-td">
                                                 <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">
                                                     <input type="checkbox" class="custom-control-input switch" id="custom-switch-{{$key}}" {{$row->is_active == 'yes' ? 'checked' : ''}}>
                                                     <label class="custom-control-label mr-1" for="custom-switch-{{$key}}">

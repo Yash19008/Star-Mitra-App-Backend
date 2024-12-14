@@ -181,7 +181,7 @@ class ProfileController extends Controller
     public function setUserVersion(Request $request)
     {
         try {
-            User::where('id', '=', Auth::user()->id)->update(['app_version' => $request->app_version]);
+            User::where('id', '=', Auth::user()->id)->update(['app_version' => $request->app_version, 'last_login' => Carbon::now()->toDateTimeString()]);
             return $this->sendPostSuccessResponse(array(
                 'message' => 'App version of user has been updated'
             ));

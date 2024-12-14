@@ -24,7 +24,7 @@ class SalesToolsController extends Controller
     }
     public function activeSalesToolCategory() {
         $query = $this->query();
-        $query = $query->where('is_active', 'yes')->get(); 
+        $query = $query->where('is_active', 'yes')->get();
         $arr = [];
         foreach ($query as $key => $value) {
             array_push($arr,array(
@@ -49,6 +49,8 @@ class SalesToolsController extends Controller
                 'category_name'=>$value->category_name,
                 'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/sales_tools/'.$value->thumbnail_image) : '',
                 'is_active'=>$value->is_active,
+                'is_new'=>$value->is_new,
+                'is_new_expiry'=>$value->is_new_expiry,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at
             ));
@@ -57,7 +59,7 @@ class SalesToolsController extends Controller
        // return $this->success('Sales Tool Category List', $query, 200);
     }
     public function categoryWiseSalesTool($id) {
-        //PASS ID OF SALES CATEGORY ID FOR WHICH WE NEED DOWNLOADS DATA 
+        //PASS ID OF SALES CATEGORY ID FOR WHICH WE NEED DOWNLOADS DATA
         $data = SalesTools::where('sales_tools_category_id','=',$id)->orderBy('id', 'DESC')->get();
         $arr = [];
         foreach ($data as $key => $value) {

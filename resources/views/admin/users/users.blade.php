@@ -50,6 +50,7 @@
                                     <th width="15%">Date of Birth</th>
                                     <th width="10%">Gender</th>
                                     <th width="10%">App Version</th>
+                                    <th width="10%">Last Login</th>
                                     <th width="10%" class="text-center"><a>Status<i class="ml-1"></i></a></th>
                                     <th width="15%"class="text-center"><a>Action<i class="ml-1"></i></a></th>
                                 </tr>
@@ -74,10 +75,11 @@
                                             <td class="img-td">{{@$row->email_id ? @$row->email_id : '-'}}</td>
                                             <td class="img-td">{{@$row->mobile_number ? @$row->mobile_number : '-'}}</td>
                                             <td class="img-td">{{@$row->date_of_birth ? @$row->date_of_birth : '-'}}</td>
-                                          
+
                                             <td class="img-td">{{@$row->gender ? @$row->gender : '-'}}</td>
                                             <td class="img-td">{{@$row->app_version ? @$row->app_version : '-'}}</td>
-                                            <td class="text-center stusBtn-td">                                                
+                                            <td class="img-td">{{@$row->last_login ? @$row->last_login : '-'}}</td>
+                                            <td class="text-center stusBtn-td">
                                                 <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">
                                                     <input type="checkbox" class="custom-control-input switch" id="custom-switch-{{$key}}" {{$row->is_active == 'yes' ? 'checked' : ''}}>
                                                     <label class="custom-control-label mr-1" for="custom-switch-{{$key}}">
@@ -114,22 +116,22 @@
 
 @section('extra_js')
 <script>
-    $(document).ready(function() { 
+    $(document).ready(function() {
         $(document).on('click', '#export-data', function (e) {
             e.preventDefault();
             var data =  $( "#users_form" ).serialize();
             $('#users_form').attr('action', siteUrl+'/export-users?'+data);
             $('#users_form').submit();
-            
+
         });
         $(document).on('click', '.search-button', function (e) {
             e.preventDefault();
-          
+
             $('#users_form').attr('action', siteUrl+'/users');
             $('#users_form').submit();
         })
-        
-        
+
+
     });
 </script>
 @stop

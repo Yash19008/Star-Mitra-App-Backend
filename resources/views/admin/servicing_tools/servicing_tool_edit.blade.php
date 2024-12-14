@@ -45,7 +45,7 @@
                                     <div class="input-group-prepend">
                                                 <input type="hidden" name="file_name" id="file_name" value="">
                                                 <input type="file" name="file" id="imagefile" accept="image/*" class="file-input">
-                                              
+
                                             </div>
                                             <input type="text" class="form-control" disabled placeholder="Upload Image" value="{{@$servicing_tools->file_name}}">
                                             <input type="hidden" name="oldPhoto" value="{{@$servicing_tools->file_name}}">
@@ -58,17 +58,34 @@
                         </div>
                         <div class="form-group row">
                             <label for="inputName" class="col-sm-2 control-label">Remark</label>
-                            <div class="col-sm-5">  
+                            <div class="col-sm-5">
                                 <textarea class="form-control" name="remark" id="remark">{{ old('remarks',@$servicing_tools->remarks) }}</textarea>
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="inputName" class="col-sm-2 control-label">Message</label>
-                            <div class="col-sm-5">  
+                            <div class="col-sm-5">
                                 <textarea class="form-control" name="message" id="message">{{ old('message',@$servicing_tools->message) }}</textarea>
                             </div>
                         </div>
-                       
+
+                        <div class="form-group row">
+                            <label for="inputName" class="col-sm-2 control-label">New ?</label>
+                            <div class="col-sm-5">
+                                <select name="is_new" id="is_new" class="form-control">
+                                    <option value="">-- Select Option --</option>
+                                    <option value="true" {{ old('is_new',@$servicing_tools->is_new) == "true" ? 'selected' : '' }}>Yes</option>
+                                    <option value="false" {{ old('is_new',@$servicing_tools->is_new) == "false" ? 'selected' : '' }}>No</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="inputName" class="col-sm-2 control-label">Expiry Days Count</label>
+                            <div class="col-sm-5">
+                                <input name="is_new_expiry" id="is_new_expiry" type="number" value="{{ old('is_new_expiry',@$servicing_tools->is_new_days) }}" placeholder="Enter Days Count" class="form-control" />
+                            </div>
+                        </div>
+
                         <div class="form-group row">
                             <div class="offset-2 col-sm-10">
                                 <button type="submit" class="btn btn-dark ">Submit</button>

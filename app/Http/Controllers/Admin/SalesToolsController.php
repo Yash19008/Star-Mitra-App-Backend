@@ -25,16 +25,16 @@ public function index(Request $request){
 
     $data['search'] = $request->input('search');
     $data['results'] = new SalesTools;
-    
+
     if($data['search']!=''){
         $data['results'] = $data['results']->whereHas('sales_category',function($query) use ($data){
             $query->where('category_name','LIKE','%'.$data['search'].'%');
-        });  
+        });
     }
     $data['results'] =  $data['results']->orderBy('id','DESC')->paginate(10);//config('custom_config.settings.admin_pagination_limit')
     $data['tbl'] = Common_function::encrypt('sales_tools');
 
-    
+
     $data['results']->appends(['search'=>$data['search']]);
     return view('admin.sales_tools.sales_tools',$data);
 }
@@ -43,27 +43,27 @@ public function sales_admin_list(Request $request){
 
     $data['search'] = $request->input('search');
     $data['results'] = new SalesToolCategory;
-    
+
     if($data['search']!=''){
         $data['results'] = $data['results']->where(function($query) use ($data){
             $query->where('category_name','LIKE','%'.$data['search'].'%');
-        });  
+        });
     }
     $data['results'] =  $data['results']->orderBy('id','DESC')->paginate(10);//config('custom_config.settings.admin_pagination_limit')
     $data['tbl'] = Common_function::encrypt('sales_tool_categories');
-    
+
     $data['results']->appends(['search'=>$data['search']]);
     return view('admin.sales_tools.sales_tools_category',$data);
 }
 public function add()
 {
-    $data = array('title'=>" Add Sales Tools",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/sales-tools/insert'),'frn_id'=>'frm_sales_tools'); 
+    $data = array('title'=>" Add Sales Tools",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/sales-tools/insert'),'frn_id'=>'frm_sales_tools');
     $data['sales_tool_category'] = SalesToolCategory::where('is_active','yes')->get();
     return view('admin.sales_tools.sales_tools_edit', $data);
 }
 public function sales_admin_add()
 {
-    $data = array('title'=>" Add Sales Tools Category",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/sales-tools-cat/insert'),'frn_id'=>'frm_sales_cat'); 
+    $data = array('title'=>" Add Sales Tools Category",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/sales-tools-cat/insert'),'frn_id'=>'frm_sales_cat');
     return view('admin.sales_tools.sales_tool_cat_edit', $data);
 }
 public function insert(Request $request)
@@ -72,20 +72,23 @@ public function insert(Request $request)
         'sales_tools_category_id'=>$request->sales_tools_category_id,
         'link'=>$request->link ? $request->link : NULL,
         'remarks' => ($request->remark != '') ? $request->remark : NULL,
+        'is_new' => $request->is_new ?? 'false',
+        'is_new_expiry' => $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : NULL,
+        'is_new_days' => $request->is_new_expiry ?? NULL,
         'created_at'=>$this->currentDateTime,
         'created_by'=>Auth::guard('admin')->user()->id,
     ];
-    $file = $request->file;     
-    
+    $file = $request->file;
+
     if($file) {
         $fileNamePhoto = time().'_'.trim($file->getClientOriginalName());
-        
+
         $filePath = $file->storeAs('uploads/sales_tools', $fileNamePhoto, 'public');
         // $fileModel->save();
 
         $salesValues['file_name'] = $fileNamePhoto;
     }
-    
+
     $sales = SalesTools::create($salesValues);
 
     $newData =[
@@ -96,7 +99,7 @@ public function insert(Request $request)
         'created_by'=>Auth::guard('admin')->user()->id,
     ];
     $newDataArr = json_encode($newData);
-    
+
     //AUDIT LOG  ENTRY FOR ACTIONS
     $auditInfo = [
         'user_id'=>Auth::guard('admin')->user()->id,
@@ -109,9 +112,9 @@ public function insert(Request $request)
         'new_data'=> $newDataArr,
         'other_info'=>'',
     ];
-    
+
     AuditLog::create($auditInfo);
-    
+
     return redirect()->route('sales_admin')->withInput()->withSuccess('Sales tools has been added successfully.');
 }
 public function sales_admin_insert(Request $request)
@@ -121,17 +124,17 @@ public function sales_admin_insert(Request $request)
         'created_at'=>$this->currentDateTime,
         'created_by'=>Auth::guard('admin')->user()->id,
     ];
-    $file = $request->file;     
-    
+    $file = $request->file;
+
     if($file) {
         $fileNamePhoto = time().'_'.trim($file->getClientOriginalName());
-        
+
         $filePath = $file->storeAs('uploads/sales_tools', $fileNamePhoto, 'public');
         // $fileModel->save();
 
         $salesValues['thumbnail_image'] = $fileNamePhoto;
     }
-    
+
     $sales = SalesToolCategory::create($salesValues);
 
     $newData =[
@@ -140,7 +143,7 @@ public function sales_admin_insert(Request $request)
         'created_by'=>Auth::guard('admin')->user()->id,
     ];
     $newDataArr = json_encode($newData);
-    
+
     //AUDIT LOG  ENTRY FOR ACTIONS
     $auditInfo = [
         'user_id'=>Auth::guard('admin')->user()->id,
@@ -153,9 +156,9 @@ public function sales_admin_insert(Request $request)
         'new_data'=> $newDataArr,
         'other_info'=>'',
     ];
-    
+
     AuditLog::create($auditInfo);
-    
+
     return redirect()->route('sales_cat_admin')->withInput()->withSuccess('Sales Tools Category has been added successfully.');
 }
 public function edit($id){
@@ -171,7 +174,7 @@ public function edit($id){
     }
 }
 public function update(Request $request,$id){
-    
+
     $oldSales = SalesTools::where('is_active','yes')->where('id',$id)->first();
     $oldData =  [
         'sales_tools_category_id'=>$oldSales->sales_tools_category_id,
@@ -187,19 +190,26 @@ public function update(Request $request,$id){
         'remarks' => ($request->remark != '') ? $request->remark : NULL,
         'link'=>$request->link ? $request->link : NULL,
         'updated_by'=>Auth::guard('admin')->user()->id,
-        'updated_at' => $this->currentDateTime,            
+        'updated_at' => $this->currentDateTime,
     );
-    $file = $request->file;     
-    
+    if($oldSales->is_new_days != $request->is_new_expiry)
+    {
+        $update_array['is_new'] = $request->is_new ?? 'false';
+        $update_array['is_new_expiry'] = $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : NULL;
+        $update_array['is_new_days'] = $request->is_new_expiry;
+    }
+
+    $file = $request->file;
+
     if($file) {
         $fileNamePhoto = time().'_'.trim($file->getClientOriginalName());
-        
+
         $filePath = $file->storeAs('uploads/sales_tools', $fileNamePhoto, 'public');
         // $fileModel->save();
 
         $update_array['file_name'] = $fileNamePhoto;
     }
-    
+
     SalesTools::where('id','=',$id)
             ->update($update_array);
 
@@ -208,7 +218,7 @@ public function update(Request $request,$id){
         'remarks' => ($request->remark != '') ? $request->remark : NULL,
         'link'=>$request->link ? $request->link : NULL,
         'updated_by'=>Auth::guard('admin')->user()->id,
-        'updated_at' => $this->currentDateTime,            
+        'updated_at' => $this->currentDateTime,
     ];
 
     $newDataArr = json_encode($newData);
@@ -240,7 +250,7 @@ public function sales_admin_edit($id){
     }
 }
 public function sales_admin_update(Request $request,$id){
-    
+
     $oldSales = SalesToolCategory::where('id',$id)->first();
     $oldData =  [
         'category_name'=>$oldSales->category_name,
@@ -253,26 +263,26 @@ public function sales_admin_update(Request $request,$id){
     $update_array = array(
         'category_name'=>$request->category_name,
         'updated_by'=>Auth::guard('admin')->user()->id,
-        'updated_at' => $this->currentDateTime,            
+        'updated_at' => $this->currentDateTime,
     );
-    $file = $request->file;     
-    
+    $file = $request->file;
+
     if($file) {
         $fileNamePhoto = time().'_'.trim($file->getClientOriginalName());
-        
+
         $filePath = $file->storeAs('uploads/sales-tools', $fileNamePhoto, 'public');
         // $fileModel->save();
 
         $update_array['thumbnail_image'] = $fileNamePhoto;
     }
-    
+
     SalesToolCategory::where('id','=',$id)
             ->update($update_array);
 
     $newData =  [
         'category_name'=>$request->category_name,
         'updated_by'=>Auth::guard('admin')->user()->id,
-        'updated_at' => $this->currentDateTime,            
+        'updated_at' => $this->currentDateTime,
     ];
 
     $newDataArr = json_encode($newData);
