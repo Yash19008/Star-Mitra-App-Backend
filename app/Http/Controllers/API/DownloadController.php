@@ -71,6 +71,7 @@ class DownloadController extends Controller
                 'file_name'=>$value->file_name ? asset('storage/uploads/downloads/'.$value->file_name) : '',
                 'remark'=>$value->remark ? $value->remark : NULL,
                 'is_active'=>$value->is_active,
+                'is_new'=>Carbon::parse($value->is_new_expiry)->gt(Carbon::now()) ? true : false,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at
             ));
