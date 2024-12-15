@@ -19,12 +19,13 @@ class DownloadController extends Controller
     }
     public function query()
     {
-        $query = DownloadCategory::select($this->getTableColumn());
+        $query = DownloadCategory::query();
         return $query;
     }
     public function activeDownloadCategory() {
         $query = $this->query();
         $query = $query->where('is_active', 'yes')->get()->append('is_new_status');
+        dd($query);
         $arr = [];
         foreach ($query as $key => $value) {
             array_push($arr,array(
