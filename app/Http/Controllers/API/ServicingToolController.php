@@ -24,7 +24,7 @@ class ServicingToolController extends Controller
     }
     public function activeServicingToolCategory() {
         $query = $this->query();
-        $query = $query->where('is_active', 'yes')->get()->append('is_new');
+        $query = $query->where('is_active', 'yes')->get()->append('is_new_status');
         $arr = [];
         foreach ($query as $key => $value) {
             array_push($arr,array(
@@ -32,6 +32,7 @@ class ServicingToolController extends Controller
                 'category_name'=>$value->category_name,
                 'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/servicing_tools/'.$value->thumbnail_image) : '',
                 'is_active'=>$value->is_active,
+                'is_new_status'=>$value->is_new_status,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at
             ));

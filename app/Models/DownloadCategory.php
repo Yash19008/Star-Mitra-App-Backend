@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -14,9 +15,9 @@ class DownloadCategory extends Model
         'id'
     ];
 
-    public function getIsNewAttribute()
+    public function getIsNewStatusAttribute()
     {
-        return $this->downloads()->where('is_new', "true")->exists();
+        return $this->downloads()->where('is_new', "true")->where('is_new_expiry', '<', Carbon::now()->toDateTimeString() )->exists();
     }
 
     public function downloads()
