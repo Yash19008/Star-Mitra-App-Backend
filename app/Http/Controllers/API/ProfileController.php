@@ -8,6 +8,9 @@ use App\Models\User;
 use App\Models\AuditLog;
 use Carbon\Carbon;
 use App\Http\Requests\ProfileRequest;
+use App\Models\Download;
+use App\Models\SalesTools;
+use App\Models\ServicingTool;
 use DataTables;
 use Illuminate\Support\Facades\Auth;
 
@@ -144,6 +147,11 @@ class ProfileController extends Controller
     {
         try {
             $profile = User::findOrFail($id);
+
+            $isDownloadHasNew = Download::where('is_new', 'true')->where('is_new_expiry', '>', Carbon::now()->toDateTimeString())->exists();
+            $isServicingHasNew = ServicingTool::where('is_new', 'true')->where('is_new_expiry', '>', Carbon::now()->toDateTimeString())->exists();
+            $isSalesHasNew = SalesTools::where('is_new', 'true')->where('is_new_expiry', '>', Carbon::now()->toDateTimeString())->exists();
+
             $array = array(
                 'id' => $profile->id,
                 'full_name' => $profile->full_name,
@@ -167,6 +175,9 @@ class ProfileController extends Controller
                 'company_logo' => $profile->company_logo ? asset('storage/uploads/users/' . $profile->company_logo) : '',
                 'photo' => $profile->photo ? asset('storage/uploads/users/' . $profile->photo) : '',
                 'is_active' => $profile->is_active,
+                'is_download_new' => $isDownloadHasNew,
+                'is_servicing_new' => $isServicingHasNew,
+                'is_sales_new' => $isSalesHasNew,
                 'created_by' => $profile->created_by,
                 'created_at' => $profile->created_at
             );
