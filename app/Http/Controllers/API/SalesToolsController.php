@@ -19,7 +19,7 @@ class SalesToolsController extends Controller
     }
     public function query()
     {
-        $query = SalesToolCategory::select($this->getTableColumn())->orderBy('id', 'DESC');
+        $query = SalesToolCategory::query()->orderBy('id', 'DESC');
         return $query;
     }
     public function activeSalesToolCategory() {

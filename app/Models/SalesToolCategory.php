@@ -17,7 +17,7 @@ class SalesToolCategory extends Model
 
     public function getIsNewStatusAttribute()
     {
-        return $this->salesTools()->where('is_new', "true")->where('is_new_expiry', '<', Carbon::now()->toDateTimeString() )->exists();
+        return $this->salesTools()->where('is_new', "true")->where('is_new_expiry', '>', Carbon::now()->toDateTimeString() )->exists();
     }
 
     public function salesTools()

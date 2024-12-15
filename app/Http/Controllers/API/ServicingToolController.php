@@ -19,7 +19,7 @@ class ServicingToolController extends Controller
     }
     public function query()
     {
-        $query = ServicingToolCategory::select($this->getTableColumn())->orderBy('id', 'DESC');
+        $query = ServicingToolCategory::query()->orderBy('id', 'DESC');
         return $query;
     }
     public function activeServicingToolCategory() {

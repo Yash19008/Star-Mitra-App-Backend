@@ -18,7 +18,7 @@ class ServicingToolCategory extends Model
 
     public function getIsNewStatusAttribute()
     {
-        return $this->servicingTools()->where('is_new', "true")->where('is_new_expiry', '<', Carbon::now()->toDateTimeString() )->exists();
+        return $this->servicingTools()->where('is_new', "true")->where('is_new_expiry', '>', Carbon::now()->toDateTimeString() )->exists();
     }
 
     public function servicingTools()
