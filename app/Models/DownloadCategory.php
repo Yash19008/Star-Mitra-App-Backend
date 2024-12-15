@@ -13,4 +13,14 @@ class DownloadCategory extends Model
     protected $guarded = [
         'id'
     ];
+
+    public function getIsNewAttribute()
+    {
+        return $this->downloads()->where('is_new', "true")->exists();
+    }
+
+    public function downloads()
+    {
+        return $this->hasMany(Download::class, 'download_category_id', 'id');
+    }
 }

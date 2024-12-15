@@ -13,4 +13,15 @@ class ServicingToolCategory extends Model
     protected $guarded = [
         'id'
     ];
+
+
+    public function getIsNewAttribute()
+    {
+        return $this->servicingTools()->where('is_new', "true")->exists();
+    }
+
+    public function servicingTools()
+    {
+        return $this->hasMany(ServicingTool::class, 'servicing_tools_category_id', 'id');
+    }
 }

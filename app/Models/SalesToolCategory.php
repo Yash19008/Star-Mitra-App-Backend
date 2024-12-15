@@ -13,4 +13,14 @@ class SalesToolCategory extends Model
     protected $guarded = [
         'id'
     ];
+
+    public function getIsNewAttribute()
+    {
+        return $this->salesTools()->where('is_new', "true")->exists();
+    }
+
+    public function salesTools()
+    {
+        return $this->hasMany(SalesTools::class, 'sales_tools_category_id', 'id');
+    }
 }

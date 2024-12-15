@@ -24,7 +24,7 @@ class DownloadController extends Controller
     }
     public function activeDownloadCategory() {
         $query = $this->query();
-        $query = $query->where('is_active', 'yes')->get();
+        $query = $query->where('is_active', 'yes')->get()->append('is_new');
         $arr = [];
         foreach ($query as $key => $value) {
             array_push($arr,array(
