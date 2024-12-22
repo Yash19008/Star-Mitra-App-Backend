@@ -19,14 +19,4 @@ class MarketingPoster extends Model
     {
         return $this->belongsTo('App\Models\MarketingCategory', 'marketing_category_id');
     }
-
-    public function getIsNewStatusAttribute()
-    {
-        return $this->marketingCategory()->where('is_new', "true")->where('is_new_expiry', '>', Carbon::now()->toDateTimeString() )->exists();
-    }
-
-    public function marketingCategory()
-    {
-        return $this->belongsTo('App\Models\MarketingCategory', 'marketing_category_id');
-    }
 }
