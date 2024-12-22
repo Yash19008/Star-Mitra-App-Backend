@@ -25,15 +25,15 @@ class MarketingAdminController extends Controller
 
         $data['search'] = $request->input('search');
         $data['results'] = new MarketingPoster;
-        
+
         if($data['search']!=''){
             $data['results'] = $data['results']->where(function($query) use ($data){
                 $query->where('id','LIKE','%'.$data['search'].'%');
-            });  
+            });
         }
         $data['results'] =  $data['results']->orderBy('id','DESC')->paginate(10);//config('custom_config.settings.admin_pagination_limit')
         $data['tbl'] = Common_function::encrypt('marketing_posters');
-      
+
         $data['results']->appends(['search'=>$data['search']]);
         return view('admin.marketing.marketings',$data);
     }
@@ -42,27 +42,27 @@ class MarketingAdminController extends Controller
 
         $data['search'] = $request->input('search');
         $data['results'] = new MarketingCategory;
-        
+
         if($data['search']!=''){
             $data['results'] = $data['results']->where(function($query) use ($data){
                 $query->where('category_name','LIKE','%'.$data['search'].'%');
-            });  
+            });
         }
         $data['results'] =  $data['results']->orderBy('id','DESC')->paginate(10);//config('custom_config.settings.admin_pagination_limit')
         $data['tbl'] = Common_function::encrypt('marketing_categories');
-      
+
         $data['results']->appends(['search'=>$data['search']]);
         return view('admin.marketing.marketing_category',$data);
     }
     public function add()
     {
-        $data = array('title'=>" Add Marketing",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/marketing-posters/insert'),'frn_id'=>'frm_marketing'); 
+        $data = array('title'=>" Add Marketing",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/marketing-posters/insert'),'frn_id'=>'frm_marketing');
         $data['marketing_category'] = MarketingCategory::where('is_active','=','yes')->get();
         return view('admin.marketing.marketing_edit', $data);
     }
     public function marketing_cat_add()
     {
-        $data = array('title'=>" Add Marketing Category",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/marketing-cat/insert'),'frn_id'=>'frm_marketing_cat'); 
+        $data = array('title'=>" Add Marketing Category",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/marketing-cat/insert'),'frn_id'=>'frm_marketing_cat');
         return view('admin.marketing.marketing_category_edit', $data);
     }
     public function insert(Request $request)
@@ -71,20 +71,23 @@ class MarketingAdminController extends Controller
         $Values = [
             'marketing_category_id' => ($request->marketing_category_id != '') ? $request->marketing_category_id : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
+            'is_new' => $request->is_new ?? 'false',
+            'is_new_expiry' => $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : NULL,
+            'is_new_days' => $request->is_new_expiry ?? NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
         ];
-        $file = $request->file;     
-        
+        $file = $request->file;
+
         if($file) {
             $fileNamePhoto = time().'_'.trim($file->getClientOriginalName());
-            
+
             $filePath = $file->storeAs('uploads/marketing', $fileNamePhoto, 'public');
             // $fileModel->save();
 
             $Values['poster'] = $fileNamePhoto;
         }
-        
+
         $marketing = MarketingPoster::create($Values);
 
         $newData =[
@@ -94,7 +97,7 @@ class MarketingAdminController extends Controller
             'created_by'=>Auth::guard('admin')->user()->id,
         ];
         $newDataArr = json_encode($newData);
-        
+
         //AUDIT LOG  ENTRY FOR ACTIONS
         $auditInfo = [
             'user_id'=>Auth::guard('admin')->user()->id,
@@ -107,9 +110,9 @@ class MarketingAdminController extends Controller
             'new_data'=> $newDataArr,
             'other_info'=>'',
         ];
-        
+
         AuditLog::create($auditInfo);
-       
+
         return redirect()->route('marketing_admin')->withInput()->withSuccess('Marketing has been added successfully.');
     }
     public function marketing_cat_insert(Request $request)
@@ -119,11 +122,11 @@ class MarketingAdminController extends Controller
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
         ];
-        $file = $request->file;     
-        
+        $file = $request->file;
+
         if($file) {
             $fileNamePhoto =time().'_'.trim($file->getClientOriginalName());
-            
+
             $filePath = $file->storeAs('uploads/marketing', $fileNamePhoto, 'public');
             // $fileModel->save();
 
@@ -137,7 +140,7 @@ class MarketingAdminController extends Controller
             'created_by'=>Auth::guard('admin')->user()->id,
         ];
         $newDataArr = json_encode($newData);
-        
+
         //AUDIT LOG  ENTRY FOR ACTIONS
         $auditInfo = [
             'user_id'=>Auth::guard('admin')->user()->id,
@@ -150,9 +153,9 @@ class MarketingAdminController extends Controller
             'new_data'=> $newDataArr,
             'other_info'=>'',
         ];
-        
+
         AuditLog::create($auditInfo);
-       
+
         return redirect()->route('marketing_cat_admin')->withInput()->withSuccess('Marketing category has been added successfully.');
     }
     public function edit($id){
@@ -168,7 +171,7 @@ class MarketingAdminController extends Controller
         }
     }
     public function update(Request $request,$id){
-      
+
         $oldMarketing = MarketingPoster::where('id',$id)->first();
         $oldData =  [
             'marketing_category_id' => ($oldMarketing->marketing_category_id != '') ? $oldMarketing->marketing_category_id : NULL,
@@ -182,13 +185,21 @@ class MarketingAdminController extends Controller
             'marketing_category_id' => ($request->marketing_category_id != '') ? $request->marketing_category_id : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
             'updated_by'=>Auth::guard('admin')->user()->id,
-            'updated_at' => $this->currentDateTime,            
+            'updated_at' => $this->currentDateTime,
         );
-        $file = $request->file;     
-        
+
+        if($oldMarketing->is_new_days != $request->is_new_expiry)
+        {
+            $update_array['is_new'] = $request->is_new ?? 'false';
+            $update_array['is_new_expiry'] = $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : NULL;
+            $update_array['is_new_days'] = $request->is_new_expiry;
+        }
+
+        $file = $request->file;
+
         if($file) {
             $fileNamePhoto =time().'_'.trim($file->getClientOriginalName());
-            
+
             $filePath = $file->storeAs('uploads/marketing', $fileNamePhoto, 'public');
             // $fileModel->save();
 
@@ -201,7 +212,7 @@ class MarketingAdminController extends Controller
             'marketing_category_id' => ($request->marketing_category_id != '') ? $request->marketing_category_id : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
             'updated_by'=>Auth::guard('admin')->user()->id,
-            'updated_at' => $this->currentDateTime,            
+            'updated_at' => $this->currentDateTime,
         ];
 
         $newDataArr = json_encode($newData);
@@ -233,7 +244,7 @@ class MarketingAdminController extends Controller
         }
     }
     public function marketing_cat_update(Request $request,$id){
-      
+
         $oldMarketing = MarketingCategory::where('id',$id)->first();
         $oldData =  [
             'category_name'=>$oldMarketing->category_name,
@@ -246,13 +257,13 @@ class MarketingAdminController extends Controller
         $update_array = array(
             'category_name'=>$request->category_name,
             'updated_by'=>Auth::guard('admin')->user()->id,
-            'updated_at' => $this->currentDateTime,            
+            'updated_at' => $this->currentDateTime,
         );
-        $file = $request->file;     
-        
+        $file = $request->file;
+
         if($file) {
             $fileNamePhoto =time().'_'.trim($file->getClientOriginalName());
-            
+
             $filePath = $file->storeAs('uploads/marketing', $fileNamePhoto, 'public');
             // $fileModel->save();
 
@@ -264,7 +275,7 @@ class MarketingAdminController extends Controller
         $newData =  [
             'download_category'=>$request->download_category,
             'updated_by'=>Auth::guard('admin')->user()->id,
-            'updated_at' => $this->currentDateTime,            
+            'updated_at' => $this->currentDateTime,
         ];
 
         $newDataArr = json_encode($newData);

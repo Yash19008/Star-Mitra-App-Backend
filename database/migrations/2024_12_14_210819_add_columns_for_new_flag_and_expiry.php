@@ -31,6 +31,12 @@ return new class extends Migration
             $table->integer('is_new_days')->after('is_new_expiry')->nullable();
         });
 
+        Schema::table('marketing_posters', function (Blueprint $table) {
+            $table->string('is_new', 10)->after('is_active')->default('false');
+            $table->dateTime('is_new_expiry')->after('is_new')->nullable();
+            $table->integer('is_new_days')->after('is_new_expiry')->nullable();
+        });
+
         Schema::table('users', function (Blueprint $table) {
             $table->dateTime('last_login')->after('is_active')->nullable();
         });
@@ -56,6 +62,12 @@ return new class extends Migration
         });
 
         Schema::table('servicing_tools', function (Blueprint $table) {
+            $table->dropColumn('is_new');
+            $table->dropColumn('is_new_expiry');
+            $table->dropColumn('is_new_days');
+        });
+
+        Schema::table('marketing_posters', function (Blueprint $table) {
             $table->dropColumn('is_new');
             $table->dropColumn('is_new_expiry');
             $table->dropColumn('is_new_days');

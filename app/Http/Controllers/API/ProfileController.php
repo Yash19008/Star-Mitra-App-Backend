@@ -9,6 +9,7 @@ use App\Models\AuditLog;
 use Carbon\Carbon;
 use App\Http\Requests\ProfileRequest;
 use App\Models\Download;
+use App\Models\MarketingPoster;
 use App\Models\SalesTools;
 use App\Models\ServicingTool;
 use DataTables;
@@ -151,6 +152,7 @@ class ProfileController extends Controller
             $isDownloadHasNew = Download::where('is_new', 'true')->where('is_new_expiry', '>', Carbon::now()->toDateTimeString())->exists();
             $isServicingHasNew = ServicingTool::where('is_new', 'true')->where('is_new_expiry', '>', Carbon::now()->toDateTimeString())->exists();
             $isSalesHasNew = SalesTools::where('is_new', 'true')->where('is_new_expiry', '>', Carbon::now()->toDateTimeString())->exists();
+            $isMarketingHasNew = MarketingPoster::where('is_new', 'true')->where('is_new_expiry', '>', Carbon::now()->toDateTimeString())->exists();
 
             $array = array(
                 'id' => $profile->id,
@@ -178,6 +180,7 @@ class ProfileController extends Controller
                 'is_download_new' => $isDownloadHasNew,
                 'is_servicing_new' => $isServicingHasNew,
                 'is_sales_new' => $isSalesHasNew,
+                'is_marketing_new' => $isMarketingHasNew,
                 'created_by' => $profile->created_by,
                 'created_at' => $profile->created_at
             );

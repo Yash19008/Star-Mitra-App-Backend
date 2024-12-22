@@ -19,12 +19,12 @@ class MarketingController extends Controller
     }
     public function query()
     {
-        $query = MarketingCategory::select($this->getTableColumn());
+        $query = MarketingCategory::query();
         return $query;
     }
     public function activeMarketingCategory() {
         $query = $this->query();
-        $query = $query->where('is_active', 'yes')->get();
+        $query = $query->where('is_active', 'yes')->get()->append('is_new_status');
         $arr = [];
         foreach ($query as $key => $value) {
             array_push($arr,array(
@@ -32,6 +32,7 @@ class MarketingController extends Controller
                 'category_name'=>$value->category_name,
                 'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/marketing/'.$value->thumbnail_image) : '',
                 'is_active'=>$value->is_active,
+                'is_new_status'=>$value->is_new_status,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at
             ));
@@ -49,6 +50,8 @@ class MarketingController extends Controller
                 'category_name'=>$value->category_name,
                 'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/marketing/'.$value->thumbnail_image) : '',
                 'is_active'=>$value->is_active,
+                'is_new'=> $value->is_new,
+                'is_new_expiry'=>$value->is_new_expiry,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at
             ));
@@ -57,7 +60,7 @@ class MarketingController extends Controller
       //  return $this->success('Marketing Category List', $query, 200);
     }
     public function categoryWiseMarketing($id) {
-        //PASS ID OF MARKETING CATEGORY ID FOR WHICH WE NEED MARKETING DATA 
+        //PASS ID OF MARKETING CATEGORY ID FOR WHICH WE NEED MARKETING DATA
         $data = MarketingPoster::where('marketing_category_id','=',$id)->get();
         $arr = [];
         foreach ($data as $key => $value) {
@@ -68,6 +71,7 @@ class MarketingController extends Controller
                 'poster'=>$value->poster ? asset('storage/uploads/marketing/'.$value->poster) : '',
                 'remarks'=>$value->remarks ? $value->remarks : NULL,
                 'is_active'=>$value->is_active,
+                'is_new'=>Carbon::parse($value->is_new_expiry)->gt(Carbon::now()) ? true : false,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at
             ));

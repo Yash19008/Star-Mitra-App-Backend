@@ -13,7 +13,7 @@
             </button>
             <button class="btn btn-primary mr-2">
                 <span class="d-flex align-items-center">
-                   
+
                     <a href="{{route('marketing_cat_admin')}}" class="buttons"><span>Marketing Categories</span></a>
                 </span>
             </button>
@@ -53,6 +53,7 @@
                                     <th width="300">Poster</th>
                                     <th width="300">Category</th>
                                     <th width="300">Remarks</th>
+                                    <th width="100">Is New</th>
                                     <th width="300" class="text-center"><a>Status<i class="ml-1"></i></a></th>
                                     <th width="300"class="text-center"><a>Action<i class="ml-1"></i></a></th>
                                 </tr>
@@ -75,7 +76,8 @@
                                             </td>
                                             <td class="img-td">{{@$row->marketing_category->category_name}}</td>
                                             <td class="img-td">{{@$row->remarks ? @$row->remarks : '-'}}</td>
-                                            <td class="text-center stusBtn-td">                                                
+                                            <td>{{ @$row->is_new == "true" ? "Yes" : "No" }}</td>
+                                            <td class="text-center stusBtn-td">
                                                 <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">
                                                     <input type="checkbox" class="custom-control-input switch" id="custom-switch-{{$key}}" {{$row->is_active == 'yes' ? 'checked' : ''}}>
                                                     <label class="custom-control-label mr-1" for="custom-switch-{{$key}}">
