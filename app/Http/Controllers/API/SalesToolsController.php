@@ -61,7 +61,7 @@ class SalesToolsController extends Controller
     }
     public function categoryWiseSalesTool($id) {
         //PASS ID OF SALES CATEGORY ID FOR WHICH WE NEED DOWNLOADS DATA
-        $data = SalesTools::where('sales_tools_category_id','=',$id)->orderBy('id', 'DESC')->get();
+        $data = SalesTools::where('sales_tools_category_id','=',$id)->get();
         $arr = [];
         foreach ($data as $key => $value) {
             array_push($arr,array(
