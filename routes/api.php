@@ -86,3 +86,4 @@ Route::group(['middleware' => 'apikey'], function () {
 
     Route::get('get-settings', [SettingsController::class,'get_settings']);
 });
+Route::get('set-android-version', [SettingsController::class, 'set_android_version']);

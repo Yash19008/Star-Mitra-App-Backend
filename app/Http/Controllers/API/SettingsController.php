@@ -13,4 +13,10 @@ class SettingsController extends Controller
         $settings = Settings::all();
         return $this->sendSuccessResponse($settings);
     }
+    
+    public function set_android_version(Request $request)
+    {
+        Settings::where('key', 'android_version')->update(['value' => $request->version]);
+        return $this->success('Android version set to '.$request->version, null, 200);
+    }
 }
