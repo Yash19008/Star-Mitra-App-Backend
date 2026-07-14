@@ -51,14 +51,20 @@
                         <ul class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">
                             <li class="nav-item {{(@$main_module == 'Users') ? 'active' : ''}}"><a href="{{route('user_admin')}}"><i class="icon-star"></i><span class="menu-title" >Users</span></a></li>
                             <li class="nav-item {{(@$main_module == 'Proposal') ? 'active' : ''}}"><a href="{{route('proposal_admin')}}"><i class="icon-star"></i><span class="menu-title" >Proposal</span></a></li>
-                            <li class="nav-item {{(@$main_module == 'Downloads') ? 'active' : ''}}"><a href="{{route('download_admin')}}"><i class="icon-star"></i><span class="menu-title" >Downloads</span></a></li>
+                            <li class="nav-item {{(@$main_module == 'ProposalStatus') ? 'active' : ''}}"><a href="{{route('proposal_status_admin')}}"><i class="icon-star"></i><span class="menu-title" >Proposal Status</span></a></li>
+                            <li class="nav-item {{(@$main_module == 'Plans') ? 'active' : ''}}"><a href="{{route('admin.plans.index')}}"><i class="icon-star"></i><span class="menu-title" >Plans</span></a></li>
+                            <li class="nav-item {{(@$main_module == 'PlanVariants') ? 'active' : ''}}"><a href="{{route('admin.plan_variants.index')}}"><i class="icon-star"></i><span class="menu-title" >Plan Variants</span></a></li>
+                            
                             <li class="nav-item {{(@$main_module == 'Marketing') ? 'active' : ''}}"><a href="{{route('marketing_admin')}}"><i class="icon-star"></i><span class="menu-title" >Marketing</span></a></li>
                             <li class="nav-item {{(@$main_module == 'SalesTools') ? 'active' : ''}}"><a href="{{route('sales_admin')}}"><i class="icon-star"></i><span class="menu-title" >Sales Tools</span></a></li>
                             <li class="nav-item {{(@$main_module == 'ServicingTools') ? 'active' : ''}}"><a href="{{route('servicing_admin')}}"><i class="icon-star"></i><span class="menu-title" >Servicing Tools</span></a></li>
-                            <li class="nav-item {{(@$main_module == 'Help') ? 'active' : ''}}"><a href="{{route('help_admin')}}"><i class="icon-star"></i><span class="menu-title" >Help</span></a></li>
+                            <li class="nav-item {{(@$main_module == 'Downloads') ? 'active' : ''}}"><a href="{{route('download_admin')}}"><i class="icon-star"></i><span class="menu-title" >Downloads</span></a></li>
+                            
+                            <li class="nav-item {{(@$main_module == 'Popups') ? 'active' : ''}}"><a href="{{route('admin.popups.index')}}"><i class="icon-star"></i><span class="menu-title" >Popups</span></a></li>
                             <li class="nav-item {{(@$main_module == 'Sliders') ? 'active' : ''}}"><a href="{{route('slider_admin')}}"><i class="icon-star"></i><span class="menu-title" >Top Sliders</span></a></li>
                             <li class="nav-item {{(@$main_module == 'Bottom Sliders') ? 'active' : ''}}"><a href="{{route('bottom_slider_admin')}}"><i class="icon-star"></i><span class="menu-title" >Bottom Sliders</span></a></li>
-                            <li class="nav-item {{(@$main_module == 'ProposalStatus') ? 'active' : ''}}"><a href="{{route('proposal_status_admin')}}"><i class="icon-star"></i><span class="menu-title" >Proposal Status</span></a></li>
+                            
+                            <li class="nav-item {{(@$main_module == 'Help') ? 'active' : ''}}"><a href="{{route('help_admin')}}"><i class="icon-star"></i><span class="menu-title" >Help</span></a></li>
                             <li class="nav-item {{(@$main_module == 'BugsReport') ? 'active' : ''}}"><a href="{{route('bugs_admin')}}"><i class="icon-star"></i><span class="menu-title" >Bugs Report</span></a></li>
                             
                         </ul>

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->engine = "InnoDB";
             $table->increments('id')->unsigned();
             $table->integer('sales_tools_category_id')->unsigned();
-            $table->foreign('sales_tools_category_id')->references('id')->on('sales_tools_categories');
+            $table->foreign('sales_tools_category_id')->references('id')->on('sales_tool_categories');
             $table->string('file_name')->nullable();
             $table->text('remarks')->nullable();
             $table->enum('is_active', ['yes', 'no'])->default('yes');

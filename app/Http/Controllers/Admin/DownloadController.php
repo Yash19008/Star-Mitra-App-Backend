@@ -118,6 +118,10 @@ class DownloadController extends Controller
     }
     public function download_cat_insert(Request $request)
     {
+        $request->validate([
+            'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+        ]);
+
         $downloadValues = [
             'category_name'=>$request->category_name,
             'created_at'=>$this->currentDateTime,
@@ -132,6 +136,13 @@ class DownloadController extends Controller
             // $fileModel->save();
 
             $downloadValues['thumbnail_image'] = $fileNamePhoto;
+        }
+
+        $iconFile = $request->file('icon');
+        if($iconFile) {
+            $iconFileName = time().'_icon_'.trim($iconFile->getClientOriginalName());
+            $iconFile->storeAs('uploads/downloads', $iconFileName, 'public');
+            $downloadValues['icon'] = $iconFileName;
         }
 
         $download = DownloadCategory::create($downloadValues);
@@ -247,6 +258,9 @@ class DownloadController extends Controller
         }
     }
     public function download_cat_update(Request $request,$id){
+        $request->validate([
+            'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+        ]);
 
         $oldDownload = DownloadCategory::where('id',$id)->first();
         $oldData =  [
@@ -271,6 +285,13 @@ class DownloadController extends Controller
             // $fileModel->save();
 
             $update_array['thumbnail_image'] = $fileNamePhoto;
+        }
+
+        $iconFile = $request->file('icon');
+        if($iconFile) {
+            $iconFileName = time().'_icon_'.trim($iconFile->getClientOriginalName());
+            $iconFile->storeAs('uploads/downloads', $iconFileName, 'public');
+            $update_array['icon'] = $iconFileName;
         }
 
         DownloadCategory::where('id','=',$id)

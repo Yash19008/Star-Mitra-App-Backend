@@ -19,6 +19,7 @@ use App\Http\Controllers\webpageController;
 use App\Http\Controllers\Admin\HelpAdminController;
 use App\Http\Controllers\Admin\BugReportAdminController;
 use App\Http\Controllers\Admin\ServicingToolAdminController;
+use App\Http\Controllers\Admin\PopupController as AdminPopupController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -168,5 +169,33 @@ Route::group(['prefix' => 'admin'], function () {
         Route::post('/servicing-tools-cat/insert',[ServicingToolAdminController::class,'servicing_admin_insert'])->name('servicing_cat_admin.insert');
         Route::get('/servicing-tools-cat/edit/{any}',[ServicingToolAdminController::class,'servicing_admin_edit'])->name('servicing_cat_admin.edit');
         Route::post('/servicing-tools-cat/update/{any}',[ServicingToolAdminController::class,'servicing_admin_update'])->name('servicing_cat_admin.update');
+
+        /********************POPUPS********************/
+        Route::get('/popups',[AdminPopupController::class,'index'])->name('admin.popups.index');
+        Route::get('/popups/create',[AdminPopupController::class,'create'])->name('admin.popups.create');
+        Route::post('/popups',[AdminPopupController::class,'store'])->name('admin.popups.store');
+        Route::get('/popups/{id}/edit', [AdminPopupController::class, 'edit'])->name('admin.popups.edit');
+        Route::put('/popups/{id}', [AdminPopupController::class, 'update'])->name('admin.popups.update');
+        Route::delete('/popups/{id}/delete', [AdminPopupController::class, 'destroy'])->name('admin.popups.destroy');
+
+        // Plan Masters Routes
+        Route::prefix('plans')->name('admin.plans.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\PlanController::class, 'index'])->name('index');
+            Route::get('/create', [\App\Http\Controllers\Admin\PlanController::class, 'create'])->name('create');
+            Route::post('/', [\App\Http\Controllers\Admin\PlanController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [\App\Http\Controllers\Admin\PlanController::class, 'edit'])->name('edit');
+            Route::put('/{id}', [\App\Http\Controllers\Admin\PlanController::class, 'update'])->name('update');
+            Route::delete('/{id}', [\App\Http\Controllers\Admin\PlanController::class, 'destroy'])->name('destroy');
+        });
+
+        Route::prefix('plan-variants')->name('admin.plan_variants.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\PlanVariantController::class, 'index'])->name('index');
+            Route::get('/create', [\App\Http\Controllers\Admin\PlanVariantController::class, 'create'])->name('create');
+            Route::post('/', [\App\Http\Controllers\Admin\PlanVariantController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [\App\Http\Controllers\Admin\PlanVariantController::class, 'edit'])->name('edit');
+            Route::put('/{id}', [\App\Http\Controllers\Admin\PlanVariantController::class, 'update'])->name('update');
+            Route::delete('/{id}', [\App\Http\Controllers\Admin\PlanVariantController::class, 'destroy'])->name('destroy');
+        });
+
     });
 });

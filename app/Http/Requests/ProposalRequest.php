@@ -33,7 +33,18 @@ class ProposalRequest extends FormRequest
                 return [
                     'user_id' => 'required|numeric',
                     'client_name' => 'required|max:255',
-                    'date'=>'required|date_format:Y-m-d'
+                    'date'=>'required|date_format:Y-m-d',
+                    'plan_variant' => 'nullable|string',
+                    'plan_id' => 'nullable|integer',
+                    'zone' => 'nullable|string',
+                    'family_size' => 'nullable|string',
+                    'highest_age' => 'nullable|integer',
+                    'member_ages' => 'nullable|array',
+                    'sum_insured' => 'nullable|numeric',
+                    'premium_amount' => 'nullable|numeric',
+                    'payment_option' => 'nullable|in:Lumpsum,BNPL',
+                    'bnpl_vendor' => 'nullable|in:Finsall,BimaPay',
+                    'proposal_status_id' => 'nullable|integer'
                 ];
         }
         return [];

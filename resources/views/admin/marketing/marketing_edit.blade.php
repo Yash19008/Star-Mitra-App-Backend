@@ -32,7 +32,7 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label for="inputName" class="col-sm-2 control-label">Poster<i class="text-danger">*</i></label>
+                            <label for="inputName" class="col-sm-2 control-label">Poster (Optional if Video Link is provided)</label>
                             <div class="col-sm-5 ">
                                 <div class="input-group">
                                     <div class="input-group-prepend">
@@ -59,7 +59,12 @@
 
                             </div>
                         </div>
-
+                        <div class="form-group row">
+                            <label for="vimeo_link" class="col-sm-2 control-label">Vimeo Video Link</label>
+                            <div class="col-sm-5">
+                                <input type="url" class="form-control" name="vimeo_link" id="vimeo_link" value="{{ old('vimeo_link', @$marketing->vimeo_link) }}" placeholder="https://vimeo.com/... (optional)">
+                            </div>
+                        </div>
                         <div class="form-group row">
                             <label for="inputName" class="col-sm-2 control-label">New ?</label>
                             <div class="col-sm-5">

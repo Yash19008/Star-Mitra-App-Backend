@@ -274,7 +274,7 @@ class Common_function{
         try {
             Mail::send([], [], function ($message) use ($email_data) {
                 $message->to(!empty($users)?$users:$email_data['to_email'])
-                    ->from($email_data['from_email'], env('APP_NAME'))
+                    ->from($email_data['from_email'], config('app.name'))
                     ->subject(str_replace('[SITE_NAME]', config('custom_config.settings.site_name'), $email_data['subject']))
                     ->setBody($email_data['message'], 'text/html');
             });

@@ -48,6 +48,23 @@
                             </div>
                         </div>
                         <div class="form-group row">
+                            <label for="inputIcon" class="col-sm-2 control-label">Icon (Optional, PNG only, max 500x500)</label>
+                            <div class="col-sm-5 ">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <input type="file" name="icon" id="iconfile" accept="image/png" class="file-input">
+                                        <span class="input-group-addon file-input-img-span" style="overflow: hidden;">
+                                            <img src="{{ @$download_category->icon ? asset('storage/uploads/downloads/'.@$download_category->icon) : asset('images/default.png') }}" height="30">
+                                        </span>
+                                    </div>
+                                    <input type="text" class="form-control" disabled placeholder="Upload Icon" value="{{@$download_category->icon}}">
+                                    <div class="input-group-append">
+                                        <button class="file-input-browse btn btn-dark" type="button"><i class="glyphicon glyphicon-search"></i> Browse</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
                             <div class="offset-2 col-sm-10">
                                 <button type="submit" class="btn btn-dark ">Submit</button>
                             </div>

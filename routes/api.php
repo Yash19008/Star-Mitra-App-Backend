@@ -34,6 +34,7 @@ Route::group(['middleware' => 'apikey'], function () {
    
     Route::middleware('auth:sanctum')->group( function () {
         Route::post('logout', [LoginController::class,'logout']);
+        Route::get('check-session', [LoginController::class, 'checkSession']);
 
         /* DOWNLOAD API */
         Route::get('download-category', [DownloadController::class, 'all']);
@@ -60,7 +61,18 @@ Route::group(['middleware' => 'apikey'], function () {
          Route::delete('proposal-delete/{any}', [ProposalController::class,'destroy']);
          Route::get('proposal-status-all', [ProposalController::class, 'fullListProposalStatus']);
          Route::post('change-proposal-status', [ProposalController::class, 'changeProposalstatus']);
+
+         /* POPUP API */
+         Route::get('active-popups', [\App\Http\Controllers\API\PopupApiController::class, 'getActivePopups']);
+         Route::post('mark-popup-viewed', [\App\Http\Controllers\API\PopupApiController::class, 'markViewed']);
          
+         /* REMINDERS API */
+         Route::get('reminders', [\App\Http\Controllers\API\ReminderController::class, 'index']);
+         Route::get('reminder-counts', [\App\Http\Controllers\API\ReminderController::class, 'counts']);
+         Route::post('reminder-add', [\App\Http\Controllers\API\ReminderController::class, 'store']);
+         Route::post('reminder-update/{id}', [\App\Http\Controllers\API\ReminderController::class, 'update']);
+         Route::post('reminder-change-status/{id}', [\App\Http\Controllers\API\ReminderController::class, 'changeStatus']);
+         Route::delete('reminder-delete/{id}', [\App\Http\Controllers\API\ReminderController::class, 'destroy']);
 
         /* SALES TOOLS API */
         Route::get('sales-tools-category', [SalesToolsController::class, 'all']);
@@ -82,6 +94,10 @@ Route::group(['middleware' => 'apikey'], function () {
         Route::get('servicing-tools-category', [ServicingToolController::class, 'all']);
         Route::get('servicing-tools-category-active', [ServicingToolController::class, 'activeServicingToolCategory']);
         Route::get('servicing-tools-categorywise/{any}', [ServicingToolController::class, 'categoryWiseServicingTool']);
+
+        /* PLANS MASTER API */
+        Route::get('plans', [\App\Http\Controllers\API\PlanController::class, 'getPlans']);
+        Route::get('plan-variants/{plan_id}', [\App\Http\Controllers\API\PlanController::class, 'getPlanVariants']);
     });
 
     Route::get('get-settings', [SettingsController::class,'get_settings']);

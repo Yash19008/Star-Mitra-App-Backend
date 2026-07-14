@@ -73,7 +73,21 @@
                                             <td class="img-td">{{@$row->time ? @$row->time : '-'}}</td>
                                             <td class="img-td">{{@$row->plan_name ? @$row->plan_name : '-'}}</td>
                                             <td class="img-td">{{@$row->plan_year ? @$row->plan_year : '-'}}</td>
-                                            <td class="img-td">{{@$row->proposal_status_id ? @$row->proposalStatus->status : '-'}}</td>
+                                            <td class="text-center">
+                                                @if(@$row->proposal_status_id)
+                                                    @if(strtoupper(@$row->proposalStatus->status) == 'PROPOSAL SENT')
+                                                        <span class="badge badge-info">{{ @$row->proposalStatus->status }}</span>
+                                                    @elseif(strtoupper(@$row->proposalStatus->status) == 'CONVERTED')
+                                                        <span class="badge badge-success">{{ @$row->proposalStatus->status }}</span>
+                                                    @elseif(strtoupper(@$row->proposalStatus->status) == 'REJECTED BY CO.')
+                                                        <span class="badge badge-danger">{{ @$row->proposalStatus->status }}</span>
+                                                    @else
+                                                        <span class="badge badge-secondary">{{ @$row->proposalStatus->status }}</span>
+                                                    @endif
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
                                             <!-- <td class="text-center list-action actBtn-td">
                                                 <a href="{{ url('admin/proposals/information/'.$row->id) }}" class="" data-toggle="tooltip" title="View"><i class="ft-eye font-medium-3 mr-2"></i></a>
                                                 <a href="{{ url('admin/proposals/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a>

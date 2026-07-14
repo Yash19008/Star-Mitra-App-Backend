@@ -31,6 +31,7 @@ class ServicingToolController extends Controller
                 'id'=>$value->id,
                 'category_name'=>$value->category_name,
                 'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/servicing_tools/'.$value->thumbnail_image) : '',
+                'icon_url'=>$value->icon ? asset('storage/uploads/servicing_tools/'.$value->icon) : '',
                 'is_active'=>$value->is_active,
                 'is_new'=>$value->is_new_status,
                 'created_by'=>$value->created_by,
@@ -49,6 +50,7 @@ class ServicingToolController extends Controller
                 'id'=>$value->id,
                 'category_name'=>$value->category_name,
                 'thumbnail_image'=>$value->thumbnail_image ? asset('storage/uploads/servicing_tools/'.$value->thumbnail_image) : '',
+                'icon_url'=>$value->icon ? asset('storage/uploads/servicing_tools/'.$value->icon) : '',
                 'is_active'=>$value->is_active,
                 'created_by'=>$value->created_by,
                 'created_at'=>$value->created_at

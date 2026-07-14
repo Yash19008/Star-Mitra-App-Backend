@@ -18,4 +18,12 @@ class Proposal extends Model
     public function proposalStatus(){
         return $this->belongsTo('App\Models\ProposalStatus', 'proposal_status_id');
     }
+
+    public function members(){
+        return $this->hasMany(ProposalMember::class);
+    }
+
+    public function reminders(){
+        return $this->hasMany(Reminder::class);
+    }
 }

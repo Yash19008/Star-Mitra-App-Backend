@@ -67,6 +67,9 @@ class MarketingAdminController extends Controller
     }
     public function insert(Request $request)
     {
+        if (!$request->hasFile('file') && empty($request->vimeo_link)) {
+            return redirect()->back()->withInput()->withErrors(['error' => 'Please provide either a Poster Image or a Video Link.']);
+        }
         //REMOVE PASSWORD AS SOON AS GET CODE FOR OTP SEND AND LOGIN RELATED
         $Values = [
             'marketing_category_id' => ($request->marketing_category_id != '') ? $request->marketing_category_id : NULL,
@@ -74,6 +77,7 @@ class MarketingAdminController extends Controller
             'is_new' => $request->is_new ?? 'false',
             'is_new_expiry' => $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : NULL,
             'is_new_days' => $request->is_new_expiry ?? NULL,
+            'vimeo_link' => ($request->vimeo_link != '') ? $request->vimeo_link : NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
         ];
@@ -93,6 +97,7 @@ class MarketingAdminController extends Controller
         $newData =[
             'marketing_category_id' => ($request->marketing_category_id != '') ? $request->marketing_category_id : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
+            'vimeo_link' => ($request->vimeo_link != '') ? $request->vimeo_link : NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
         ];
@@ -117,6 +122,10 @@ class MarketingAdminController extends Controller
     }
     public function marketing_cat_insert(Request $request)
     {
+        $request->validate([
+            'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+        ]);
+
         $catValues = [
             'category_name'=>$request->category_name,
             'created_at'=>$this->currentDateTime,
@@ -132,6 +141,14 @@ class MarketingAdminController extends Controller
 
             $catValues['thumbnail_image'] = $fileNamePhoto;
         }
+
+        $iconFile = $request->file('icon');
+        if($iconFile) {
+            $iconFileName = time().'_icon_'.trim($iconFile->getClientOriginalName());
+            $iconFile->storeAs('uploads/marketing', $iconFileName, 'public');
+            $catValues['icon'] = $iconFileName;
+        }
+
         $marketing = MarketingCategory::create($catValues);
 
         $newData =[
@@ -171,8 +188,11 @@ class MarketingAdminController extends Controller
         }
     }
     public function update(Request $request,$id){
-
+        
         $oldMarketing = MarketingPoster::where('id',$id)->first();
+        if (!$request->hasFile('file') && empty($request->vimeo_link) && empty($oldMarketing->poster) && empty($oldMarketing->vimeo_link)) {
+            return redirect()->back()->withInput()->withErrors(['error' => 'Please provide either a Poster Image or a Video Link.']);
+        }
         $oldData =  [
             'marketing_category_id' => ($oldMarketing->marketing_category_id != '') ? $oldMarketing->marketing_category_id : NULL,
             'remarks' => ($oldMarketing->remarks != '') ? $oldMarketing->remarks : NULL,
@@ -184,6 +204,7 @@ class MarketingAdminController extends Controller
         $update_array = array(
             'marketing_category_id' => ($request->marketing_category_id != '') ? $request->marketing_category_id : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
+            'vimeo_link' => ($request->vimeo_link != '') ? $request->vimeo_link : NULL,
             'updated_by'=>Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,
         );
@@ -211,6 +232,7 @@ class MarketingAdminController extends Controller
         $newData =  [
             'marketing_category_id' => ($request->marketing_category_id != '') ? $request->marketing_category_id : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
+            'vimeo_link' => ($request->vimeo_link != '') ? $request->vimeo_link : NULL,
             'updated_by'=>Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,
         ];
@@ -244,6 +266,9 @@ class MarketingAdminController extends Controller
         }
     }
     public function marketing_cat_update(Request $request,$id){
+        $request->validate([
+            'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+        ]);
 
         $oldMarketing = MarketingCategory::where('id',$id)->first();
         $oldData =  [
@@ -269,6 +294,14 @@ class MarketingAdminController extends Controller
 
             $update_array['thumbnail_image'] = $fileNamePhoto;
         }
+
+        $iconFile = $request->file('icon');
+        if($iconFile) {
+            $iconFileName = time().'_icon_'.trim($iconFile->getClientOriginalName());
+            $iconFile->storeAs('uploads/marketing', $iconFileName, 'public');
+            $update_array['icon'] = $iconFileName;
+        }
+
         MarketingCategory::where('id','=',$id)
                 ->update($update_array);
 

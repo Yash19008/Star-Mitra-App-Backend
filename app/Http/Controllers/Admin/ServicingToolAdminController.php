@@ -120,6 +120,10 @@ class ServicingToolAdminController extends Controller
     }
     public function servicing_admin_insert(Request $request)
     {
+        $request->validate([
+            'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+        ]);
+
         $salesValues = [
             'category_name'=>$request->category_name,
             'created_at'=>$this->currentDateTime,
@@ -134,6 +138,13 @@ class ServicingToolAdminController extends Controller
             // $fileModel->save();
 
             $salesValues['thumbnail_image'] = $fileNamePhoto;
+        }
+
+        $iconFile = $request->file('icon');
+        if($iconFile) {
+            $iconFileName = time().'_icon_'.trim($iconFile->getClientOriginalName());
+            $iconFile->storeAs('uploads/servicing_tools', $iconFileName, 'public');
+            $salesValues['icon'] = $iconFileName;
         }
 
         $sales = ServicingToolCategory::create($salesValues);
@@ -253,6 +264,9 @@ class ServicingToolAdminController extends Controller
         }
     }
     public function servicing_admin_update(Request $request,$id){
+        $request->validate([
+            'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+        ]);
 
         $oldSales = ServicingToolCategory::where('id',$id)->first();
         $oldData =  [
@@ -277,6 +291,13 @@ class ServicingToolAdminController extends Controller
             // $fileModel->save();
 
             $update_array['thumbnail_image'] = $fileNamePhoto;
+        }
+
+        $iconFile = $request->file('icon');
+        if($iconFile) {
+            $iconFileName = time().'_icon_'.trim($iconFile->getClientOriginalName());
+            $iconFile->storeAs('uploads/servicing_tools', $iconFileName, 'public');
+            $update_array['icon'] = $iconFileName;
         }
 
         ServicingToolCategory::where('id','=',$id)

@@ -74,7 +74,6 @@ class LoginController extends Controller
         // $otp = $this->generateOTP();
         // $this->sendOTP($input['mobile'], $otp);
         if($user){
-           
             $token = explode('|', $user->createToken('auth_token')->plainTextToken, 2);
             $user->refresh();
             $user['token'] = $token[1];
@@ -84,6 +83,37 @@ class LoginController extends Controller
         return response()->json(['code' => '1','is_registered'=>$user ? 'true' : 'false','msg' => 'OTP sent successfully.','user'=> $user ? $user : '']);
     }
    
+    public function checkSession(Request $request)
+    {
+        $user = auth()->user();
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Unauthenticated.',
+                'data' => ['is_active' => false]
+            ], 401);
+        }
+
+        $token = $request->bearerToken();
+        // Extract the plain text part of the token if it contains the ID separator '|'
+        if (strpos($token, '|') !== false) {
+            $token = explode('|', $token, 2)[1];
+        }
+
+        if ($user->session !== $token) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'You have been logged in from another device.',
+                'data' => ['is_active' => false]
+            ], 401);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Device session is valid.',
+            'data' => ['is_active' => true]
+        ], 200);
+    }
     
     public function generateNumericOTP($n)
     {

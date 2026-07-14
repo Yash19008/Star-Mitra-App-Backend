@@ -119,6 +119,10 @@ public function insert(Request $request)
 }
 public function sales_admin_insert(Request $request)
 {
+    $request->validate([
+        'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+    ]);
+
     $salesValues = [
         'category_name'=>$request->category_name,
         'created_at'=>$this->currentDateTime,
@@ -133,6 +137,13 @@ public function sales_admin_insert(Request $request)
         // $fileModel->save();
 
         $salesValues['thumbnail_image'] = $fileNamePhoto;
+    }
+
+    $iconFile = $request->file('icon');
+    if($iconFile) {
+        $iconFileName = time().'_icon_'.trim($iconFile->getClientOriginalName());
+        $iconFile->storeAs('uploads/sales_tools', $iconFileName, 'public');
+        $salesValues['icon'] = $iconFileName;
     }
 
     $sales = SalesToolCategory::create($salesValues);
@@ -250,6 +261,9 @@ public function sales_admin_edit($id){
     }
 }
 public function sales_admin_update(Request $request,$id){
+    $request->validate([
+        'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+    ]);
 
     $oldSales = SalesToolCategory::where('id',$id)->first();
     $oldData =  [
@@ -274,6 +288,13 @@ public function sales_admin_update(Request $request,$id){
         // $fileModel->save();
 
         $update_array['thumbnail_image'] = $fileNamePhoto;
+    }
+
+    $iconFile = $request->file('icon');
+    if($iconFile) {
+        $iconFileName = time().'_icon_'.trim($iconFile->getClientOriginalName());
+        $iconFile->storeAs('uploads/sales_tools', $iconFileName, 'public');
+        $update_array['icon'] = $iconFileName;
     }
 
     SalesToolCategory::where('id','=',$id)

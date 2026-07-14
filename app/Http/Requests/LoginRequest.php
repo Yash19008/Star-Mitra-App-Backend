@@ -32,6 +32,7 @@ class LoginRequest extends FormRequest
                 return [
                     'mobile_number' => 'required',
                     'firebase_id'=>'required',
+                    'force_login' => 'nullable|boolean',
                 ];
         }
         return [];
