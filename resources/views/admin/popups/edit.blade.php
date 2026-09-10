@@ -45,8 +45,11 @@
                         <label class="col-sm-2 control-label">Current Image</label>
                         <div class="col-sm-5">
                             <img src="{{ $popup->image_url }}" width="150" class="mb-2"><br>
-                            <input type="file" name="image" class="form-control" accept="image/png, image/jpeg, image/gif">
-                            <small class="text-muted">Leave empty to keep current image. Allowed formats: PNG, JPG, GIF. Max size: 2MB.</small>
+                            <input type="file" name="image" class="form-control @error('image') is-invalid @enderror" accept="image/png, image/jpeg, image/gif">
+                            <small class="text-danger"><b>Note:</b> Leave empty to keep current image. Allowed formats: PNG, JPG, GIF. Max file size: 2MB.</small>
+                            @error('image')
+                                <span class="text-danger d-block mt-1">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
 

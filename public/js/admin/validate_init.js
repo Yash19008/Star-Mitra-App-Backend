@@ -135,7 +135,9 @@ $(function () {
     $("#frm_marketing").validate({
         rules: {
             file: {
-                required: true,
+                required: function(element) {
+                    return $("#vimeo_link").val() == "";
+                }
             },
             marketing_category_id:{
                 required: true

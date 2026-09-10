@@ -120,7 +120,7 @@ public function insert(Request $request)
 public function sales_admin_insert(Request $request)
 {
     $request->validate([
-        'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+        'icon' => 'nullable|image|mimes:png|dimensions:max_width=512,max_height=512'
     ]);
 
     $salesValues = [
@@ -262,7 +262,7 @@ public function sales_admin_edit($id){
 }
 public function sales_admin_update(Request $request,$id){
     $request->validate([
-        'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+        'icon' => 'nullable|image|mimes:png|dimensions:max_width=512,max_height=512'
     ]);
 
     $oldSales = SalesToolCategory::where('id',$id)->first();

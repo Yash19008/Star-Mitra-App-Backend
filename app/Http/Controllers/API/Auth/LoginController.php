@@ -100,7 +100,9 @@ class LoginController extends Controller
             $token = explode('|', $token, 2)[1];
         }
 
-        if ($user->session !== $token) {
+        if (empty($user->session)) {
+            $user->update(['session' => $token]);
+        } elseif ($user->session !== $token) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'You have been logged in from another device.',
@@ -154,8 +156,12 @@ class LoginController extends Controller
      *
      * @return \Illuminate\Http\JsonResponse
      */
-    public function logout() {
-        auth()->logout();
+    public function logout(Request $request) {
+        $user = $request->user();
+        if ($user) {
+            $user->currentAccessToken()->delete();
+            $user->update(['session' => null]);
+        }
         return response()->json(['message' => 'User successfully signed out']);
     }
     /**

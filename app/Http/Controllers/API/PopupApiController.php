@@ -14,40 +14,36 @@ class PopupApiController extends Controller
     {
         $user_id = Auth::id() ?: 1;
 
-        $popups = Popup::where('is_active', 'yes')->get();
+        $now = now();
 
-        $validPopups = [];
-
-        foreach ($popups as $popup) {
-            if ($popup->type === 'validity') {
-                if (now()->between($popup->start_date, $popup->expiry_date)) {
-                    $validPopups[] = $popup;
-                }
-            } else if ($popup->type === 'one_time') {
-                $hasViewed = \Illuminate\Support\Facades\DB::table('popup_user')
-                    ->where('popup_id', $popup->id)
-                    ->where('user_id', $user_id)
-                    ->exists();
-
-                if (!$hasViewed) {
-                    $validPopups[] = $popup;
-                }
-            }
-        }
-
-        // Sort by newest first
-        usort($validPopups, function ($a, $b) {
-            return $b->created_at <=> $a->created_at;
-        });
+        $query = Popup::where('is_active', 'yes')
+            ->where(function ($query) use ($now, $user_id) {
+                // Validity type logic
+                $query->where(function ($q) use ($now) {
+                    $q->where('type', 'validity')
+                      ->where('start_date', '<=', $now)
+                      ->where('expiry_date', '>=', $now);
+                })
+                // One-time type logic (ensure user hasn't viewed it)
+                ->orWhere(function ($q) use ($user_id) {
+                    $q->where('type', 'one_time')
+                      ->whereNotExists(function ($subQuery) use ($user_id) {
+                          $subQuery->select(\Illuminate\Support\Facades\DB::raw(1))
+                                   ->from('popup_user')
+                                   ->whereColumn('popup_user.popup_id', 'popups.id')
+                                   ->where('popup_user.user_id', $user_id);
+                      });
+                });
+            })
+            ->orderBy('created_at', 'desc');
 
         // Check if we should return all or just the latest one
         if ($request->filled('all') && $request->all == 1) {
-            return $this->sendSuccessResponse($validPopups);
+            return $this->sendSuccessResponse($query->get());
         }
 
-        // Return only the latest one if any exist
-        $latest = count($validPopups) > 0 ? [$validPopups[0]] : [];
-        return $this->sendSuccessResponse($latest);
+        // Return only the latest one if any exist (as a single object or null)
+        return $this->sendSuccessResponse($query->first());
     }
 
     public function markViewed(Request $request)

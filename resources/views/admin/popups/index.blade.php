@@ -34,6 +34,7 @@
                                     <tr>
                                         <th>ID</th>
                                         <th>Type</th>
+                                        <th>Title</th>
                                         <th>Image</th>
                                         <th>Active</th>
                                         <th class="text-center">Action</th>
@@ -42,14 +43,21 @@
                                 <tbody>
                                     @if ($popups->isEmpty())
                                         <tr class="data">
-                                            <td colspan="5" class="text-center">No Result Found</td>
+                                            <td colspan="6" class="text-center">No Result Found</td>
                                         </tr>
                                     @else
                                         @foreach ($popups as $popup)
                                             <tr>
                                                 <td>{{ $popup->id }}</td>
                                                 <td>{{ ucfirst($popup->type) }}</td>
-                                                <td><img src="{{ $popup->image_url }}" width="100" /></td>
+                                                <td>{{ $popup->title ?? '-' }}</td>
+                                                <td>
+                                                    @if($popup->image_url)
+                                                        <img src="{{ $popup->image_url }}" width="100" />
+                                                    @else
+                                                        -
+                                                    @endif
+                                                </td>
                                                 <td>{{ ucfirst($popup->is_active) }}</td>
                                                 <td class="text-center">
                                                     <a href="{{ route('admin.popups.edit', $popup->id) }}" class=""

@@ -24,15 +24,14 @@ class LoginRequest extends FormRequest
      * @return array
      */
     public function rules()
-    {  
+    {
         $arr = explode('@', $this->route()->getActionName());
         $method = $arr[1];
         switch ($method) {
             case 'login':
                 return [
                     'mobile_number' => 'required',
-                    'firebase_id'=>'required',
-                    'force_login' => 'nullable|boolean',
+                    'firebase_id' => 'required',
                 ];
         }
         return [];

@@ -121,7 +121,7 @@ class ServicingToolAdminController extends Controller
     public function servicing_admin_insert(Request $request)
     {
         $request->validate([
-            'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+            'icon' => 'nullable|image|mimes:png|dimensions:max_width=512,max_height=512'
         ]);
 
         $salesValues = [
@@ -265,7 +265,7 @@ class ServicingToolAdminController extends Controller
     }
     public function servicing_admin_update(Request $request,$id){
         $request->validate([
-            'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+            'icon' => 'nullable|image|mimes:png|dimensions:max_width=512,max_height=512'
         ]);
 
         $oldSales = ServicingToolCategory::where('id',$id)->first();

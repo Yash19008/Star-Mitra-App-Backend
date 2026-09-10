@@ -119,7 +119,7 @@ class DownloadController extends Controller
     public function download_cat_insert(Request $request)
     {
         $request->validate([
-            'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+            'icon' => 'nullable|image|mimes:png|dimensions:max_width=512,max_height=512'
         ]);
 
         $downloadValues = [
@@ -259,7 +259,7 @@ class DownloadController extends Controller
     }
     public function download_cat_update(Request $request,$id){
         $request->validate([
-            'icon' => 'nullable|image|mimes:png|dimensions:max_width=500,max_height=500'
+            'icon' => 'nullable|image|mimes:png|dimensions:max_width=512,max_height=512'
         ]);
 
         $oldDownload = DownloadCategory::where('id',$id)->first();

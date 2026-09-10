@@ -40,11 +40,11 @@ class ProposalController extends Controller
             $statusIds = is_array($request->status_id) ? $request->status_id : explode(',', $request->status_id);
             $query->whereIn('proposal_status_id', $statusIds);
         }
-        if ($request->filled('plan_name')) {
-            $query->where('plan_name', $request->plan_name);
+        if ($request->filled('plan_id')) {
+            $query->where('plan_id', $request->plan_id);
         }
-        if ($request->filled('plan_variant')) {
-            $query->where('plan_variant', $request->plan_variant);
+        if ($request->filled('plan_variant_id')) {
+            $query->where('plan_variant_id', $request->plan_variant_id);
         }
         if ($request->filled('plan_year')) {
             $planYears = is_array($request->plan_year) ? $request->plan_year : explode(',', $request->plan_year);

@@ -16,8 +16,8 @@ class Popup extends Model
     protected function casts(): array
     {
         return [
-            'start_date' => 'datetime',
-            'expiry_date' => 'datetime',
+            'start_date' => 'datetime:Y-m-d',
+            'expiry_date' => 'datetime:Y-m-d',
         ];
     }
 
@@ -26,8 +26,13 @@ class Popup extends Model
         return $this->belongsToMany(User::class, 'popup_user')->withPivot('viewed_at');
     }
 
+    public function getContentAttribute($value)
+    {
+        return $value ? html_entity_decode($value) : $value;
+    }
+
     public function getImageUrlAttribute()
     {
-        return asset('storage/popups/' . $this->image);
+        return $this->image ? asset('storage/popups/' . $this->image) : null;
     }
 }
