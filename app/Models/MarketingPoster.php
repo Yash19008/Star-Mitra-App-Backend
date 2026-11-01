@@ -19,4 +19,19 @@ class MarketingPoster extends Model
     {
         return $this->belongsTo('App\Models\MarketingCategory', 'marketing_category_id');
     }
+
+    public function scopeFree($query)
+    {
+        return $query->where('is_paid', 'free');
+    }
+
+    public function scopePaid($query)
+    {
+        return $query->where('is_paid', 'paid');
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', 'yes');
+    }
 }

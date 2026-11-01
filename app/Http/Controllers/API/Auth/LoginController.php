@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\LoginRequest;
 use App\Models\User;
+use App\Models\UserDevice;
+use App\Services\FirebaseService;
+use Illuminate\Support\Facades\Log;
 use Tymon\JWTAuth\Facades\JWTAuth;
 use Illuminate\Support\Facades\Validator;
 use Tymon\JWTAuth\Exceptions\JWTException;
@@ -77,7 +80,33 @@ class LoginController extends Controller
             $token = explode('|', $user->createToken('auth_token')->plainTextToken, 2);
             $user->refresh();
             $user['token'] = $token[1];
-            User::where('mobile_number','=',$request->mobile_number)->update(['firebase_id'=>$request->firebase_id,'session'=>$user['token']]);
+
+            $updateData = ['session' => $user['token']];
+
+            if (!empty($request->firebase_id)) {
+                $fcmToken = trim($request->firebase_id);
+                $updateData['firebase_id'] = $fcmToken;
+
+                // Multi-device: Upsert device token for this user
+                UserDevice::updateOrCreate(
+                    ['fcm_token' => $fcmToken],
+                    [
+                        'user_id' => $user->id,
+                        'platform' => $request->input('platform', 'android'),
+                        'device_name' => $request->input('device_name'),
+                        'last_seen_at' => now(),
+                    ]
+                );
+
+                // Auto-subscribe token to 'all_users' FCM topic
+                try {
+                    app(FirebaseService::class)->subscribeTokensToTopic([$fcmToken], 'all_users');
+                } catch (\Throwable $e) {
+                    Log::warning('FCM topic auto-subscribe failed during login: ' . $e->getMessage());
+                }
+            }
+
+            User::where('id', $user->id)->update($updateData);
         }
  
         return response()->json(['code' => '1','is_registered'=>$user ? 'true' : 'false','msg' => 'OTP sent successfully.','user'=> $user ? $user : '']);
@@ -159,6 +188,11 @@ class LoginController extends Controller
     public function logout(Request $request) {
         $user = $request->user();
         if ($user) {
+            if ($request->filled('firebase_id')) {
+                UserDevice::where('user_id', $user->id)
+                    ->where('fcm_token', trim($request->firebase_id))
+                    ->delete();
+            }
             $user->currentAccessToken()->delete();
             $user->update(['session' => null]);
         }

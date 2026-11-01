@@ -18,19 +18,15 @@
                 <form class="form-horizontal" id="{{$frn_id}}" novalidate action="{{$action}}" method="post" enctype="multipart/form-data">
                     {{ csrf_field() }}
                     <div class="card-body">
-                        <!-- ./form sub header-->
-                        <div class="form-group row">
-                            <label for="ingredients" class="col-sm-2 control-label">Marketing Category<i class="text-danger">*</i></label>
-                            <div class="col-sm-5">
-                                <div class="input-group">
-                                    <select id="marketing_category_id" name="marketing_category_id" class="form-control" placeholder="Select marketing category">
-                                        @foreach($marketing_category as $cat)
-                                            <option value="{{ $cat->id }}" {{($cat->id == @$marketing->marketing_category_id) ? "selected" : ""}} > {{ $cat->category_name }} </option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
+                        <!-- Improved Category Selection System (Cascading + Quick Search) -->
+                        @include('admin.include.category_selector', [
+                            'input_name' => 'marketing_category_id',
+                            'label' => 'Marketing Category',
+                            'categories' => $marketing_category,
+                            'selected_id' => old('marketing_category_id', @$marketing->marketing_category_id),
+                            'col_label' => 'col-sm-2',
+                            'col_input' => 'col-sm-5'
+                        ])
                         <div class="form-group row">
                             <label for="inputName" class="col-sm-2 control-label">Poster (Optional if Video Link is provided)</label>
                             <div class="col-sm-5 ">
@@ -66,25 +62,35 @@
                             </div>
                         </div>
                         <div class="form-group row">
+                            <label for="is_paid" class="col-sm-2 control-label">Free / Paid <i class="text-danger">*</i></label>
+                            <div class="col-sm-5">
+                                <select name="is_paid" id="is_paid" class="form-control">
+                                    <option value="free" {{ old('is_paid', @$marketing->is_paid) == 'free' ? 'selected' : '' }}>Free</option>
+                                    <option value="paid" {{ old('is_paid', @$marketing->is_paid) == 'paid' ? 'selected' : '' }}>Paid</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
                             <label for="inputName" class="col-sm-2 control-label">New ?</label>
                             <div class="col-sm-5">
                                 <select name="is_new" id="is_new" class="form-control">
                                     <option value="">-- Select Option --</option>
-                                    <option value="true" {{ old('is_new',@$download->is_new) == "true" ? 'selected' : '' }}>Yes</option>
-                                    <option value="false" {{ old('is_new',@$download->is_new) == "false" ? 'selected' : '' }}>No</option>
+                                    <option value="true" {{ old('is_new',@$marketing->is_new) == "true" ? 'selected' : '' }}>Yes</option>
+                                    <option value="false" {{ old('is_new',@$marketing->is_new) == "false" ? 'selected' : '' }}>No</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="inputName" class="col-sm-2 control-label">Expiry Days Count</label>
                             <div class="col-sm-5">
-                                <input name="is_new_expiry" id="is_new_expiry" type="number" value="{{ old('is_new_expiry',@$download->is_new_days) }}" placeholder="Enter Days Count" class="form-control" />
+                                <input name="is_new_expiry" id="is_new_expiry" type="number" value="{{ old('is_new_expiry',@$marketing->is_new_days) }}" placeholder="Enter Days Count" class="form-control" />
                             </div>
                         </div>
 
                         <div class="form-group row">
                             <div class="offset-2 col-sm-10">
                                 <button type="submit" class="btn btn-dark ">Submit</button>
+                                <a href="{{ route('marketing_admin') }}" class="btn btn-secondary ml-2">Cancel</a>
                             </div>
                         </div>
                     </div>

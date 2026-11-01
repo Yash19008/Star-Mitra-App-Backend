@@ -44,4 +44,12 @@ class User extends Authenticatable
         ];
     }
 
+    /**
+     * Get the registered devices/tokens for the user.
+     */
+    public function devices()
+    {
+        return $this->hasMany(UserDevice::class, 'user_id');
+    }
 }
+

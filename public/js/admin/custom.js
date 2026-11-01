@@ -337,6 +337,139 @@ $(document).ready(function() {
         },
     });
     });
+    // COMMON FREE/PAID STATUS TOGGLE
+    $(document).on('click', '.paid-switch', function() {
+        var ele = $(this);
+        var id = $(this).closest('tr').attr('id').replace('data-', '');
+        var form_data = new FormData();
+        form_data.append('id', id);
+        form_data.append('tbl', $("#hdn").val());
+        $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
+        $.ajax({
+            dataType: 'json',
+            cache: false,
+            contentType: false,
+            processData: false,
+            data: form_data,
+            type: 'post',
+            url: siteUrl + '/status-paid',
+            success: function(obj) {
+                if (obj.code == 1) {
+                    var badge = $('#paid-badge-' + id);
+                    if (obj.is_paid === 'paid') {
+                        badge.removeClass('badge-success').addClass('badge-warning').text('Paid');
+                        ele.prop('checked', true);
+                    } else {
+                        badge.removeClass('badge-warning').addClass('badge-success').text('Free');
+                        ele.prop('checked', false);
+                    }
+                    if (typeof toastr !== 'undefined') {
+                        toastr.success(obj.message || 'Access status updated successfully');
+                    }
+                } else {
+                    ele.prop('checked', !ele.prop('checked'));
+                    if (typeof errormsg === 'function') {
+                        errormsg(obj.message || 'Failed to update access status', 5000);
+                    }
+                }
+            },
+            error: function() {
+                ele.prop('checked', !ele.prop('checked'));
+                if (typeof errormsg === 'function') {
+                    errormsg('Something went wrong while updating access status', 5000);
+                }
+            }
+        });
+    });
+
+    // PLAN STATUS SWITCH
+    $(document).off('change', '.plan-status-switch').on('change', '.plan-status-switch', function() {
+        var ele = $(this);
+        var planId = ele.data('id') || ele.closest('tr').attr('id').replace('plan-row-', '');
+        var badge = $('#status-badge-' + planId);
+        var baseAdminUrl = (typeof siteUrl !== 'undefined') ? siteUrl : (window.location.origin + '/admin');
+
+        ele.prop('disabled', true);
+        $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
+        $.ajax({
+            url: baseAdminUrl + '/plans/toggle-status',
+            type: 'POST',
+            data: { id: planId },
+            dataType: 'json',
+            success: function(res) {
+                ele.prop('disabled', false);
+                if (res.code == 1) {
+                    if (res.is_active) {
+                        badge.removeClass('badge-danger').addClass('badge-success').text('Active');
+                        ele.prop('checked', true);
+                    } else {
+                        badge.removeClass('badge-success').addClass('badge-danger').text('Inactive');
+                        ele.prop('checked', false);
+                    }
+                    if (typeof toastr !== 'undefined') {
+                        toastr.success(res.message);
+                    }
+                } else {
+                    ele.prop('checked', !ele.prop('checked'));
+                    if (typeof errormsg === 'function') {
+                        errormsg(res.message || 'Failed to update plan status', 5000);
+                    }
+                }
+            },
+            error: function() {
+                ele.prop('disabled', false);
+                ele.prop('checked', !ele.prop('checked'));
+                if (typeof errormsg === 'function') {
+                    errormsg('Failed to update plan status', 5000);
+                }
+            }
+        });
+    });
+
+    // PLAN IN DEVELOPMENT SWITCH
+    $(document).off('change', '.plan-indev-switch').on('change', '.plan-indev-switch', function() {
+        var ele = $(this);
+        var planId = ele.data('id') || ele.closest('tr').attr('id').replace('plan-row-', '');
+        var badge = $('#indev-badge-' + planId);
+        var baseAdminUrl = (typeof siteUrl !== 'undefined') ? siteUrl : (window.location.origin + '/admin');
+
+        ele.prop('disabled', true);
+        $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
+        $.ajax({
+            url: baseAdminUrl + '/plans/toggle-development',
+            type: 'POST',
+            data: { id: planId },
+            dataType: 'json',
+            success: function(res) {
+                ele.prop('disabled', false);
+                if (res.code == 1) {
+                    if (res.in_development) {
+                        badge.removeClass('badge-secondary').addClass('badge-primary').text('In Dev');
+                        ele.prop('checked', true);
+                    } else {
+                        badge.removeClass('badge-primary').addClass('badge-secondary').text('Live');
+                        ele.prop('checked', false);
+                    }
+                    if (typeof toastr !== 'undefined') {
+                        toastr.success(res.message);
+                    }
+                } else {
+                    ele.prop('checked', !ele.prop('checked'));
+                    if (typeof errormsg === 'function') {
+                        errormsg(res.message || 'Failed to update plan development status', 5000);
+                    }
+                }
+            },
+            error: function() {
+                ele.prop('disabled', false);
+                ele.prop('checked', !ele.prop('checked'));
+                if (typeof errormsg === 'function') {
+                    errormsg('Failed to update plan development status', 5000);
+                }
+            }
+        });
+    });
+
     $(document).on('click','.navbar-toggle',function(e){
         e.stopPropagation();
         $(document).find('body').addClass('menu-open');

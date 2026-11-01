@@ -41,7 +41,7 @@ class MarketingAdminController extends Controller
         $data = array('title'=>"Marketing Category",'main_module'=>  $this->main_module);
 
         $data['search'] = $request->input('search');
-        $data['results'] = new MarketingCategory;
+        $data['results'] = MarketingCategory::with('parent');
 
         if($data['search']!=''){
             $data['results'] = $data['results']->where(function($query) use ($data){
@@ -57,12 +57,15 @@ class MarketingAdminController extends Controller
     public function add()
     {
         $data = array('title'=>" Add Marketing",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/marketing-posters/insert'),'frn_id'=>'frm_marketing');
-        $data['marketing_category'] = MarketingCategory::where('is_active','=','yes')->get();
+        $data['marketing_category'] = MarketingCategory::with(['children' => function($q) { $q->where('is_active', 'yes')->orderBy('category_name', 'ASC'); }])->whereNull('parent_id')->where('is_active', 'yes')->orderBy('category_name', 'ASC')->get();
         return view('admin.marketing.marketing_edit', $data);
     }
     public function marketing_cat_add()
     {
         $data = array('title'=>" Add Marketing Category",'main_module'=>$this->main_module,'method'=>'Add','action'=>url('admin/marketing-cat/insert'),'frn_id'=>'frm_marketing_cat');
+        $data['parent_categories'] = MarketingCategory::where(function($q) {
+            $q->whereNull('parent_id')->orWhere('parent_id', 0);
+        })->orderBy('category_name', 'ASC')->get();
         return view('admin.marketing.marketing_category_edit', $data);
     }
     public function insert(Request $request)
@@ -74,6 +77,7 @@ class MarketingAdminController extends Controller
         $Values = [
             'marketing_category_id' => ($request->marketing_category_id != '') ? $request->marketing_category_id : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
+            'is_paid' => in_array($request->is_paid, ['free', 'paid']) ? $request->is_paid : 'free',
             'is_new' => $request->is_new ?? 'false',
             'is_new_expiry' => $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : NULL,
             'is_new_days' => $request->is_new_expiry ?? NULL,
@@ -97,6 +101,7 @@ class MarketingAdminController extends Controller
         $newData =[
             'marketing_category_id' => ($request->marketing_category_id != '') ? $request->marketing_category_id : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
+            'is_paid' => in_array($request->is_paid, ['free', 'paid']) ? $request->is_paid : 'free',
             'vimeo_link' => ($request->vimeo_link != '') ? $request->vimeo_link : NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
@@ -123,11 +128,14 @@ class MarketingAdminController extends Controller
     public function marketing_cat_insert(Request $request)
     {
         $request->validate([
+            'category_name' => 'required|string|max:255',
+            'parent_id' => 'nullable|exists:marketing_categories,id',
             'icon' => 'nullable|image|mimes:png|dimensions:max_width=512,max_height=512'
         ]);
 
         $catValues = [
             'category_name'=>$request->category_name,
+            'parent_id' => !empty($request->parent_id) ? $request->parent_id : null,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
         ];
@@ -179,7 +187,7 @@ class MarketingAdminController extends Controller
         $data = array('title'=>" Edit Marketing", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/marketing-posters/update/'.$id),'frn_id'=>'frm_marketing_edit');
 
         $data['marketing'] = MarketingPoster::where('id','=',$id)->limit(1)->first();
-        $data['marketing_category'] = MarketingCategory::where('is_active','=','yes')->get();
+        $data['marketing_category'] = MarketingCategory::with(['children' => function($q) { $q->where('is_active', 'yes')->orderBy('category_name', 'ASC'); }])->whereNull('parent_id')->where('is_active', 'yes')->orderBy('category_name', 'ASC')->get();
         if(!empty($data['marketing'])) {
             return view('admin.marketing.marketing_edit', $data);
         }
@@ -196,6 +204,7 @@ class MarketingAdminController extends Controller
         $oldData =  [
             'marketing_category_id' => ($oldMarketing->marketing_category_id != '') ? $oldMarketing->marketing_category_id : NULL,
             'remarks' => ($oldMarketing->remarks != '') ? $oldMarketing->remarks : NULL,
+            'is_paid' => $oldMarketing->is_paid,
             'created_by'=> $oldMarketing->created_by,
             'created_at'=>$oldMarketing->created_at
         ];
@@ -204,6 +213,7 @@ class MarketingAdminController extends Controller
         $update_array = array(
             'marketing_category_id' => ($request->marketing_category_id != '') ? $request->marketing_category_id : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
+            'is_paid' => in_array($request->is_paid, ['free', 'paid']) ? $request->is_paid : 'free',
             'vimeo_link' => ($request->vimeo_link != '') ? $request->vimeo_link : NULL,
             'updated_by'=>Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,
@@ -232,6 +242,7 @@ class MarketingAdminController extends Controller
         $newData =  [
             'marketing_category_id' => ($request->marketing_category_id != '') ? $request->marketing_category_id : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
+            'is_paid' => in_array($request->is_paid, ['free', 'paid']) ? $request->is_paid : 'free',
             'vimeo_link' => ($request->vimeo_link != '') ? $request->vimeo_link : NULL,
             'updated_by'=>Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,
@@ -258,6 +269,9 @@ class MarketingAdminController extends Controller
         $data = array('title'=>" Edit Marketing Category", 'main_module'=>$this->main_module,'method'=>'Edit','action'=>url('admin/marketing-cat/update/'.$id),'frn_id'=>'frm_marketing_cat');
 
         $data['marketing_category'] = MarketingCategory::where('id','=',$id)->limit(1)->first();
+        $data['parent_categories'] = MarketingCategory::where(function($q) {
+            $q->whereNull('parent_id')->orWhere('parent_id', 0);
+        })->where('id', '!=', $id)->orderBy('category_name', 'ASC')->get();
         if(!empty($data['marketing_category'])) {
             return view('admin.marketing.marketing_category_edit', $data);
         }
@@ -267,6 +281,8 @@ class MarketingAdminController extends Controller
     }
     public function marketing_cat_update(Request $request,$id){
         $request->validate([
+            'category_name' => 'required|string|max:255',
+            'parent_id' => 'nullable|exists:marketing_categories,id|not_in:' . $id,
             'icon' => 'nullable|image|mimes:png|dimensions:max_width=512,max_height=512'
         ]);
 

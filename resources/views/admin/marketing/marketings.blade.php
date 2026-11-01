@@ -28,34 +28,18 @@
         <div class="col-md-12 col-sm-12 col-xs-12">
             <div class="card">
                 <div class="card-body">
-                    <!-- <div class="row">
-                        <div class="col-sm-12">
-                            <div id="" class="dataTables_filter custom-filter">
-                                <form action="{{url('admin/marketing-posters')}}" method="get">
-                                <div class="justify-content-end row" style="margin-right:2px;margin-bottom:10px">
-                                        <input type="text" class="form-control input-crtl search-box col-sm-3" name="search" value="{{@$search}}" placeholder="Search by category" style="font-size:14px;line-height:1.0;box-shadow:none;">
-                                        <button class="btn btn-default" style="width: 39px;border:1px solid #ced4da;border-top-left-radius: unset;border-bottom-left-radius: unset;" type="submit"><i class="fa fa-search"></i></button>
-                                        @if(@$search!='')
-                                        <div class="ml-1" style="width:auto;">
-                                            <a href="{{url('admin/marketing-posters')}}" class="btn btn-dark btn-md btn-block">ALL</a>
-                                        </div>
-                                        @endif
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div> -->
                     <div class="row">
                         <div class="col-sm-12">
                             <table id="example1" class="table table-bordered table-responsive">
                                 <thead>
                                 <tr>
-                                    <th width="300">Poster</th>
-                                    <th width="300">Category</th>
-                                    <th width="300">Remarks</th>
+                                    <th width="250">Poster</th>
+                                    <th width="250">Category</th>
+                                    <th width="250">Remarks</th>
                                     <th width="100">Is New</th>
-                                    <th width="300" class="text-center"><a>Status<i class="ml-1"></i></a></th>
-                                    <th width="300"class="text-center"><a>Action<i class="ml-1"></i></a></th>
+                                    <th width="140" class="text-center"><a>Free / Paid<i class="ml-1"></i></a></th>
+                                    <th width="120" class="text-center"><a>Status<i class="ml-1"></i></a></th>
+                                    <th width="120" class="text-center"><a>Action<i class="ml-1"></i></a></th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -74,9 +58,28 @@
                                                     <img style="text-align:center;width:125px;height:80px;object-fit:contain;" src="{{ $row->poster ?  asset('storage/uploads/marketing/'.@$row->poster) : asset('images/default.png') }}" class="list-image-prof">
                                                 </div>
                                             </td>
-                                            <td class="img-td">{{@$row->marketing_category->category_name}}</td>
+                                            <td class="img-td">
+                                                @if(@$row->marketing_category->parent)
+                                                    <span class="text-muted small d-block"><i class="ft-folder mr-1"></i>{{ $row->marketing_category->parent->category_name }}</span>
+                                                    <span class="font-weight-bold text-dark"><i class="ft-corner-down-right mr-1 text-primary"></i>{{ $row->marketing_category->category_name }}</span>
+                                                @elseif(@$row->marketing_category)
+                                                    <span class="font-weight-bold text-dark"><i class="ft-folder mr-1 text-primary"></i>{{ $row->marketing_category->category_name }}</span>
+                                                @else
+                                                    <span class="text-muted">-</span>
+                                                @endif
+                                            </td>
                                             <td class="img-td">{{@$row->remarks ? @$row->remarks : '-'}}</td>
                                             <td>{{ @$row->is_new == "true" ? "Yes" : "No" }}</td>
+                                            <td class="text-center stusBtn-td">
+                                                <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex; justify-content:center; align-items:center;">
+                                                    <input type="checkbox" class="custom-control-input paid-switch" id="paid-switch-{{$row->id}}" {{$row->is_paid == 'paid' ? 'checked' : ''}}>
+                                                    <label class="custom-control-label mr-1" for="paid-switch-{{$row->id}}">
+                                                        <span class="badge {{ $row->is_paid == 'paid' ? 'badge-warning' : 'badge-success' }} paid-badge" id="paid-badge-{{$row->id}}" style="font-size: 11px;">
+                                                            {{ ucfirst($row->is_paid ?? 'free') }}
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                            </td>
                                             <td class="text-center stusBtn-td">
                                                 <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">
                                                     <input type="checkbox" class="custom-control-input switch" id="custom-switch-{{$key}}" {{$row->is_active == 'yes' ? 'checked' : ''}}>

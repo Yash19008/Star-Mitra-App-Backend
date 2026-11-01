@@ -11,9 +11,10 @@
                     <a href="{{route('marketing_cat_admin.add')}}" class="buttons"><span>Create</span></a>
                 </span>
             </button>
-            <button class="btn btn-primary mr-2">
+            <button class="btn btn-secondary mr-2">
                 <span class="d-flex align-items-center">
-                    <a href="{{ route('marketing_admin') }}" data-toggle="tooltip" title="Back" class="buttons a_back">Back</a>
+                    <i class="ft-arrow-left mr-1"></i>
+                    <a href="{{ route('marketing_admin') }}" data-toggle="tooltip" title="Back" class="buttons a_back text-white">Back to Marketing</a>
                 </span>
             </button>
         </div>
@@ -49,16 +50,17 @@
                             <table id="example1" class="table table-bordered table-responsive">
                                 <thead>
                                 <tr>
-                                    <th></th>
-                                    <th width="400">Category Name</th>
-                                    <th width="400" class="text-center"><a>Status<i class="ml-1"></i></a></th>
-                                    <th width="400"class="text-center"><a>Action<i class="ml-1"></i></a></th>
+                                    <th width="120">Thumbnail</th>
+                                    <th width="300">Category Name</th>
+                                    <th width="220">Parent Category</th>
+                                    <th width="150" class="text-center"><a>Status<i class="ml-1"></i></a></th>
+                                    <th width="150" class="text-center"><a>Action<i class="ml-1"></i></a></th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                 @if($results->total()==0)
                                     <tr class="data">
-                                        <td colspan="11" align="center">No Records Found</td>
+                                        <td colspan="5" align="center">No Records Found</td>
                                     </tr>
                                 @else
                                     @php
@@ -71,9 +73,16 @@
                                                     <img style="text-align:center;width:80px;height:60px;object-fit:contain;" src="{{ $row->thumbnail_image ?  asset('storage/uploads/marketing/'.@$row->thumbnail_image) : asset('images/default.png') }}" class="list-image-prof">
                                                 </div>
                                             </td>
-                                            <td class="img-td">{{@$row->category_name ? @$row->category_name : '-'}}</td>
+                                            <td class="img-td font-weight-bold">{{@$row->category_name ? @$row->category_name : '-'}}</td>
+                                            <td>
+                                                @if(@$row->parent)
+                                                    <span class="badge badge-info">{{ $row->parent->category_name }}</span>
+                                                @else
+                                                    <span class="badge badge-secondary">Root Category</span>
+                                                @endif
+                                            </td>
                                             <td class="text-center stusBtn-td">                                                
-                                                <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex;">
+                                                <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex; justify-content:center;">
                                                     <input type="checkbox" class="custom-control-input switch" id="custom-switch-{{$key}}" {{$row->is_active == 'yes' ? 'checked' : ''}}>
                                                     <label class="custom-control-label mr-1" for="custom-switch-{{$key}}">
                                                     </label>
@@ -81,7 +90,7 @@
                                             </td>
                                             <td class="text-center list-action actBtn-td">
                                                 <a href="{{ url('admin/marketing-cat/edit/'.$row->id) }}" class="" data-toggle="tooltip" title="Edit"><i class="ft-edit-2 font-medium-3 mr-2"></i></a>
-                                                <a href="javascript:;" class="delete" data-toggle="tooltip" data-module="{{@$main_module}}"  title="Delete"><i class="ft-trash-2 font-medium-3 mr-2"></i></a>
+                                                <a href="javascript:;" class="delete" data-toggle="tooltip" data-module="{{@$main_module}}"  title="Delete"><i class="ft-trash-2 font-medium-3 mr-2 text-danger"></i></a>
                                             </td>
                                         </tr>
                                     @endforeach

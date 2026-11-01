@@ -170,6 +170,77 @@ $(function () {
 
         }
     });
+    $("#frm_marketing_video").validate({
+        rules: {
+            marketing_video_category_id: {
+                required: true
+            },
+            youtube_link: {
+                url: true
+            },
+            vimeo_link: {
+                url: true
+            },
+            file: {
+                required: function() {
+                    return $("#youtube_link").val() == "" && $("#vimeo_link").val() == "";
+                }
+            }
+        },
+        messages: {
+            marketing_video_category_id: {
+                required: "Video category is required."
+            },
+            youtube_link: {
+                url: "Please enter a valid YouTube URL."
+            },
+            vimeo_link: {
+                url: "Please enter a valid Vimeo URL."
+            },
+            file: {
+                required: "Please provide either a YouTube Link, Vimeo Link, or Thumbnail Image."
+            }
+        }
+    });
+
+    $("#frm_marketing_video_edit").validate({
+        rules: {
+            marketing_video_category_id: {
+                required: true
+            },
+            youtube_link: {
+                url: true
+            },
+            vimeo_link: {
+                url: true
+            }
+        },
+        messages: {
+            marketing_video_category_id: {
+                required: "Video category is required."
+            },
+            youtube_link: {
+                url: "Please enter a valid YouTube URL."
+            },
+            vimeo_link: {
+                url: "Please enter a valid Vimeo URL."
+            }
+        }
+    });
+
+    $("#frm_marketing_video_cat").validate({
+        rules: {
+            category_name: {
+                required: true
+            }
+        },
+        messages: {
+            category_name: {
+                required: "Category name is required."
+            }
+        }
+    });
+
     $("#frm_slider").validate({
         rules: {
             file: {
@@ -346,6 +417,79 @@ $(function () {
                 required: "Category name is required.",
             },
           
+        }
+    });
+    $("#frm_other_calculators").validate({
+        rules: {
+            other_calculator_category_id: {
+                required: true
+            },
+            link: {
+                required: true
+            }
+        },
+        messages: {
+            other_calculator_category_id: {
+                required: "Category is required"
+            },
+            link: {
+                required: "Link is required"
+            }
+        }
+    });
+    $("#frm_other_calculators_edit").validate({
+        rules: {
+            other_calculator_category_id: {
+                required: true
+            },
+            link: {
+                required: true
+            }
+        },
+        messages: {
+            other_calculator_category_id: {
+                required: "Category is required"
+            },
+            link: {
+                required: "Link is required"
+            }
+        }
+    });
+    $("#frm_content_type").validate({
+        rules: {
+            name: {
+                required: true
+            }
+        },
+        messages: {
+            name: {
+                required: "Content type name is required."
+            }
+        }
+    });
+    $("#frm_content_type_edit").validate({
+        rules: {
+            name: {
+                required: true
+            }
+        },
+        messages: {
+            name: {
+                required: "Content type name is required."
+            }
+        }
+    });
+
+    $("#frm_other_calculators_cat").validate({
+        rules: {
+            category_name: {
+                required: true
+            }
+        },
+        messages: {
+            category_name: {
+                required: "Category name is required."
+            }
         }
     });
     $("#frm_help_cat").validate({

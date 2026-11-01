@@ -16,14 +16,34 @@ class AjaxStatusController extends Controller
     {
         $this->middleware('admin');
     }
+
     public function index(Request $request)
     {
-        
         $db_pre = DB::getTablePrefix();
 
-        $tbl = $db_pre.''.Common_function::decrypt($request->input('tbl'));
-        
-        DB::statement("UPDATE ".$tbl." SET is_active =  (CASE WHEN is_active = 'yes' THEN 'no' ELSE 'yes' End), updated_at = '".Carbon::now()."' Where id=".$request->input('id'));
-        return response()->json(['code' => '1']);exit;
+        $tbl = $db_pre . '' . Common_function::decrypt($request->input('tbl'));
+        $id = (int)$request->input('id');
+
+        DB::statement("UPDATE " . $tbl . " SET is_active = (CASE WHEN is_active = 'yes' THEN 'no' ELSE 'yes' END), updated_at = '" . Carbon::now() . "' WHERE id = " . $id);
+        return response()->json(['code' => '1']);
+    }
+
+    public function togglePaidStatus(Request $request)
+    {
+        $db_pre = DB::getTablePrefix();
+
+        $tbl = $db_pre . '' . Common_function::decrypt($request->input('tbl'));
+        $id = (int)$request->input('id');
+
+        DB::statement("UPDATE " . $tbl . " SET is_paid = (CASE WHEN is_paid = 'paid' THEN 'free' ELSE 'paid' END), updated_at = '" . Carbon::now() . "' WHERE id = " . $id);
+
+        $row = DB::table($tbl)->select('is_paid')->where('id', $id)->first();
+        $isPaid = $row ? $row->is_paid : 'free';
+
+        return response()->json([
+            'code' => '1',
+            'is_paid' => $isPaid,
+            'message' => 'Status changed to ' . ucfirst($isPaid) . ' successfully.'
+        ]);
     }
 }

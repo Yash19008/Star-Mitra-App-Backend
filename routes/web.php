@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\Auth\UserAdminController;
 use App\Http\Controllers\Admin\ProposalController;
 use App\Http\Controllers\Admin\DownloadController;
 use App\Http\Controllers\Admin\MarketingAdminController;
+
+use App\Http\Controllers\Admin\MarketingVideoAdminController;
 use App\Http\Controllers\Admin\AjaxdeleteController;
 use App\Http\Controllers\VcardController;
 use App\Http\Controllers\Admin\SliderAdminController;
@@ -20,6 +22,12 @@ use App\Http\Controllers\Admin\HelpAdminController;
 use App\Http\Controllers\Admin\BugReportAdminController;
 use App\Http\Controllers\Admin\ServicingToolAdminController;
 use App\Http\Controllers\Admin\PopupController as AdminPopupController;
+use App\Http\Controllers\Admin\PushNotificationController;
+use App\Http\Controllers\Admin\SliderBottomController;
+use App\Http\Controllers\Admin\OtherCalculatorsController;
+use App\Http\Controllers\Admin\ContentTypeController;
+use App\Http\Controllers\Admin\AppUsageController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -51,6 +59,8 @@ Route::group(['prefix' => 'admin'], function () {
     // Authenticated users
     Route::group(['middleware'=>'verifyAdminUser'], function(){
         Route::post('/status',[AjaxstatusController::class,'index'])->name('status');
+
+        Route::post('/status-paid',[AjaxStatusController::class,'togglePaidStatus'])->name('status.paid');
         Route::post('/delete',[AjaxdeleteController::class,'index'])->name('delete');
 
         // Route::get('/profile',[ProfileController::class,'index'])->name('profile');
@@ -103,6 +113,19 @@ Route::group(['prefix' => 'admin'], function () {
         Route::post('/marketing-cat/insert',[MarketingAdminController::class,'marketing_cat_insert'])->name('marketing_cat_admin.insert');
         Route::get('/marketing-cat/edit/{any}',[MarketingAdminController::class,'marketing_cat_edit'])->name('marketing_cat_admin.edit');
         Route::post('/marketing-cat/update/{any}',[MarketingAdminController::class,'marketing_cat_update'])->name('marketing_cat_admin.update');
+
+        /********************MARKETING VIDEOS********************/
+        Route::get('/marketing-videos',[MarketingVideoAdminController::class,'index'])->name('marketing_videos_admin');
+        Route::get('/marketing-videos/add',[MarketingVideoAdminController::class,'add'])->name('marketing_videos_admin.add');
+        Route::post('/marketing-videos/insert',[MarketingVideoAdminController::class,'insert'])->name('marketing_videos_admin.insert');
+        Route::get('/marketing-videos/edit/{any}',[MarketingVideoAdminController::class,'edit'])->name('marketing_videos_admin.edit');
+        Route::post('/marketing-videos/update/{any}',[MarketingVideoAdminController::class,'update'])->name('marketing_videos_admin.update');
+
+        Route::get('/marketing-video-cat',[MarketingVideoAdminController::class,'category_list'])->name('marketing_video_cat_admin');
+        Route::get('/marketing-video-cat/add',[MarketingVideoAdminController::class,'category_add'])->name('marketing_video_cat_admin.add');
+        Route::post('/marketing-video-cat/insert',[MarketingVideoAdminController::class,'category_insert'])->name('marketing_video_cat_admin.insert');
+        Route::get('/marketing-video-cat/edit/{any}',[MarketingVideoAdminController::class,'category_edit'])->name('marketing_video_cat_admin.edit');
+        Route::post('/marketing-video-cat/update/{any}',[MarketingVideoAdminController::class,'category_update'])->name('marketing_video_cat_admin.update');
 
         /********************TOP SLIDERS********************/
         Route::get('/sliders',[SliderAdminController::class,'index'])->name('slider_admin');
@@ -170,6 +193,26 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('/servicing-tools-cat/edit/{any}',[ServicingToolAdminController::class,'servicing_admin_edit'])->name('servicing_cat_admin.edit');
         Route::post('/servicing-tools-cat/update/{any}',[ServicingToolAdminController::class,'servicing_admin_update'])->name('servicing_cat_admin.update');
 
+        /********************OTHER CALCULATORS********************/
+        Route::get('/other-calculators',[OtherCalculatorsController::class,'index'])->name('other_calculators_admin');
+        Route::get('/other-calculators/add',[OtherCalculatorsController::class,'add'])->name('other_calculators_admin.add');
+        Route::post('/other-calculators/insert',[OtherCalculatorsController::class,'insert'])->name('other_calculators_admin.insert');
+        Route::get('/other-calculators/edit/{any}',[OtherCalculatorsController::class,'edit'])->name('other_calculators_admin.edit');
+        Route::post('/other-calculators/update/{any}',[OtherCalculatorsController::class,'update'])->name('other_calculators_admin.update');
+
+        Route::get('/other-calculators-cat',[OtherCalculatorsController::class,'other_admin_list'])->name('other_calculators_cat_admin');
+        Route::get('/other-calculators-cat/add',[OtherCalculatorsController::class,'other_admin_add'])->name('other_calculators_cat_admin.add');
+        Route::post('/other-calculators-cat/insert',[OtherCalculatorsController::class,'other_admin_insert'])->name('other_calculators_cat_admin.insert');
+        Route::get('/other-calculators-cat/edit/{any}',[OtherCalculatorsController::class,'other_admin_edit'])->name('other_calculators_cat_admin.edit');
+        Route::post('/other-calculators-cat/update/{any}',[OtherCalculatorsController::class,'other_admin_update'])->name('other_calculators_cat_admin.update');
+
+        /********************CONTENT TYPES********************/
+        Route::get('/content-types',[ContentTypeController::class,'index'])->name('content_types_admin');
+        Route::get('/content-types/add',[ContentTypeController::class,'add'])->name('content_types_admin.add');
+        Route::post('/content-types/insert',[ContentTypeController::class,'insert'])->name('content_types_admin.insert');
+        Route::get('/content-types/edit/{any}',[ContentTypeController::class,'edit'])->name('content_types_admin.edit');
+        Route::post('/content-types/update/{any}',[ContentTypeController::class,'update'])->name('content_types_admin.update');
+
         /********************POPUPS********************/
         Route::get('/popups',[AdminPopupController::class,'index'])->name('admin.popups.index');
         Route::get('/popups/create',[AdminPopupController::class,'create'])->name('admin.popups.create');
@@ -186,6 +229,8 @@ Route::group(['prefix' => 'admin'], function () {
             Route::get('/{id}/edit', [\App\Http\Controllers\Admin\PlanController::class, 'edit'])->name('edit');
             Route::put('/{id}', [\App\Http\Controllers\Admin\PlanController::class, 'update'])->name('update');
             Route::delete('/{id}', [\App\Http\Controllers\Admin\PlanController::class, 'destroy'])->name('destroy');
+            Route::post('/toggle-status', [\App\Http\Controllers\Admin\PlanController::class, 'toggleStatus'])->name('toggle_status');
+            Route::post('/toggle-development', [\App\Http\Controllers\Admin\PlanController::class, 'toggleDevelopment'])->name('toggle_development');
         });
 
         Route::prefix('plan-variants')->name('admin.plan_variants.')->group(function () {
@@ -196,6 +241,20 @@ Route::group(['prefix' => 'admin'], function () {
             Route::put('/{id}', [\App\Http\Controllers\Admin\PlanVariantController::class, 'update'])->name('update');
             Route::delete('/{id}', [\App\Http\Controllers\Admin\PlanVariantController::class, 'destroy'])->name('destroy');
         });
+
+        Route::prefix('push-notifications')->name('admin.push_notifications.')->group(function () {
+            Route::get('/', [PushNotificationController::class, 'index'])->name('index');
+            Route::get('/create', [PushNotificationController::class, 'create'])->name('create');
+            Route::post('/', [PushNotificationController::class, 'store'])->name('store');
+            Route::get('/{id}', [PushNotificationController::class, 'show'])->name('show');
+            Route::delete('/{id}', [PushNotificationController::class, 'destroy'])->name('destroy');
+        });
+
+        /********************APP USAGE ANALYTICS********************/
+        Route::get('/app-usage', [AppUsageController::class, 'index'])->name('app_usage_admin');
+        Route::get('/app-usage/chart-data', [AppUsageController::class, 'chartData'])->name('app_usage_admin.chart_data');
+        Route::get('/app-usage/datatable', [AppUsageController::class, 'datatableData'])->name('app_usage_admin.datatable');
+        Route::get('/app-usage/export', [AppUsageController::class, 'exportCsv'])->name('app_usage_admin.export');
 
     });
 });

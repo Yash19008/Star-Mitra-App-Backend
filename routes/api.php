@@ -7,6 +7,8 @@ use App\Http\Controllers\API\Auth\RegisterController as RegisterController;
 use App\Http\Controllers\API\Auth\LogoutController as LogoutController;
 use App\Http\Controllers\API\DownloadController as DownloadController;
 use App\Http\Controllers\API\MarketingController as MarketingController;
+
+use App\Http\Controllers\API\MarketingVideoApiController as MarketingVideoApiController;
 use App\Http\Controllers\API\ProposalController as ProposalController;
 use App\Http\Controllers\API\ProfileController as ProfileController;
 use App\Http\Controllers\API\SalesToolsController as SalesToolsController;
@@ -14,6 +16,10 @@ use App\Http\Controllers\API\BugsReportController as BugsReportController;
 use App\Http\Controllers\API\HelpController as HelpController;
 use App\Http\Controllers\API\SliderController as SliderController;
 use App\Http\Controllers\API\ServicingToolController as ServicingToolController;
+use App\Http\Controllers\API\OtherCalculatorsController as OtherCalculatorsController;
+
+use App\Http\Controllers\API\ContentTypeApiController as ContentTypeApiController;
+use App\Http\Controllers\API\AppActivityController as AppActivityController;
 use App\Http\Controllers\API\SettingsController;
 /*
 |--------------------------------------------------------------------------
@@ -46,19 +52,22 @@ Route::group(['middleware' => 'apikey'], function () {
         Route::get('marketing-category-active', [MarketingController::class, 'activeMarketingCategory']);
         Route::get('marketing-categorywise/{any}', [MarketingController::class, 'categoryWiseMarketing']);
 
+        /* MARKETING VIDEO API */
+        Route::get('marketing-video-category', [MarketingVideoApiController::class, 'all']);
+        Route::get('marketing-video-category-active', [MarketingVideoApiController::class, 'activeCategories']);
+        Route::get('marketing-video-categorywise/{any}', [MarketingVideoApiController::class, 'categoryWiseVideos']);
+
         
          /* PROFILE API */
          Route::post('profile-update/{any}', [ProfileController::class, 'update']);
          Route::get('profile-show/{any}', [ProfileController::class, 'show']);
          Route::post('set-user-version', [ProfileController::class, 'setUserVersion']);
+         Route::post('update-fcm-token', [ProfileController::class, 'updateFcmToken']);
 
         /* PROPOSAL API */
         Route::get('proposals/{any}', [ProposalController::class, 'index']);
         Route::post('proposal-add', [ProposalController::class, 'store']);
-      //  Route::delete('proposal-delete/{any}', [ProposalController::class,'destroy']);
-
-         Route::post('proposal-add', [ProposalController::class, 'store']);
-         Route::delete('proposal-delete/{any}', [ProposalController::class,'destroy']);
+        Route::delete('proposal-delete/{any}', [ProposalController::class,'destroy']);
          Route::get('proposal-status-all', [ProposalController::class, 'fullListProposalStatus']);
          Route::post('change-proposal-status', [ProposalController::class, 'changeProposalstatus']);
 
@@ -95,9 +104,24 @@ Route::group(['middleware' => 'apikey'], function () {
         Route::get('servicing-tools-category-active', [ServicingToolController::class, 'activeServicingToolCategory']);
         Route::get('servicing-tools-categorywise/{any}', [ServicingToolController::class, 'categoryWiseServicingTool']);
 
+        /* OTHER CALCULATORS API */
+        Route::get('other-calculators-category', [OtherCalculatorsController::class, 'all']);
+        Route::get('other-calculators-category-active', [OtherCalculatorsController::class, 'activeOtherCalculatorCategory']);
+        Route::get('other-calculators-categorywise/{any}', [OtherCalculatorsController::class, 'categoryWiseOtherCalculator']);
+        Route::get('other-calculators-by-content-type/{slug}', [OtherCalculatorsController::class, 'byContentTypeSlug']);
+        Route::get('other-calculators', [OtherCalculatorsController::class, 'byContentTypeSlug']);
+
+        /* CONTENT TYPES API */
+        Route::get('content-types', [ContentTypeApiController::class, 'index']);
+        Route::get('content-types/{slug}', [ContentTypeApiController::class, 'show']);
+
         /* PLANS MASTER API */
         Route::get('plans', [\App\Http\Controllers\API\PlanController::class, 'getPlans']);
+        Route::get('plans/{id}', [\App\Http\Controllers\API\PlanController::class, 'getPlan']);
         Route::get('plan-variants/{plan_id}', [\App\Http\Controllers\API\PlanController::class, 'getPlanVariants']);
+
+        /* APP ACTIVITY LOGGING */
+        Route::post('log-activity', [AppActivityController::class, 'log']);
     });
 
     Route::get('get-settings', [SettingsController::class,'get_settings']);

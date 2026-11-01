@@ -12,8 +12,12 @@ use App\Models\Download;
 use App\Models\MarketingPoster;
 use App\Models\SalesTools;
 use App\Models\ServicingTool;
+use App\Models\OtherCalculator;
 use DataTables;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use App\Models\UserDevice;
+use App\Services\FirebaseService;
 
 class ProfileController extends Controller
 {
@@ -153,6 +157,7 @@ class ProfileController extends Controller
             $isServicingHasNew = ServicingTool::where('is_new', 'true')->where('is_new_expiry', '>', Carbon::now()->toDateTimeString())->exists();
             $isSalesHasNew = SalesTools::where('is_new', 'true')->where('is_new_expiry', '>', Carbon::now()->toDateTimeString())->exists();
             $isMarketingHasNew = MarketingPoster::where('is_new', 'true')->where('is_new_expiry', '>', Carbon::now()->toDateTimeString())->exists();
+            $isOtherCalculatorsHasNew = OtherCalculator::where('is_new', 'true')->where('is_new_expiry', '>', Carbon::now()->toDateTimeString())->exists();
 
             $array = array(
                 'id' => $profile->id,
@@ -181,6 +186,7 @@ class ProfileController extends Controller
                 'is_servicing_new' => $isServicingHasNew,
                 'is_sales_new' => $isSalesHasNew,
                 'is_marketing_new' => $isMarketingHasNew,
+                'is_other_calculators_new' => $isOtherCalculatorsHasNew,
                 'created_by' => $profile->created_by,
                 'created_at' => $profile->created_at
             );
@@ -201,6 +207,53 @@ class ProfileController extends Controller
             ));
         } catch (\Exception $e) {
             return $this->failure('Opps! Profile not found', null, 404);
+        }
+    }
+    public function updateFcmToken(Request $request)
+    {
+        $request->validate([
+            'firebase_id' => 'required|string',
+            'platform' => 'nullable|string|max:50',
+            'device_name' => 'nullable|string|max:150',
+        ]);
+
+        try {
+            $user = Auth::user();
+            $token = trim($request->firebase_id);
+
+            // Multi-device: Upsert device token for this user
+            UserDevice::updateOrCreate(
+                ['fcm_token' => $token],
+                [
+                    'user_id' => $user->id,
+                    'platform' => $request->input('platform', 'android'),
+                    'device_name' => $request->input('device_name'),
+                    'last_seen_at' => now(),
+                ]
+            );
+
+            // Backward compatibility: keep latest token on users record
+            User::where('id', $user->id)->update(['firebase_id' => $token]);
+
+            // Auto-subscribe token to 'all_users' FCM topic
+            try {
+                app(FirebaseService::class)->subscribeTokensToTopic([$token], 'all_users');
+            } catch (\Throwable $e) {
+                Log::warning('FCM topic auto-subscribe failed in updateFcmToken: ' . $e->getMessage());
+            }
+            
+            return response()->json([
+                'status' => 'success',
+                'message' => 'FCM Token updated successfully',
+                'code' => '1'
+            ], 200);
+        } catch (\Exception $e) {
+            Log::error('updateFcmToken error: ' . $e->getMessage());
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Failed to update FCM token',
+                'code' => '0'
+            ], 500);
         }
     }
 }
