@@ -70,9 +70,9 @@ class PushNotificationController extends Controller
             $data['status'] = 'pending';
             
             if ($data['frequency'] === 'weekly') {
-                $data['recurring_day'] = $request->recurring_day_weekly;
+                $data['recurring_day'] = (int) $request->recurring_day_weekly;
             } elseif ($data['frequency'] === 'monthly') {
-                $data['recurring_day'] = $request->recurring_day_monthly;
+                $data['recurring_day'] = (int) $request->recurring_day_monthly;
             }
 
             // Compute first run time
@@ -93,11 +93,12 @@ class PushNotificationController extends Controller
                     $firstRun = \Carbon\Carbon::parse("next {$dayName} {$time}");
                 }
             } elseif ($data['frequency'] === 'monthly') {
-                $firstRun->day(min($data['recurring_day'], $firstRun->daysInMonth));
+                $recurringDay = (int) $data['recurring_day'];
+                $firstRun->day(min($recurringDay, $firstRun->daysInMonth));
                 
                 if ($firstRun <= now()) {
                     $firstRun->addMonthNoOverflow();
-                    $firstRun->day(min($data['recurring_day'], $firstRun->daysInMonth));
+                    $firstRun->day(min($recurringDay, $firstRun->daysInMonth));
                 }
             }
 

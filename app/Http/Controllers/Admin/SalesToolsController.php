@@ -68,16 +68,13 @@ public function sales_admin_add()
 }
 public function insert(Request $request)
 {
-    $salesValues = [
+    $salesValues = array_merge([
         'sales_tools_category_id'=>$request->sales_tools_category_id,
         'link'=>$request->link ? $request->link : NULL,
         'remarks' => ($request->remark != '') ? $request->remark : NULL,
-        'is_new' => $request->is_new ?? 'false',
-        'is_new_expiry' => $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : NULL,
-        'is_new_days' => $request->is_new_expiry ?? NULL,
         'created_at'=>$this->currentDateTime,
         'created_by'=>Auth::guard('admin')->user()->id,
-    ];
+    ], $this->buildNewFlagPayload($request));
     $file = $request->file;
 
     if($file) {
@@ -205,9 +202,7 @@ public function update(Request $request,$id){
     );
     if($oldSales->is_new_days != $request->is_new_expiry)
     {
-        $update_array['is_new'] = $request->is_new ?? 'false';
-        $update_array['is_new_expiry'] = $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : NULL;
-        $update_array['is_new_days'] = $request->is_new_expiry;
+        $update_array = array_merge($update_array, $this->buildNewFlagPayload($request));
     }
 
     $file = $request->file;

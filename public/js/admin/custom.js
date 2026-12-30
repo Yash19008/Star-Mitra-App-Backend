@@ -338,12 +338,14 @@ $(document).ready(function() {
     });
     });
     // COMMON FREE/PAID STATUS TOGGLE
-    $(document).on('click', '.paid-switch', function() {
+    $(document).off('change', '.paid-switch').on('change', '.paid-switch', function() {
         var ele = $(this);
-        var id = $(this).closest('tr').attr('id').replace('data-', '');
+        var id = ele.data('id') || $(this).closest('tr').attr('id').replace('data-', '');
+        var tbl = ele.data('table') || $("#hdn").val();
         var form_data = new FormData();
         form_data.append('id', id);
-        form_data.append('tbl', $("#hdn").val());
+        form_data.append('tbl', tbl);
+        ele.prop('disabled', true);
         $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
         $.ajax({
             dataType: 'json',
@@ -352,8 +354,9 @@ $(document).ready(function() {
             processData: false,
             data: form_data,
             type: 'post',
-            url: siteUrl + '/status-paid',
+            url: ((typeof siteUrl !== 'undefined') ? siteUrl : (window.location.origin + '/admin')) + '/status-paid',
             success: function(obj) {
+                ele.prop('disabled', false);
                 if (obj.code == 1) {
                     var badge = $('#paid-badge-' + id);
                     if (obj.is_paid === 'paid') {
@@ -374,6 +377,7 @@ $(document).ready(function() {
                 }
             },
             error: function() {
+                ele.prop('disabled', false);
                 ele.prop('checked', !ele.prop('checked'));
                 if (typeof errormsg === 'function') {
                     errormsg('Something went wrong while updating access status', 5000);
@@ -418,6 +422,7 @@ $(document).ready(function() {
             },
             error: function() {
                 ele.prop('disabled', false);
+                ele.prop('disabled', false);
                 ele.prop('checked', !ele.prop('checked'));
                 if (typeof errormsg === 'function') {
                     errormsg('Failed to update plan status', 5000);
@@ -461,6 +466,7 @@ $(document).ready(function() {
                 }
             },
             error: function() {
+                ele.prop('disabled', false);
                 ele.prop('disabled', false);
                 ele.prop('checked', !ele.prop('checked'));
                 if (typeof errormsg === 'function') {

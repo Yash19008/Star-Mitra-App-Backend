@@ -102,19 +102,16 @@ class MarketingVideoAdminController extends Controller
             return redirect()->back()->withInput()->withErrors(['error' => 'Please provide at least a YouTube Link, Vimeo Link, or Poster Image.']);
         }
 
-        $values = [
+        $values = array_merge([
             'marketing_video_category_id' => $request->marketing_video_category_id ?: null,
             'youtube_link' => $request->youtube_link ?: null,
             'vimeo_link' => $request->vimeo_link ?: null,
             'video_type' => $this->detectVideoType($request->youtube_link, $request->vimeo_link),
             'remarks' => $request->remarks ?: null,
             'is_paid' => in_array($request->is_paid, ['free', 'paid']) ? $request->is_paid : 'free',
-            'is_new' => $request->is_new ?? 'false',
-            'is_new_expiry' => $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : null,
-            'is_new_days' => $request->is_new_expiry ?? null,
             'created_at' => $this->currentDateTime,
             'created_by' => Auth::guard('admin')->user()->id,
-        ];
+        ], $this->buildNewFlagPayload($request));
 
         if ($request->hasFile('file')) {
             $file = $request->file('file');
@@ -208,9 +205,7 @@ class MarketingVideoAdminController extends Controller
         ];
 
         if ($video->is_new_days != $request->is_new_expiry) {
-            $updateArray['is_new'] = $request->is_new ?? 'false';
-            $updateArray['is_new_expiry'] = $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : null;
-            $updateArray['is_new_days'] = $request->is_new_expiry;
+            $updateArray = array_merge($updateArray, $this->buildNewFlagPayload($request));
         }
 
         if ($request->hasFile('file')) {

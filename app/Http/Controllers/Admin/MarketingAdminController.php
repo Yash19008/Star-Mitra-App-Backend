@@ -74,17 +74,14 @@ class MarketingAdminController extends Controller
             return redirect()->back()->withInput()->withErrors(['error' => 'Please provide either a Poster Image or a Video Link.']);
         }
         //REMOVE PASSWORD AS SOON AS GET CODE FOR OTP SEND AND LOGIN RELATED
-        $Values = [
+        $Values = array_merge([
             'marketing_category_id' => ($request->marketing_category_id != '') ? $request->marketing_category_id : NULL,
             'remarks' => ($request->remarks != '') ? $request->remarks : NULL,
             'is_paid' => in_array($request->is_paid, ['free', 'paid']) ? $request->is_paid : 'free',
-            'is_new' => $request->is_new ?? 'false',
-            'is_new_expiry' => $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : NULL,
-            'is_new_days' => $request->is_new_expiry ?? NULL,
             'vimeo_link' => ($request->vimeo_link != '') ? $request->vimeo_link : NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
-        ];
+        ], $this->buildNewFlagPayload($request));
         $file = $request->file;
 
         if($file) {
@@ -221,9 +218,7 @@ class MarketingAdminController extends Controller
 
         if($oldMarketing->is_new_days != $request->is_new_expiry)
         {
-            $update_array['is_new'] = $request->is_new ?? 'false';
-            $update_array['is_new_expiry'] = $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : NULL;
-            $update_array['is_new_days'] = $request->is_new_expiry;
+            $update_array = array_merge($update_array, $this->buildNewFlagPayload($request));
         }
 
         $file = $request->file;

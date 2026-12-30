@@ -21,11 +21,6 @@ class OtherCalculator extends Model
         return $this->belongsTo(OtherCalculatorCategory::class, 'other_calculator_category_id');
     }
 
-    public function content_type()
-    {
-        return $this->belongsTo(ContentType::class, 'content_type_id');
-    }
-
     public function scopeActive($query)
     {
         return $query->where('is_active', 'yes');

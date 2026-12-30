@@ -8,6 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Carbon\Carbon;
 
 class User extends Authenticatable 
 {
@@ -31,6 +32,15 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    /**
+     * The accessors to append to the model's array form.
+     *
+     * @var array
+     */
+    protected $appends = [
+        'is_trial_active',
+    ];
   
     /**
      * The attributes that should be cast to native types.
@@ -41,7 +51,21 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'trial_activated_at' => 'datetime',
+            'trial_expires_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Determine if the user's trial is currently active.
+     */
+    public function getIsTrialActiveAttribute(): bool
+    {
+        if (empty($this->trial_expires_at)) {
+            return false;
+        }
+
+        return Carbon::now()->lt(Carbon::parse($this->trial_expires_at));
     }
 
     /**
@@ -52,4 +76,3 @@ class User extends Authenticatable
         return $this->hasMany(UserDevice::class, 'user_id');
     }
 }
-

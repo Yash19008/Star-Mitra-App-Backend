@@ -16,16 +16,15 @@ use Tymon\JWTAuth\Exceptions\JWTException;
 
 class LoginController extends Controller
 {
-         /**
+    /**
      * Create a new AuthController instance.
      *
      * @return void
      */
-
     public function __construct() {
         // $this->maxAttempts  = config('custom_config.maxAttempts');
         // $this->decayMinutes = config('custom_config.decayMinutes');
-       $this->middleware('auth:sanctum', ['except' => ['login', 'register']]);
+        $this->middleware('auth:sanctum', ['except' => ['login', 'register']]);
     }
     
     /**
@@ -54,34 +53,14 @@ class LoginController extends Controller
         return response()->json($response, $status);
     }
 
-    // public function login(LoginRequest $request){
-         
-    //     //CHECK LOGIN EMAIL AND PASSWORD WITH JWT AUTHENTICATION
-    //     $input = $request->only('mobile_number', 'otp');
-    //     $input['otp'] = '1234';
-    //     $input['password'] = 'admin123';
-    //     $user = User::where('mobile_number', $request->mobile)->first();
-    //     if(!$user || ($request->otp != $user->otp))
-    //     {
-    //         return $this->failure('Incorrect Mobile or OTP !', null, 500);
-    //     }
-    //     $token = explode('|', $user->createToken('auth_token')->plainTextToken, 2);
-    //     $user->refresh();
-    //     $user['token'] = $token[1];
-    //     return $this->success('Login Successully !!', $user, 200);
-
-    // }
     public function login(LoginRequest $request)
     {    
         $user = User::where('mobile_number', $request->mobile_number)->first();
-        // $otp = $this->generateOTP();
-        // $this->sendOTP($input['mobile'], $otp);
         if($user){
             $token = explode('|', $user->createToken('auth_token')->plainTextToken, 2);
-            $user->refresh();
-            $user['token'] = $token[1];
+            $tokenPlain = $token[1];
 
-            $updateData = ['session' => $user['token']];
+            $updateData = ['session' => $tokenPlain];
 
             if (!empty($request->firebase_id)) {
                 $fcmToken = trim($request->firebase_id);
@@ -107,6 +86,8 @@ class LoginController extends Controller
             }
 
             User::where('id', $user->id)->update($updateData);
+            $user->refresh();
+            $user['token'] = $tokenPlain;
         }
  
         return response()->json(['code' => '1','is_registered'=>$user ? 'true' : 'false','msg' => 'OTP sent successfully.','user'=> $user ? $user : '']);
@@ -142,13 +123,15 @@ class LoginController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Device session is valid.',
-            'data' => ['is_active' => true]
+            'data' => [
+                'is_active' => true,
+                'user' => $user,
+            ]
         ], 200);
     }
     
     public function generateNumericOTP($n)
     {
-
         $generator = "1357902468";
         $result = "";
         for ($i = 1; $i <= $n; $i++) {
@@ -156,9 +139,9 @@ class LoginController extends Controller
         }
         return $result;
     }
+
     public function getOTP(Request $request)
     {
-        
         try {
             $mobile = $request->get('mobile');
             $user = User::where('mobile', $mobile)->first();
@@ -198,6 +181,7 @@ class LoginController extends Controller
         }
         return response()->json(['message' => 'User successfully signed out']);
     }
+
     /**
      * Refresh a token.
      *
@@ -207,12 +191,7 @@ class LoginController extends Controller
     {
         return $this->createNewToken(auth()->refresh());
     }
-    /**
-     * Get the authenticated User.
-     *
-     * @return \Illuminate\Http\JsonResponse
-     */
-  
+
     /**
      * Get the token array structure.
      *

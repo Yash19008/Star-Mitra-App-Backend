@@ -16,7 +16,7 @@
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12 table-responsive">
         <div class="card card-primary">
-            <form class="form-horizontal" id="{{ $frn_id }}" novalidate action="{{ $action }}" method="post">
+            <form class="form-horizontal" id="{{ $frn_id }}" novalidate action="{{ $action }}" method="post" enctype="multipart/form-data">
                 {{ csrf_field() }}
                 <div class="card-body">
                     <div class="form-group row">
@@ -36,16 +36,16 @@
                     </div>
 
                     <div class="form-group row">
-                        <label for="content_type_id" class="col-sm-2 control-label">Content Type</label>
+                        <label for="icon" class="col-sm-2 control-label">Icon (PNG)</label>
                         <div class="col-sm-5">
-                            <select id="content_type_id" name="content_type_id" class="form-control">
-                                <option value="">-- Select Content Type (Optional) --</option>
-                                @foreach($content_types as $type)
-                                    <option value="{{ $type->id }}" {{ ($type->id == old('content_type_id', @$other_calculator->content_type_id)) ? "selected" : "" }}>
-                                        {{ $type->name }}
-                                    </option>
-                                @endforeach
-                            </select>
+                            <input type="file" name="icon" id="icon" class="form-control-file" accept="image/png">
+                            <small class="form-text text-muted">Recommended dimension: 512x512 pixels (PNG only).</small>
+                            @if(!empty(@$other_calculator->icon))
+                                <div class="mt-2 d-flex align-items-center">
+                                    <img src="{{ asset('storage/uploads/other_calculators/' . $other_calculator->icon) }}" alt="Icon Preview" style="width: 50px; height: 50px; object-fit: contain; border: 1px solid #ced4da; padding: 4px; border-radius: 4px; background: #fff;">
+                                    <span class="ml-2 text-muted small">{{ $other_calculator->icon }}</span>
+                                </div>
+                            @endif
                         </div>
                     </div>
 
@@ -53,6 +53,17 @@
                         <label for="link" class="col-sm-2 control-label">Link<i class="text-danger">*</i></label>
                         <div class="col-sm-5">
                             <input type="text" name="link" id="link" class="form-control" value="{{ old('link', @$other_calculator->link) }}" placeholder="https://example.com/calculator" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="is_paid" class="col-sm-2 control-label">Free / Paid <i class="text-danger">*</i></label>
+                        <div class="col-sm-5">
+                            <select name="is_paid" id="is_paid" class="form-control" required>
+                                <option value="free" {{ old('is_paid', @$other_calculator->is_paid ?? 'free') == 'free' ? 'selected' : '' }}>Free</option>
+                                <option value="paid" {{ old('is_paid', @$other_calculator->is_paid) == 'paid' ? 'selected' : '' }}>Paid</option>
+                            </select>
+                            <small class="form-text text-muted">Designates whether this calculator is freely accessible or paid content.</small>
                         </div>
                     </div>
 

@@ -55,8 +55,8 @@
                                 <thead>
                                     <tr>
                                         <th width="350">Plan Name</th>
-                                        <th width="200" class="text-center">In Development</th>
-                                        <th width="200" class="text-center">Status</th>
+                                        <th width="200" class="text-center">Upcoming</th>
+                                        <th width="200" class="text-center">Show / Hide</th>
                                         <th width="150" class="text-center">Action</th>
                                     </tr>
                                 </thead>
@@ -74,7 +74,7 @@
                                                         <input type="checkbox" class="custom-control-input plan-indev-switch" id="indev-switch-{{ $plan->id }}" data-id="{{ $plan->id }}" {{ $plan->in_development ? 'checked' : '' }} style="cursor:pointer;">
                                                         <label class="custom-control-label mr-1" for="indev-switch-{{ $plan->id }}" style="cursor:pointer;">
                                                             <span class="badge {{ $plan->in_development ? 'badge-primary' : 'badge-secondary' }}" id="indev-badge-{{ $plan->id }}" style="font-size: 11px;">
-                                                                {{ $plan->in_development ? 'In Dev' : 'Live' }}
+                                                                {{ $plan->in_development ? 'Upcoming' : 'Live' }}
                                                             </span>
                                                         </label>
                                                     </div>
@@ -182,7 +182,7 @@ $(document).ready(function() {
                 ele.prop('disabled', false);
                 if (res.code == 1) {
                     if (res.in_development) {
-                        badge.removeClass('badge-secondary').addClass('badge-primary').text('In Dev');
+                        badge.removeClass('badge-secondary').addClass('badge-primary').text('Upcoming');
                         ele.prop('checked', true);
                     } else {
                         badge.removeClass('badge-primary').addClass('badge-secondary').text('Live');
@@ -194,7 +194,7 @@ $(document).ready(function() {
                 } else {
                     ele.prop('checked', !ele.prop('checked'));
                     if (typeof errormsg === 'function') {
-                        errormsg(res.message || 'Failed to update plan development status', 5000);
+                        errormsg(res.message || 'Failed to update plan upcoming status', 5000);
                     }
                 }
             },
@@ -202,7 +202,7 @@ $(document).ready(function() {
                 ele.prop('disabled', false);
                 ele.prop('checked', !ele.prop('checked'));
                 if (typeof errormsg === 'function') {
-                    errormsg('Failed to update plan development status', 5000);
+                    errormsg('Failed to update plan upcoming status', 5000);
                 }
             }
         });

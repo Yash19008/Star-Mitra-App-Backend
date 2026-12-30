@@ -20,6 +20,7 @@ use App\Http\Controllers\API\OtherCalculatorsController as OtherCalculatorsContr
 
 use App\Http\Controllers\API\ContentTypeApiController as ContentTypeApiController;
 use App\Http\Controllers\API\AppActivityController as AppActivityController;
+use App\Http\Controllers\API\MediclaimCalculatorApiController;
 use App\Http\Controllers\API\SettingsController;
 /*
 |--------------------------------------------------------------------------
@@ -61,6 +62,9 @@ Route::group(['middleware' => 'apikey'], function () {
          /* PROFILE API */
          Route::post('profile-update/{any}', [ProfileController::class, 'update']);
          Route::get('profile-show/{any}', [ProfileController::class, 'show']);
+         Route::get('user', [ProfileController::class, 'me']);
+         Route::get('profile', [ProfileController::class, 'me']);
+         Route::post('activate-trial', [\App\Http\Controllers\API\TrialController::class, 'activate']);
          Route::post('set-user-version', [ProfileController::class, 'setUserVersion']);
          Route::post('update-fcm-token', [ProfileController::class, 'updateFcmToken']);
 
@@ -122,6 +126,15 @@ Route::group(['middleware' => 'apikey'], function () {
 
         /* APP ACTIVITY LOGGING */
         Route::post('log-activity', [AppActivityController::class, 'log']);
+
+        /* MEDICLAIM CALCULATOR CONFIGURATION API */
+        Route::prefix('mediclaim-calculators')->group(function () {
+            Route::get('categories', [MediclaimCalculatorApiController::class, 'getCategories']);
+            Route::get('categories/{id}', [MediclaimCalculatorApiController::class, 'getCategory']);
+            Route::get('categories/{id}/products', [MediclaimCalculatorApiController::class, 'getCategoryProducts']);
+            Route::get('products', [MediclaimCalculatorApiController::class, 'getProducts']);
+            Route::get('products/{identifier}', [MediclaimCalculatorApiController::class, 'getProduct']);
+        });
     });
 
     Route::get('get-settings', [SettingsController::class,'get_settings']);

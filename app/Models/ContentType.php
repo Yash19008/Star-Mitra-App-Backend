@@ -16,11 +16,6 @@ class ContentType extends Model
         'id'
     ];
 
-    public function other_calculators()
-    {
-        return $this->hasMany(OtherCalculator::class, 'content_type_id');
-    }
-
     public function scopeActive($query)
     {
         return $query->where('is_active', 'yes');

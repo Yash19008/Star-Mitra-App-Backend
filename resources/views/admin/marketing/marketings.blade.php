@@ -71,9 +71,9 @@
                                             <td class="img-td">{{@$row->remarks ? @$row->remarks : '-'}}</td>
                                             <td>{{ @$row->is_new == "true" ? "Yes" : "No" }}</td>
                                             <td class="text-center stusBtn-td">
-                                                <div class="custom-switch custom-control-inline mb-1 mb-xl-0" style="display:flex; justify-content:center; align-items:center;">
-                                                    <input type="checkbox" class="custom-control-input paid-switch" id="paid-switch-{{$row->id}}" {{$row->is_paid == 'paid' ? 'checked' : ''}}>
-                                                    <label class="custom-control-label mr-1" for="paid-switch-{{$row->id}}">
+                                                <div class="custom-control custom-switch custom-control-inline mb-1 mb-xl-0" style="display:inline-flex; justify-content:center; align-items:center;">
+                                                    <input type="checkbox" class="custom-control-input paid-switch" id="paid-switch-{{$row->id}}" data-id="{{$row->id}}" data-table="{{$tbl}}" {{$row->is_paid == 'paid' ? 'checked' : ''}} style="cursor:pointer;">
+                                                    <label class="custom-control-label mr-1" for="paid-switch-{{$row->id}}" style="cursor:pointer;">
                                                         <span class="badge {{ $row->is_paid == 'paid' ? 'badge-warning' : 'badge-success' }} paid-badge" id="paid-badge-{{$row->id}}" style="font-size: 11px;">
                                                             {{ ucfirst($row->is_paid ?? 'free') }}
                                                         </span>
@@ -106,4 +106,54 @@
         <!-- /.box -->
     </div>
     <input type="hidden" id="hdn" value="{{$tbl}}">
+@stop
+
+@section('extra_js')
+<script>
+$(document).ready(function() {
+    $(document).off('change', '.paid-switch').on('change', '.paid-switch', function() {
+        var ele = $(this);
+        var id = ele.data('id') || ele.closest('tr').attr('id').replace('data-', '');
+        var tbl = ele.data('table') || $('#hdn').val();
+        var badge = $('#paid-badge-' + id);
+        var postUrl = (typeof siteUrl !== 'undefined' ? siteUrl : '{{ url("/admin") }}') + '/status-paid';
+
+        ele.prop('disabled', true);
+        $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') } });
+        $.ajax({
+            url: postUrl,
+            type: 'POST',
+            data: { id: id, tbl: tbl },
+            dataType: 'json',
+            success: function(res) {
+                ele.prop('disabled', false);
+                if (res.code == 1) {
+                    if (res.is_paid === 'paid') {
+                        badge.removeClass('badge-success').addClass('badge-warning').text('Paid');
+                        ele.prop('checked', true);
+                    } else {
+                        badge.removeClass('badge-warning').addClass('badge-success').text('Free');
+                        ele.prop('checked', false);
+                    }
+                    if (typeof toastr !== 'undefined') {
+                        toastr.success(res.message || 'Access status updated successfully');
+                    }
+                } else {
+                    ele.prop('checked', !ele.prop('checked'));
+                    if (typeof errormsg === 'function') {
+                        errormsg(res.message || 'Failed to update access status', 5000);
+                    }
+                }
+            },
+            error: function() {
+                ele.prop('disabled', false);
+                ele.prop('checked', !ele.prop('checked'));
+                if (typeof errormsg === 'function') {
+                    errormsg('Failed to update access status', 5000);
+                }
+            }
+        });
+    });
+});
+</script>
 @stop

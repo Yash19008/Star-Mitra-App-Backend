@@ -2,7 +2,7 @@
 
 return [
     'Project' => env('APP_NAME'),
-    'css_js_version' => '1.0.2',
+    'css_js_version' => '1.0.3',
 
     'maxAttempts' => 3,
     'decayMinutes' => 2,

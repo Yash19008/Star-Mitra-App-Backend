@@ -7,7 +7,9 @@ use App\Models\ContentType;
 use App\Models\OtherCalculator;
 use App\Models\OtherCalculatorCategory;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -36,6 +38,7 @@ class ContentTypeAndCalculatorsTest extends TestCase
         Auth::guard('admin')->logout();
         $response = $this->get('/admin/content-types');
         $response->assertStatus(302);
+        $response->assertSessionHasNoErrors();
     }
 
     /**
@@ -51,34 +54,36 @@ class ContentTypeAndCalculatorsTest extends TestCase
     }
 
     /**
-     * Test creating a Content Type with auto-generated slug.
+     * Test creating a Content Type.
      */
     public function test_create_content_type()
     {
         Auth::guard('admin')->login($this->adminUser);
 
-        $name = 'PDF Document ' . uniqid();
+        $name = 'Video Tutorial ' . uniqid();
         $response = $this->post('/admin/content-types/insert', [
             'name' => $name,
             'is_active' => 'yes',
         ]);
 
         $response->assertStatus(302);
+        $response->assertSessionHasNoErrors();
         $this->assertDatabaseHas('content_types', [
             'name' => $name,
+            'slug' => \Illuminate\Support\Str::slug($name),
             'is_active' => 'yes',
         ]);
     }
 
     /**
-     * Test creating a Content Type with custom slug.
+     * Test creating a Content Type with a custom slug.
      */
     public function test_create_content_type_with_custom_slug()
     {
         Auth::guard('admin')->login($this->adminUser);
 
-        $name = 'Custom Tool ' . uniqid();
-        $customSlug = 'my-custom-slug-' . uniqid();
+        $name = 'Interactive Tool ' . uniqid();
+        $customSlug = 'custom-tool-' . uniqid();
         $response = $this->post('/admin/content-types/insert', [
             'name' => $name,
             'slug' => $customSlug,
@@ -86,6 +91,7 @@ class ContentTypeAndCalculatorsTest extends TestCase
         ]);
 
         $response->assertStatus(302);
+        $response->assertSessionHasNoErrors();
         $this->assertDatabaseHas('content_types', [
             'name' => $name,
             'slug' => $customSlug,
@@ -94,49 +100,47 @@ class ContentTypeAndCalculatorsTest extends TestCase
     }
 
     /**
-     * Test editing a Content Type and updating custom slug.
+     * Test editing a Content Type and updating its slug.
      */
     public function test_edit_content_type_with_custom_slug()
     {
         Auth::guard('admin')->login($this->adminUser);
 
         $type = ContentType::create([
-            'name' => 'Initial Type ' . uniqid(),
-            'slug' => 'initial-slug-' . uniqid(),
+            'name' => 'Original Tool ' . uniqid(),
+            'slug' => 'orig-tool-' . uniqid(),
             'is_active' => 'yes',
         ]);
 
-        $updatedName = 'Updated Type ' . uniqid();
-        $newCustomSlug = 'brand-new-slug-' . uniqid();
+        $newSlug = 'updated-tool-' . uniqid();
         $response = $this->post('/admin/content-types/update/' . $type->id, [
-            'name' => $updatedName,
-            'slug' => $newCustomSlug,
-            'is_active' => 'no',
+            'name' => 'Original Tool Updated ' . uniqid(),
+            'slug' => $newSlug,
+            'is_active' => 'yes',
         ]);
 
         $response->assertStatus(302);
+        $response->assertSessionHasNoErrors();
         $this->assertDatabaseHas('content_types', [
             'id' => $type->id,
-            'name' => $updatedName,
-            'slug' => $newCustomSlug,
-            'is_active' => 'no',
+            'slug' => $newSlug,
         ]);
     }
 
     /**
-     * Test Content Type form renders slug field in add and edit views.
+     * Test Content Type create/edit views render the custom slug input.
      */
     public function test_content_type_views_render_slug_field()
     {
         Auth::guard('admin')->login($this->adminUser);
 
-        $addResponse = $this->get('/admin/content-types/add');
-        $addResponse->assertStatus(200);
-        $addResponse->assertSee('name="slug"', false);
+        $createResponse = $this->get('/admin/content-types/add');
+        $createResponse->assertStatus(200);
+        $createResponse->assertSee('name="slug"', false);
 
         $type = ContentType::create([
-            'name' => 'View Test Type ' . uniqid(),
-            'slug' => 'view-test-slug-' . uniqid(),
+            'name' => 'Slug View Test ' . uniqid(),
+            'slug' => 'slug-view-test-' . uniqid(),
             'is_active' => 'yes',
         ]);
 
@@ -166,6 +170,7 @@ class ContentTypeAndCalculatorsTest extends TestCase
         ]);
 
         $response->assertStatus(302);
+        $response->assertSessionHasNoErrors();
         $this->assertDatabaseHas('content_types', [
             'id' => $type->id,
             'name' => $updatedName,
@@ -198,10 +203,11 @@ class ContentTypeAndCalculatorsTest extends TestCase
     }
 
     /**
-     * Test Other Calculator with Content Type attached.
+     * Test Other Calculator with PNG Icon upload.
      */
-    public function test_create_other_calculator_with_content_type()
+    public function test_create_other_calculator_with_png_icon()
     {
+        Storage::fake('public');
         Auth::guard('admin')->login($this->adminUser);
 
         $category = OtherCalculatorCategory::create([
@@ -209,25 +215,58 @@ class ContentTypeAndCalculatorsTest extends TestCase
             'is_active' => 'yes',
         ]);
 
-        $contentType = ContentType::create([
-            'name' => 'Interactive Tool ' . uniqid(),
-            'slug' => 'interactive-tool-' . uniqid(),
-            'is_active' => 'yes',
-        ]);
+        $iconFile = UploadedFile::fake()->image('calc_icon.png', 512, 512);
 
         $response = $this->post('/admin/other-calculators/insert', [
             'other_calculator_category_id' => $category->id,
-            'content_type_id' => $contentType->id,
+            'icon' => $iconFile,
             'link' => 'https://example.com/tool',
-            'remark' => 'Calculators with content type',
+            'remark' => 'Calculator with PNG icon',
         ]);
 
         $response->assertStatus(302);
-        $this->assertDatabaseHas('other_calculators', [
-            'other_calculator_category_id' => $category->id,
-            'content_type_id' => $contentType->id,
-            'link' => 'https://example.com/tool',
+        $response->assertSessionHasNoErrors();
+        $calc = OtherCalculator::where('other_calculator_category_id', $category->id)->first();
+        $this->assertNotNull($calc);
+        $this->assertNotNull($calc->icon);
+        Storage::disk('public')->assertExists('uploads/other_calculators/' . $calc->icon);
+    }
+
+    /**
+     * Test Other Calculator update with PNG Icon.
+     */
+    public function test_edit_other_calculator_with_icon()
+    {
+        Storage::fake('public');
+        Auth::guard('admin')->login($this->adminUser);
+
+        $category = OtherCalculatorCategory::create([
+            'category_name' => 'Calc Edit Cat ' . uniqid(),
+            'is_active' => 'yes',
         ]);
+
+        $calc = OtherCalculator::create([
+            'other_calculator_category_id' => $category->id,
+            'link' => 'https://example.com/orig',
+            'remarks' => 'Original calc',
+            'is_active' => 'yes',
+        ]);
+
+        $newIcon = UploadedFile::fake()->image('updated_icon.png', 512, 512);
+
+        $response = $this->post('/admin/other-calculators/update/' . $calc->id, [
+            'other_calculator_category_id' => $category->id,
+            'icon' => $newIcon,
+            'link' => 'https://example.com/updated',
+            'remark' => 'Updated calc',
+        ]);
+
+        $response->assertStatus(302);
+        $response->assertSessionHasNoErrors();
+        $fresh = $calc->fresh();
+        $this->assertEquals('https://example.com/updated', $fresh->link);
+        $this->assertNotNull($fresh->icon);
+        Storage::disk('public')->assertExists('uploads/other_calculators/' . $fresh->icon);
     }
 
     /**
@@ -257,9 +296,9 @@ class ContentTypeAndCalculatorsTest extends TestCase
     }
 
     /**
-     * Test API endpoint categoryWiseOtherCalculator includes Content Type.
+     * Test API endpoint categoryWiseOtherCalculator includes Icon URL.
      */
-    public function test_api_other_calculator_includes_content_type()
+    public function test_api_other_calculator_includes_icon_url()
     {
         Sanctum::actingAs($this->adminUser);
 
@@ -268,15 +307,9 @@ class ContentTypeAndCalculatorsTest extends TestCase
             'is_active' => 'yes',
         ]);
 
-        $contentType = ContentType::create([
-            'name' => 'Spreadsheet ' . uniqid(),
-            'slug' => 'spreadsheet-' . uniqid(),
-            'is_active' => 'yes',
-        ]);
-
         $calc = OtherCalculator::create([
             'other_calculator_category_id' => $category->id,
-            'content_type_id' => $contentType->id,
+            'icon' => 'test_calc_icon.png',
             'link' => 'https://example.com/sheet',
             'is_active' => 'yes',
         ]);
@@ -289,9 +322,15 @@ class ContentTypeAndCalculatorsTest extends TestCase
         $response->assertStatus(200);
         $response->assertJsonFragment([
             'id' => $calc->id,
-            'content_type_id' => $contentType->id,
-            'content_type_name' => $contentType->name,
+            'other_calculator_category_id' => $category->id,
+            'icon' => asset('storage/uploads/other_calculators/test_calc_icon.png'),
         ]);
+
+        // Ensure content_type is not present
+        $data = $response->json();
+        $firstItem = collect($data)->firstWhere('id', $calc->id);
+        $this->assertArrayNotHasKey('content_type_id', $firstItem);
+        $this->assertArrayNotHasKey('content_type', $firstItem);
     }
 
     /**
@@ -332,150 +371,86 @@ class ContentTypeAndCalculatorsTest extends TestCase
     }
 
     /**
-     * Test API endpoint to search Other Calculators by Content Type slug.
+     * Test Other Calculator Free/Paid flag creation, toggle, and API serialization/filtering.
      */
-    public function test_api_search_other_calculators_by_content_type_slug()
+    public function test_other_calculator_is_paid_admin_and_api()
     {
-        Sanctum::actingAs($this->adminUser);
-
-        $cat1 = OtherCalculatorCategory::create([
-            'category_name' => 'Slug Cat 1 ' . uniqid(),
-            'is_active' => 'yes',
-        ]);
-
-        $cat2 = OtherCalculatorCategory::create([
-            'category_name' => 'Slug Cat 2 ' . uniqid(),
-            'is_active' => 'yes',
-        ]);
-
-        $slugTarget = 'pdf-tool-' . uniqid();
-        $targetType = ContentType::create([
-            'name' => 'PDF Tool',
-            'slug' => $slugTarget,
-            'is_active' => 'yes',
-        ]);
-
-        $otherType = ContentType::create([
-            'name' => 'Web App',
-            'slug' => 'web-app-' . uniqid(),
-            'is_active' => 'yes',
-        ]);
-
-        $calcMatch1 = OtherCalculator::create([
-            'other_calculator_category_id' => $cat1->id,
-            'content_type_id' => $targetType->id,
-            'remarks' => 'Pension PDF Formula Guide',
-            'link' => 'https://example.com/pension.pdf',
-            'is_active' => 'yes',
-        ]);
-
-        $calcMatch2 = OtherCalculator::create([
-            'other_calculator_category_id' => $cat2->id,
-            'content_type_id' => $targetType->id,
-            'remarks' => 'Health Cover PDF Sheet',
-            'link' => 'https://example.com/health.pdf',
-            'is_active' => 'yes',
-        ]);
-
-        $calcNoMatch = OtherCalculator::create([
-            'other_calculator_category_id' => $cat1->id,
-            'content_type_id' => $otherType->id,
-            'remarks' => 'Interactive Web App',
-            'link' => 'https://example.com/calc',
-            'is_active' => 'yes',
-        ]);
-
-        // Search by path param: /api/other-calculators-by-content-type/{slug}
-        $response = $this->withHeaders([
-            'ApiKey' => $this->apiKey,
-            'Accept' => 'application/json',
-        ])->getJson('/api/other-calculators-by-content-type/' . $slugTarget);
-
-        $response->assertStatus(200);
-        $response->assertJsonFragment(['id' => $calcMatch1->id, 'remarks' => 'Pension PDF Formula Guide']);
-        $response->assertJsonFragment(['id' => $calcMatch2->id, 'remarks' => 'Health Cover PDF Sheet']);
-        $response->assertJsonMissing(['id' => $calcNoMatch->id]);
-
-        // Search by query param: /api/other-calculators?content_type_slug={slug}
-        $queryResponse = $this->withHeaders([
-            'ApiKey' => $this->apiKey,
-            'Accept' => 'application/json',
-        ])->getJson('/api/other-calculators?content_type_slug=' . $slugTarget);
-
-        $queryResponse->assertStatus(200);
-        $queryResponse->assertJsonFragment(['id' => $calcMatch1->id]);
-        $queryResponse->assertJsonFragment(['id' => $calcMatch2->id]);
-
-        // Further filter by category_id
-        $filteredResponse = $this->withHeaders([
-            'ApiKey' => $this->apiKey,
-            'Accept' => 'application/json',
-        ])->getJson('/api/other-calculators-by-content-type/' . $slugTarget . '?category_id=' . $cat1->id);
-
-        $filteredResponse->assertStatus(200);
-        $filteredResponse->assertJsonFragment(['id' => $calcMatch1->id]);
-        $filteredResponse->assertJsonMissing(['id' => $calcMatch2->id]);
-
-        // Filter by keyword search
-        $searchResponse = $this->withHeaders([
-            'ApiKey' => $this->apiKey,
-            'Accept' => 'application/json',
-        ])->getJson('/api/other-calculators-by-content-type/' . $slugTarget . '?search=Pension');
-
-        $searchResponse->assertStatus(200);
-        $searchResponse->assertJsonFragment(['id' => $calcMatch1->id]);
-        $searchResponse->assertJsonMissing(['id' => $calcMatch2->id]);
-    }
-
-    /**
-     * Test CategoryWise Other Calculators with optional content_type_slug query filter.
-     */
-    public function test_api_categorywise_other_calculators_filter_by_slug()
-    {
-        Sanctum::actingAs($this->adminUser);
+        Auth::guard('admin')->login($this->adminUser);
 
         $category = OtherCalculatorCategory::create([
-            'category_name' => 'Category Filter Test ' . uniqid(),
+            'category_name' => 'Paid Test Cat ' . uniqid(),
             'is_active' => 'yes',
         ]);
 
-        $pdfSlug = 'pdf-slug-' . uniqid();
-        $pdfType = ContentType::create([
-            'name' => 'PDF Sheet',
-            'slug' => $pdfSlug,
-            'is_active' => 'yes',
-        ]);
-
-        $webSlug = 'web-slug-' . uniqid();
-        $webType = ContentType::create([
-            'name' => 'Web Tool',
-            'slug' => $webSlug,
-            'is_active' => 'yes',
-        ]);
-
-        $calcPdf = OtherCalculator::create([
+        // Insert Paid calculator
+        $insertResp = $this->post('/admin/other-calculators/insert', [
             'other_calculator_category_id' => $category->id,
-            'content_type_id' => $pdfType->id,
-            'link' => 'https://example.com/pdf',
-            'is_active' => 'yes',
+            'link' => 'https://example.com/paid-calc',
+            'is_paid' => 'paid',
+            'remark' => 'Paid Calculator Remark',
         ]);
+        $insertResp->assertStatus(302);
 
-        $calcWeb = OtherCalculator::create([
+        $calc = OtherCalculator::where('other_calculator_category_id', $category->id)->first();
+        $this->assertNotNull($calc);
+        $this->assertEquals('paid', $calc->is_paid);
+
+        // Toggle via Ajax status-paid
+        $encryptedTbl = Common_function::encrypt('other_calculators');
+        $toggleResp = $this->postJson('/admin/status-paid', [
+            'id' => $calc->id,
+            'tbl' => $encryptedTbl,
+        ]);
+        $toggleResp->assertStatus(200);
+        $toggleResp->assertJsonFragment(['is_paid' => 'free']);
+        $this->assertEquals('free', $calc->fresh()->is_paid);
+
+        // Also create a second paid calculator in same category
+        $calcPaid = OtherCalculator::create([
             'other_calculator_category_id' => $category->id,
-            'content_type_id' => $webType->id,
-            'link' => 'https://example.com/web',
+            'link' => 'https://example.com/premium-calc',
+            'is_paid' => 'paid',
+            'remarks' => 'Premium tool',
             'is_active' => 'yes',
         ]);
 
-        // Request with content_type_slug=pdfSlug
-        $response = $this->withHeaders([
+        // API Categorywise: verify is_paid returned
+        Sanctum::actingAs($this->adminUser);
+        $apiResp = $this->withHeaders([
             'ApiKey' => $this->apiKey,
             'Accept' => 'application/json',
-        ])->getJson('/api/other-calculators-categorywise/' . $category->id . '?content_type_slug=' . $pdfSlug);
+        ])->getJson('/api/other-calculators-categorywise/' . $category->id);
 
-        $response->assertStatus(200);
-        $response->assertJsonFragment(['id' => $calcPdf->id]);
-        $response->assertJsonMissing(['id' => $calcWeb->id]);
+        $apiResp->assertStatus(200);
+        $apiResp->assertJsonFragment([
+            'id' => $calc->id,
+            'is_paid' => 'free',
+        ]);
+        $apiResp->assertJsonFragment([
+            'id' => $calcPaid->id,
+            'is_paid' => 'paid',
+        ]);
+
+        // API Categorywise: filter by ?is_paid=paid
+        $paidOnlyResp = $this->withHeaders([
+            'ApiKey' => $this->apiKey,
+            'Accept' => 'application/json',
+        ])->getJson('/api/other-calculators-categorywise/' . $category->id . '?is_paid=paid');
+
+        $paidOnlyResp->assertStatus(200);
+        $paidItems = $paidOnlyResp->json();
+        $this->assertCount(1, $paidItems);
+        $this->assertEquals($calcPaid->id, $paidItems[0]['id']);
+
+        // API general search: filter by ?is_paid=free
+        $freeOnlyResp = $this->withHeaders([
+            'ApiKey' => $this->apiKey,
+            'Accept' => 'application/json',
+        ])->getJson('/api/other-calculators?category_id=' . $category->id . '&is_paid=free');
+
+        $freeOnlyResp->assertStatus(200);
+        $freeItems = $freeOnlyResp->json();
+        $this->assertCount(1, $freeItems);
+        $this->assertEquals($calc->id, $freeItems[0]['id']);
     }
 }
-

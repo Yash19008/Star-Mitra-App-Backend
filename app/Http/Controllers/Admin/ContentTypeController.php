@@ -10,6 +10,7 @@ use App\Helpers\Common_function;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class ContentTypeController extends Controller
 {
@@ -61,8 +62,8 @@ class ContentTypeController extends Controller
     public function insert(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:100|unique:content_types,name,NULL,id,deleted_at,NULL',
-            'slug' => 'nullable|string|max:100|unique:content_types,slug,NULL,id,deleted_at,NULL',
+            'name' => ['required', 'string', 'max:100', Rule::unique('content_types')->whereNull('deleted_at')],
+            'slug' => ['nullable', 'string', 'max:100', Rule::unique('content_types')->whereNull('deleted_at')],
             'is_active' => 'nullable|in:yes,no',
         ]);
 
@@ -129,8 +130,8 @@ class ContentTypeController extends Controller
         }
 
         $request->validate([
-            'name' => 'required|string|max:100|unique:content_types,name,' . $id . ',id,deleted_at,NULL',
-            'slug' => 'nullable|string|max:100|unique:content_types,slug,' . $id . ',id,deleted_at,NULL',
+            'name' => ['required', 'string', 'max:100', Rule::unique('content_types')->ignore($id)->whereNull('deleted_at')],
+            'slug' => ['nullable', 'string', 'max:100', Rule::unique('content_types')->ignore($id)->whereNull('deleted_at')],
             'is_active' => 'nullable|in:yes,no',
         ]);
 

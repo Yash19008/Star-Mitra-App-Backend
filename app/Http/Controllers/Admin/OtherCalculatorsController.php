@@ -6,8 +6,6 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\OtherCalculator;
 use App\Models\OtherCalculatorCategory;
-
-use App\Models\ContentType;
 use App\Models\AuditLog;
 use App\Helpers\Common_function;
 use Carbon\Carbon;
@@ -33,7 +31,7 @@ class OtherCalculatorsController extends Controller
             'search' => $request->input('search'),
         ];
 
-        $query = OtherCalculator::with(['other_category', 'content_type']);
+        $query = OtherCalculator::with('other_category');
 
         if (!empty($data['search'])) {
             $query->whereHas('other_category', function ($q) use ($data) {
@@ -78,12 +76,6 @@ class OtherCalculatorsController extends Controller
             'action' => url('admin/other-calculators/insert'),
             'frn_id' => 'frm_other_calculators',
             'other_calculator_category' => OtherCalculatorCategory::where('is_active', 'yes')->get(),
-
-            'content_types' => ContentType::where('is_active', 'yes')->orderBy('name', 'ASC')->get(),
-
-            'content_types' => ContentType::where('is_active', 'yes')->orderBy('name', 'ASC')->get(),
-
-            'content_types' => ContentType::where('is_active', 'yes')->orderBy('name', 'ASC')->get(),
         ];
 
         return view('admin.other_calculators.other_calculators_edit', $data);
@@ -106,29 +98,35 @@ class OtherCalculatorsController extends Controller
     {
         $request->validate([
             'other_calculator_category_id' => 'required',
-            'content_type_id' => 'nullable|exists:content_types,id',
+            'icon' => 'nullable|image|mimes:png|max:2048',
             'link' => 'required|string|max:500',
+            'is_paid' => 'nullable|in:free,paid',
         ]);
 
-        $calcValues = [
+        $calcValues = array_merge([
             'other_calculator_category_id' => $request->other_calculator_category_id,
-
-            'content_type_id' => $request->content_type_id ?: null,
             'link' => $request->link,
+            'is_paid' => $request->is_paid ?? 'free',
             'remarks' => !empty($request->remark) ? $request->remark : null,
-            'is_new' => $request->is_new ?? 'false',
-            'is_new_expiry' => $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : null,
-            'is_new_days' => $request->is_new_expiry ?? null,
             'created_at' => $this->currentDateTime,
             'created_by' => Auth::guard('admin')->user()->id,
-        ];
+        ], $this->buildNewFlagPayload($request));
+
+        if ($request->hasFile('icon')) {
+            $iconFile = $request->file('icon');
+            $iconFileName = time() . '_icon_' . trim($iconFile->getClientOriginalName());
+            $iconFile->storeAs('uploads/other_calculators', $iconFileName, 'public');
+            $calcValues['icon'] = $iconFileName;
+        }
 
         OtherCalculator::create($calcValues);
 
         $newData = [
             'other_calculator_category_id' => $request->other_calculator_category_id,
-            'remark' => !empty($request->remark) ? $request->remark : null,
+            'icon' => $calcValues['icon'] ?? null,
             'link' => $request->link,
+            'is_paid' => $calcValues['is_paid'],
+            'remark' => !empty($request->remark) ? $request->remark : null,
             'created_at' => $this->currentDateTime,
             'created_by' => Auth::guard('admin')->user()->id,
         ];
@@ -212,12 +210,6 @@ class OtherCalculatorsController extends Controller
             'frn_id' => 'frm_other_calculators_edit',
             'other_calculator' => OtherCalculator::where('id', $id)->first(),
             'other_calculator_category' => OtherCalculatorCategory::where('is_active', 'yes')->get(),
-
-            'content_types' => ContentType::where('is_active', 'yes')->orderBy('name', 'ASC')->get(),
-
-            'content_types' => ContentType::where('is_active', 'yes')->orderBy('name', 'ASC')->get(),
-
-            'content_types' => ContentType::where('is_active', 'yes')->orderBy('name', 'ASC')->get(),
         ];
 
         if (!empty($data['other_calculator'])) {
@@ -231,8 +223,9 @@ class OtherCalculatorsController extends Controller
     {
         $request->validate([
             'other_calculator_category_id' => 'required',
-            'content_type_id' => 'nullable|exists:content_types,id',
+            'icon' => 'nullable|image|mimes:png|max:2048',
             'link' => 'required|string|max:500',
+            'is_paid' => 'nullable|in:free,paid',
         ]);
 
         $oldCalc = OtherCalculator::where('id', $id)->first();
@@ -242,7 +235,9 @@ class OtherCalculatorsController extends Controller
 
         $oldData = [
             'other_calculator_category_id' => $oldCalc->other_calculator_category_id,
+            'icon' => $oldCalc->icon,
             'link' => $oldCalc->link,
+            'is_paid' => $oldCalc->is_paid,
             'remarks' => $oldCalc->remarks,
             'created_by' => $oldCalc->created_by,
             'created_at' => $oldCalc->created_at,
@@ -250,22 +245,30 @@ class OtherCalculatorsController extends Controller
 
         $update_array = [
             'other_calculator_category_id' => $request->other_calculator_category_id,
+            'is_paid' => $request->is_paid ?? $oldCalc->is_paid ?? 'free',
             'remarks' => !empty($request->remark) ? $request->remark : null,
             'link' => $request->link,
             'updated_by' => Auth::guard('admin')->user()->id,
             'updated_at' => $this->currentDateTime,
         ];
 
+        if ($request->hasFile('icon')) {
+            $iconFile = $request->file('icon');
+            $iconFileName = time() . '_icon_' . trim($iconFile->getClientOriginalName());
+            $iconFile->storeAs('uploads/other_calculators', $iconFileName, 'public');
+            $update_array['icon'] = $iconFileName;
+        }
+
         if ($oldCalc->is_new_days != $request->is_new_expiry) {
-            $update_array['is_new'] = $request->is_new ?? 'false';
-            $update_array['is_new_expiry'] = $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : null;
-            $update_array['is_new_days'] = $request->is_new_expiry;
+            $update_array = array_merge($update_array, $this->buildNewFlagPayload($request));
         }
 
         OtherCalculator::where('id', $id)->update($update_array);
 
         $newData = [
             'other_calculator_category_id' => $request->other_calculator_category_id,
+            'icon' => $update_array['icon'] ?? $oldCalc->icon,
+            'is_paid' => $update_array['is_paid'],
             'remarks' => !empty($request->remark) ? $request->remark : null,
             'link' => $request->link,
             'updated_by' => Auth::guard('admin')->user()->id,

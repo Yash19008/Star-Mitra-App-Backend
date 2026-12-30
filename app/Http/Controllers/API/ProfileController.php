@@ -187,6 +187,9 @@ class ProfileController extends Controller
                 'is_sales_new' => $isSalesHasNew,
                 'is_marketing_new' => $isMarketingHasNew,
                 'is_other_calculators_new' => $isOtherCalculatorsHasNew,
+                'trial_activated_at' => $profile->trial_activated_at ? Carbon::parse($profile->trial_activated_at)->toDateTimeString() : null,
+                'trial_expires_at' => $profile->trial_expires_at ? Carbon::parse($profile->trial_expires_at)->toDateTimeString() : null,
+                'is_trial_active' => $profile->is_trial_active,
                 'created_by' => $profile->created_by,
                 'created_at' => $profile->created_at
             );
@@ -196,6 +199,11 @@ class ProfileController extends Controller
         } catch (\Exception $e) {
             return $this->failure('Opps! Profile not found', null, 404);
         }
+    }
+
+    public function me(Request $request)
+    {
+        return $this->show(Auth::id());
     }
 
     public function setUserVersion(Request $request)

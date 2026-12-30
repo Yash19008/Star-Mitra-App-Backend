@@ -120,7 +120,7 @@ class SendPushNotificationJob implements ShouldQueue
                     $nextRun->addMonthNoOverflow();
                     // Ensure the day of month is capped to the actual days in the new month
                     if ($this->notification->recurring_day) {
-                        $nextRun->day(min($this->notification->recurring_day, $nextRun->daysInMonth));
+                        $nextRun->day(min((int) $this->notification->recurring_day, $nextRun->daysInMonth));
                     }
                 }
             }

@@ -69,15 +69,12 @@ class DownloadController extends Controller
     {
 
         //REMOVE PASSWORD AS SOON AS GET CODE FOR OTP SEND AND LOGIN RELATED
-        $downloadValues = [
+        $downloadValues = array_merge([
             'download_category_id'=>$request->download_category_id,
             'remark' => ($request->remark != '') ? $request->remark : NULL,
-            'is_new' => $request->is_new ?? 'false',
-            'is_new_expiry' => $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : NULL,
-            'is_new_days' => $request->is_new_expiry ?? NULL,
             'created_at'=>$this->currentDateTime,
             'created_by'=>Auth::guard('admin')->user()->id,
-        ];
+        ], $this->buildNewFlagPayload($request));
         $file = $request->file;
 
         if($file) {
@@ -203,9 +200,7 @@ class DownloadController extends Controller
 
         if($oldDownload->is_new_days != $request->is_new_expiry)
         {
-            $update_array['is_new'] = $request->is_new ?? 'false';
-            $update_array['is_new_expiry'] = $request->is_new_expiry ? Carbon::now()->addDays($request->is_new_expiry)->toDateTimeString() : NULL;
-            $update_array['is_new_days'] = $request->is_new_expiry;
+            $update_array = array_merge($update_array, $this->buildNewFlagPayload($request));
         }
 
         $file = $request->file;

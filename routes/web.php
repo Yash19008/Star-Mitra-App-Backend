@@ -24,9 +24,12 @@ use App\Http\Controllers\Admin\ServicingToolAdminController;
 use App\Http\Controllers\Admin\PopupController as AdminPopupController;
 use App\Http\Controllers\Admin\PushNotificationController;
 use App\Http\Controllers\Admin\SliderBottomController;
-use App\Http\Controllers\Admin\OtherCalculatorsController;
+use App\Http\Controllers\Admin\OtherCalculatorsController;
+
 use App\Http\Controllers\Admin\ContentTypeController;
 use App\Http\Controllers\Admin\AppUsageController;
+use App\Http\Controllers\Admin\MediclaimCalculatorCategoryController;
+use App\Http\Controllers\Admin\MediclaimCalculatorProductController;
 
 /*
 |--------------------------------------------------------------------------
@@ -255,6 +258,32 @@ Route::group(['prefix' => 'admin'], function () {
         Route::get('/app-usage/chart-data', [AppUsageController::class, 'chartData'])->name('app_usage_admin.chart_data');
         Route::get('/app-usage/datatable', [AppUsageController::class, 'datatableData'])->name('app_usage_admin.datatable');
         Route::get('/app-usage/export', [AppUsageController::class, 'exportCsv'])->name('app_usage_admin.export');
+
+        /********************MEDICLAIM CALCULATOR CONFIGURATION********************/
+        Route::prefix('mediclaim-calculator')->name('admin.mediclaim_calculator.')->group(function () {
+            Route::prefix('categories')->name('categories.')->group(function () {
+                Route::get('/', [MediclaimCalculatorCategoryController::class, 'index'])->name('index');
+                Route::get('/datatable', [MediclaimCalculatorCategoryController::class, 'datatableData'])->name('datatable');
+                Route::get('/create', [MediclaimCalculatorCategoryController::class, 'create'])->name('create');
+                Route::post('/', [MediclaimCalculatorCategoryController::class, 'store'])->name('store');
+                Route::get('/{id}/edit', [MediclaimCalculatorCategoryController::class, 'edit'])->name('edit');
+                Route::put('/{id}', [MediclaimCalculatorCategoryController::class, 'update'])->name('update');
+                Route::delete('/{id}', [MediclaimCalculatorCategoryController::class, 'destroy'])->name('destroy');
+                Route::post('/toggle-status', [MediclaimCalculatorCategoryController::class, 'toggleStatus'])->name('toggle_status');
+            });
+
+            Route::prefix('products')->name('products.')->group(function () {
+                Route::get('/', [MediclaimCalculatorProductController::class, 'index'])->name('index');
+                Route::get('/datatable', [MediclaimCalculatorProductController::class, 'datatableData'])->name('datatable');
+                Route::get('/create', [MediclaimCalculatorProductController::class, 'create'])->name('create');
+                Route::post('/', [MediclaimCalculatorProductController::class, 'store'])->name('store');
+                Route::get('/{id}/edit', [MediclaimCalculatorProductController::class, 'edit'])->name('edit');
+                Route::put('/{id}', [MediclaimCalculatorProductController::class, 'update'])->name('update');
+                Route::delete('/{id}', [MediclaimCalculatorProductController::class, 'destroy'])->name('destroy');
+                Route::post('/toggle-status', [MediclaimCalculatorProductController::class, 'toggleStatus'])->name('toggle_status');
+                Route::post('/toggle-upcoming', [MediclaimCalculatorProductController::class, 'toggleUpcoming'])->name('toggle_upcoming');
+            });
+        });
 
     });
 });

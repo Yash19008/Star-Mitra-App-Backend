@@ -149,7 +149,7 @@ class PlanController extends Controller
         return response()->json([
             'code' => 1,
             'in_development' => $plan->in_development,
-            'message' => 'Plan ' . ($plan->in_development ? 'marked as In Development' : 'marked as Live') . ' successfully.',
+            'message' => 'Plan ' . ($plan->in_development ? 'marked as Upcoming' : 'marked as Live') . ' successfully.',
         ]);
     }
 }
