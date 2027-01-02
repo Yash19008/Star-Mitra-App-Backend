@@ -30,6 +30,7 @@ use App\Http\Controllers\Admin\ContentTypeController;
 use App\Http\Controllers\Admin\AppUsageController;
 use App\Http\Controllers\Admin\MediclaimCalculatorCategoryController;
 use App\Http\Controllers\Admin\MediclaimCalculatorProductController;
+use App\Http\Controllers\Admin\CalculatorSettingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -270,6 +271,7 @@ Route::group(['prefix' => 'admin'], function () {
                 Route::put('/{id}', [MediclaimCalculatorCategoryController::class, 'update'])->name('update');
                 Route::delete('/{id}', [MediclaimCalculatorCategoryController::class, 'destroy'])->name('destroy');
                 Route::post('/toggle-status', [MediclaimCalculatorCategoryController::class, 'toggleStatus'])->name('toggle_status');
+                Route::post('/reorder', [MediclaimCalculatorCategoryController::class, 'reorder'])->name('reorder');
             });
 
             Route::prefix('products')->name('products.')->group(function () {
@@ -282,7 +284,14 @@ Route::group(['prefix' => 'admin'], function () {
                 Route::delete('/{id}', [MediclaimCalculatorProductController::class, 'destroy'])->name('destroy');
                 Route::post('/toggle-status', [MediclaimCalculatorProductController::class, 'toggleStatus'])->name('toggle_status');
                 Route::post('/toggle-upcoming', [MediclaimCalculatorProductController::class, 'toggleUpcoming'])->name('toggle_upcoming');
+                Route::post('/reorder', [MediclaimCalculatorProductController::class, 'reorder'])->name('reorder');
             });
+        });
+
+        /********************CALCULATOR SETTINGS********************/
+        Route::prefix('calculator-settings')->name('admin.calculator_settings.')->group(function () {
+            Route::get('/', [CalculatorSettingController::class, 'index'])->name('index');
+            Route::put('/', [CalculatorSettingController::class, 'update'])->name('update');
         });
 
     });

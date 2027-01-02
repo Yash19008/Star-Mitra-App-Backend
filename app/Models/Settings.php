@@ -12,4 +12,17 @@ class Settings extends Model
     protected $guarded = [
         'id'
     ];
+
+    /**
+     * Cache key for standalone calculator URL settings.
+     */
+    public const CALCULATOR_SETTINGS_CACHE_KEY = 'calculator_settings:urls';
+
+    /**
+     * Fixed calculator URL keys managed under the Calculator Settings tab.
+     */
+    public const CALCULATOR_URL_KEYS = [
+        'bnpl_calculator_url' => 'BNPL Calculator',
+        'renewal_calculator_url' => 'Renewal Calculator',
+    ];
 }

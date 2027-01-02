@@ -6,11 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\MediclaimCalculatorCategoryRequest;
 use App\Models\AuditLog;
 use App\Models\MediclaimCalculatorCategory;
+use App\Services\MediclaimCalculatorCacheService;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class MediclaimCalculatorCategoryController extends Controller
@@ -116,8 +118,14 @@ class MediclaimCalculatorCategoryController extends Controller
                 . 'data-toggle="tooltip" title="Delete"><i class="ft-trash-2 font-medium-3"></i></button>'
                 . '</form>';
 
+            $srHtml = '<span class="d-inline-flex align-items-center justify-content-center">'
+                . '<i class="ft-menu drag-handle mr-1" title="Drag to reorder"></i>'
+                . '<span class="sr-no-text">' . ($start + $index + 1) . '</span>'
+                . '</span>';
+
             $data[] = [
-                'sr_no' => $start + $index + 1,
+                'DT_RowAttr' => ['data-id' => $id],
+                'sr_no' => $srHtml,
                 'name' => '<span class="font-weight-bold">' . $safeName . '</span>',
                 'url' => '<div style="word-break:break-all;">' . $urlHtml . '</div>',
                 'products_count' => $productsHtml,
@@ -251,6 +259,80 @@ class MediclaimCalculatorCategoryController extends Controller
             'code' => 1,
             'is_active' => $category->is_active,
             'message' => 'Category is now ' . ($category->is_active ? 'Visible' : 'Hidden') . '.',
+        ]);
+    }
+
+    /**
+     * Persist drag-and-drop sort order for categories using a single atomic bulk UPDATE.
+     */
+    public function reorder(Request $request, MediclaimCalculatorCacheService $cache): JsonResponse
+    {
+        $validated = $request->validate([
+            'ordered_ids' => ['required', 'array', 'min:1', 'max:200'],
+            'ordered_ids.*' => ['required', 'integer', 'distinct', 'exists:mediclaim_calculator_categories,id'],
+            'start' => ['nullable', 'integer', 'min:0'],
+        ]);
+
+        $orderedIds = array_map('intval', $validated['ordered_ids']);
+        $start = max(0, (int) ($validated['start'] ?? 0));
+
+        $allIds = MediclaimCalculatorCategory::query()
+            ->ordered()
+            ->pluck('id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+
+        $total = count($allIds);
+        if ($total === 0) {
+            return response()->json(['code' => 1, 'message' => 'Nothing to reorder.']);
+        }
+
+        // Replace only the slice matching submitted IDs while keeping other pages untouched in sequence.
+        $submittedSet = array_flip($orderedIds);
+        $remaining = array_values(array_filter($allIds, fn ($id) => !isset($submittedSet[$id])));
+        $insertAt = min($start, count($remaining));
+        array_splice($remaining, $insertAt, 0, $orderedIds);
+
+        $now = Carbon::now()->toDateTimeString();
+        $adminId = Auth::guard('admin')->id();
+
+        DB::transaction(function () use ($remaining, $now, $adminId) {
+            $cases = [];
+            $bindings = [];
+            $idPlaceholders = [];
+
+            foreach ($remaining as $position => $id) {
+                $cases[] = 'WHEN ? THEN ?';
+                $bindings[] = $id;
+                $bindings[] = $position + 1;
+                $idPlaceholders[] = '?';
+            }
+
+            $bindings[] = $adminId;
+            $bindings[] = $now;
+            $idBindings = $remaining;
+
+            $sql = 'UPDATE mediclaim_calculator_categories '
+                . 'SET sort_order = CASE id ' . implode(' ', $cases) . ' END, '
+                . 'updated_by = ?, updated_at = ? '
+                . 'WHERE id IN (' . implode(',', $idPlaceholders) . ')';
+
+            DB::update($sql, array_merge($bindings, $idBindings));
+        });
+
+        $cache->flush();
+
+        $this->writeAuditLog(
+            $request,
+            'Reorder',
+            'Mediclaim calculator categories reordered.',
+            [],
+            ['ordered_ids' => $orderedIds, 'start' => $start]
+        );
+
+        return response()->json([
+            'code' => 1,
+            'message' => 'Category order updated successfully.',
         ]);
     }
 

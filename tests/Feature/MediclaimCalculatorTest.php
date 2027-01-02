@@ -336,4 +336,86 @@ class MediclaimCalculatorTest extends TestCase
             ->assertOk()
             ->assertJsonStructure(['draw', 'recordsTotal', 'recordsFiltered', 'data']);
     }
+
+    public function test_drag_and_drop_reorder_categories_and_products_persists_and_invalidates_cache(): void
+    {
+        Auth::guard('admin')->login($this->adminUser);
+        Sanctum::actingAs($this->adminUser);
+
+        $catA = MediclaimCalculatorCategory::create([
+            'name' => 'Order Cat A ' . uniqid(),
+            'url' => 'https://example.com/a',
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+
+        $catB = MediclaimCalculatorCategory::create([
+            'name' => 'Order Cat B ' . uniqid(),
+            'url' => 'https://example.com/b',
+            'is_active' => true,
+            'sort_order' => 2,
+        ]);
+
+        // Reorder categories: B before A
+        $this->postJson('/admin/mediclaim-calculator/categories/reorder', [
+            'ordered_ids' => [$catB->id, $catA->id],
+            'start' => 0,
+        ])->assertOk()->assertJson(['code' => 1]);
+
+        $this->assertLessThan($catA->fresh()->sort_order, $catB->fresh()->sort_order);
+
+        $prod1 = MediclaimCalculatorProduct::create([
+            'category_id' => $catA->id,
+            'name' => 'Prod 1',
+            'product_id' => 'ORD1-' . uniqid(),
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+
+        $prod2 = MediclaimCalculatorProduct::create([
+            'category_id' => $catA->id,
+            'name' => 'Prod 2',
+            'product_id' => 'ORD2-' . uniqid(),
+            'is_active' => true,
+            'sort_order' => 2,
+        ]);
+
+        $prodOtherCat = MediclaimCalculatorProduct::create([
+            'category_id' => $catB->id,
+            'name' => 'Prod Other Cat',
+            'product_id' => 'ORD3-' . uniqid(),
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+
+        // Prime cache for category A products
+        $this->withHeaders($this->apiHeaders())
+            ->getJson('/api/mediclaim-calculators/categories/' . $catA->id . '/products')
+            ->assertOk()
+            ->assertJsonPath('data.0.id', $prod1->id);
+
+        // Reject cross-category product ID when category_id scope is specified
+        $this->postJson('/admin/mediclaim-calculator/products/reorder', [
+            'ordered_ids' => [$prodOtherCat->id, $prod1->id],
+            'category_id' => $catA->id,
+            'start' => 0,
+        ])->assertStatus(422);
+
+        // Reorder within category A: prod2 before prod1
+        $this->postJson('/admin/mediclaim-calculator/products/reorder', [
+            'ordered_ids' => [$prod2->id, $prod1->id],
+            'category_id' => $catA->id,
+            'start' => 0,
+        ])->assertOk()->assertJson(['code' => 1]);
+
+        $this->assertSame(1, $prod2->fresh()->sort_order);
+        $this->assertSame(2, $prod1->fresh()->sort_order);
+
+        // API cache must reflect new order immediately
+        $this->withHeaders($this->apiHeaders())
+            ->getJson('/api/mediclaim-calculators/categories/' . $catA->id . '/products')
+            ->assertOk()
+            ->assertJsonPath('data.0.id', $prod2->id)
+            ->assertJsonPath('data.1.id', $prod1->id);
+    }
 }

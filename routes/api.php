@@ -135,6 +135,9 @@ Route::group(['middleware' => 'apikey'], function () {
             Route::get('products', [MediclaimCalculatorApiController::class, 'getProducts']);
             Route::get('products/{identifier}', [MediclaimCalculatorApiController::class, 'getProduct']);
         });
+
+        /* CALCULATOR SETTINGS API */
+        Route::get('calculator-settings', [SettingsController::class, 'getCalculatorSettings']);
     });
 
     Route::get('get-settings', [SettingsController::class,'get_settings']);

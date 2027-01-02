@@ -7,10 +7,12 @@ use App\Http\Requests\Admin\MediclaimCalculatorProductRequest;
 use App\Models\AuditLog;
 use App\Models\MediclaimCalculatorCategory;
 use App\Models\MediclaimCalculatorProduct;
+use App\Services\MediclaimCalculatorCacheService;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class MediclaimCalculatorProductController extends Controller
@@ -175,8 +177,14 @@ class MediclaimCalculatorProductController extends Controller
                 . 'data-toggle="tooltip" title="Delete"><i class="ft-trash-2 font-medium-3"></i></button>'
                 . '</form>';
 
+            $srHtml = '<span class="d-inline-flex align-items-center justify-content-center">'
+                . '<i class="ft-menu drag-handle mr-1" title="Drag to reorder"></i>'
+                . '<span class="sr-no-text">' . ($start + $index + 1) . '</span>'
+                . '</span>';
+
             $data[] = [
-                'sr_no' => $start + $index + 1,
+                'DT_RowAttr' => ['data-id' => $id],
+                'sr_no' => $srHtml,
                 'category_name' => $categoryName,
                 'name' => '<span class="font-weight-bold">' . $safeName . '</span>',
                 'product_id' => '<span class="badge badge-light border" style="font-size:12px;">' . $safeProductId . '</span>',
@@ -348,6 +356,94 @@ class MediclaimCalculatorProductController extends Controller
             'code' => 1,
             'is_upcoming' => $product->is_upcoming,
             'message' => 'Product marked as ' . ($product->is_upcoming ? 'Upcoming' : 'Live') . '.',
+        ]);
+    }
+
+    /**
+     * Persist drag-and-drop sort order for products (globally or within a single category)
+     * using a single atomic bulk UPDATE.
+     */
+    public function reorder(Request $request, MediclaimCalculatorCacheService $cache): JsonResponse
+    {
+        $validated = $request->validate([
+            'ordered_ids' => ['required', 'array', 'min:1', 'max:200'],
+            'ordered_ids.*' => ['required', 'integer', 'distinct', 'exists:mediclaim_calculator_products,id'],
+            'start' => ['nullable', 'integer', 'min:0'],
+            'category_id' => ['nullable', 'integer', 'exists:mediclaim_calculator_categories,id'],
+        ]);
+
+        $orderedIds = array_map('intval', $validated['ordered_ids']);
+        $start = max(0, (int) ($validated['start'] ?? 0));
+        $categoryId = isset($validated['category_id']) ? (int) $validated['category_id'] : null;
+
+        $scopeQuery = MediclaimCalculatorProduct::query()->ordered();
+        if ($categoryId !== null) {
+            $scopeQuery->where('category_id', $categoryId);
+        }
+
+        $allIds = $scopeQuery->pluck('id')->map(fn ($id) => (int) $id)->all();
+
+        if ($categoryId !== null) {
+            // Reject IDs that do not belong to the specified category scope.
+            $validLookup = array_flip($allIds);
+            foreach ($orderedIds as $id) {
+                if (!isset($validLookup[$id])) {
+                    return response()->json([
+                        'code' => 0,
+                        'message' => 'One or more products do not belong to the selected category.',
+                    ], 422);
+                }
+            }
+        }
+
+        if (empty($allIds)) {
+            return response()->json(['code' => 1, 'message' => 'Nothing to reorder.']);
+        }
+
+        $submittedSet = array_flip($orderedIds);
+        $remaining = array_values(array_filter($allIds, fn ($id) => !isset($submittedSet[$id])));
+        $insertAt = min($start, count($remaining));
+        array_splice($remaining, $insertAt, 0, $orderedIds);
+
+        $now = Carbon::now()->toDateTimeString();
+        $adminId = Auth::guard('admin')->id();
+
+        DB::transaction(function () use ($remaining, $now, $adminId) {
+            $cases = [];
+            $bindings = [];
+            $idPlaceholders = [];
+
+            foreach ($remaining as $position => $id) {
+                $cases[] = 'WHEN ? THEN ?';
+                $bindings[] = $id;
+                $bindings[] = $position + 1;
+                $idPlaceholders[] = '?';
+            }
+
+            $bindings[] = $adminId;
+            $bindings[] = $now;
+
+            $sql = 'UPDATE mediclaim_calculator_products '
+                . 'SET sort_order = CASE id ' . implode(' ', $cases) . ' END, '
+                . 'updated_by = ?, updated_at = ? '
+                . 'WHERE id IN (' . implode(',', $idPlaceholders) . ')';
+
+            DB::update($sql, array_merge($bindings, $remaining));
+        });
+
+        $cache->flush();
+
+        $this->writeAuditLog(
+            $request,
+            'Reorder',
+            'Mediclaim calculator products reordered.',
+            [],
+            ['ordered_ids' => $orderedIds, 'start' => $start, 'category_id' => $categoryId]
+        );
+
+        return response()->json([
+            'code' => 1,
+            'message' => 'Product order updated successfully.',
         ]);
     }
 
